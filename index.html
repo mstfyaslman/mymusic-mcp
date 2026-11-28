@@ -1846,8 +1846,14 @@ a,.status-msg{color:#ddd}
         if(parsed.protocol!=="https:" && parsed.protocol!=="http:"){setStatus(aiMediaStatus,"استخدم رابط HTTPS أو HTTP مباشر.","error");return;}
         btn.disabled=true; updateMediaProgress(0,"جاري الاتصال بمصدر الملف...");
         try{
-          var response=await fetch(parsed.href,{method:"GET"});
-          if(!response.ok) throw new Error("رفض مصدر الفيديو التنزيل (HTTP "+response.status+").");
+          // Fetch direct media through the same-origin Cloudflare Function so source CORS
+          // restrictions do not block the browser. This accepts direct media files only.
+          var response=await fetch("/api/media-fetch?url="+encodeURIComponent(parsed.href),{method:"GET",cache:"no-store",credentials:"same-origin"});
+          if(!response.ok){
+            var importError={};
+            try{importError=await response.json();}catch(e){}
+            throw new Error(importError.error||("تعذر جلب الملف (HTTP "+response.status+")."));
+          }
           var type=(response.headers.get("content-type")||"").split(";")[0].trim().toLowerCase();
           if(!/^(video\/(mp4|webm|quicktime)|audio\/(mpeg|mp3|wav|x-wav|ogg|mp4|webm|aac|x-m4a))$/.test(type))
             throw new Error("الرابط لا يعرض ملف فيديو/صوت مباشر بصيغة مدعومة.");
