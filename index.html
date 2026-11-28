@@ -605,11 +605,18 @@ input::placeholder,textarea::placeholder{color:#a9a293!important}
 @media(max-width:600px){#mmwToggle{right:12px;bottom:12px;width:44px;height:44px}#mmwPanel{right:6px;bottom:64px;width:calc(100vw - 12px);height:calc(100dvh - 80px)}}
 </style>
 <style id="mymusic-brand-identity-refinement">
-html,body{background:#000!important;color:#fff!important}.vevo-search,.vevo-result{background:#080808!important;border-color:#333!important}
-.platform-brand{display:flex;align-items:center;gap:10px;color:#fff!important;font-weight:800}.platform-brand img{width:32px;height:32px;object-fit:contain}.platform-vevo{color:#fff!important;letter-spacing:1.5px}
-.brand-search{background:#000!important;color:#fff!important;border:1px solid var(--brand-color,#fff)!important;box-shadow:inset 3px 0 0 var(--brand-color,#fff)}.brand-search::placeholder{color:#aaa!important}.brand-search:focus{outline:2px solid var(--brand-color,#fff)!important;outline-offset:1px}
-.brand-vevo{--brand-color:#fff}.brand-button-vevo{background:#fff!important;color:#000!important;border-color:#fff!important}.brand-spotify{--brand-color:#1ed760}.brand-youtube{--brand-color:#ff0033}.brand-facebook{--brand-color:#0866ff}.brand-instagram{--brand-color:#e4405f}
-.social-platforms button{display:inline-flex;align-items:center;gap:8px}.social-platforms button img{width:20px;height:20px;object-fit:contain}
+html,body{background:#000!important;color:#fff}
+.vevo-search,.vevo-result{background:#080808!important;border-color:#333!important}
+.platform-brand{display:flex;align-items:center;gap:10px;font-weight:800}
+.platform-brand img,.social-platforms button img{object-fit:contain}
+.platform-vevo{color:#fff;letter-spacing:1.5px}
+.brand-search{background:#000!important;color:#fff!important;border:1px solid var(--brand-color,#fff)!important}
+.brand-search::placeholder{color:#aaa!important}
+.brand-search:focus{outline:2px solid var(--brand-color,#fff)!important;outline-offset:1px}
+.brand-vevo{--brand-color:#fff}
+.brand-button-vevo{background:#fff!important;color:#000!important;border-color:#fff!important}
+.brand-spotify{--brand-color:#1ed760}.brand-youtube{--brand-color:#ff0033}.brand-facebook{--brand-color:#0866ff}.brand-instagram{--brand-color:#e4405f}
+.social-platforms button{display:inline-flex;align-items:center;gap:8px}
 </style>
 </head>
 <body>
@@ -827,7 +834,7 @@ html,body{background:#000!important;color:#fff!important}.vevo-search,.vevo-resu
 
           <div class="input-row" style="align-items:center;">
             <label for="localMediaInput" style="font-size:0.9rem;color:var(--muted);">أو اختر ملف فيديو/صوت من جهازك للتشغيل والترجمة:</label>
-            <input type="file" id="localMediaInput" accept="audio/*,video/*" />
+            <input type="file" id="localMediaInput" accept=".mp3,.wav,.m4a,.aac,.ogg,.flac,.opus,.wma,.aiff,.aif,.mp4,.m4v,.mov,.webm,.mkv,.avi,.mpeg,.mpg,.3gp,.ts,audio/*,video/*" />
           </div>
 
  
@@ -950,7 +957,7 @@ html,body{background:#000!important;color:#fff!important}.vevo-search,.vevo-resu
               <div class="progress-meta"><span id="mediaProgressStatus">جاهز لاستيراد رابط</span><strong id="mediaProgressPercent">0%</strong></div>
             </div>
             <div class="input-row">
-              <input type="file" id="aiMediaFile" accept="audio/*,video/*" />
+              <input type="file" id="aiMediaFile" accept=".mp3,.wav,.m4a,.aac,.ogg,.flac,.opus,.wma,.aiff,.aif,.mp4,.m4v,.mov,.webm,.mkv,.avi,.mpeg,.mpg,.3gp,.ts,audio/*,video/*" />
             </div>
             <div class="input-row">
               <select id="aiTargetLang">
@@ -1221,6 +1228,14 @@ html,body{background:#000!important;color:#fff!important}.vevo-search,.vevo-resu
       var aiMediaFileInput = document.getElementById("aiMediaFile");
       var playlistContainer = document.getElementById("playlistContainer");
 
+      function isSupportedMediaFile(file) {
+        if (!file) return false;
+        var name = (file.name || "").toLowerCase();
+        var allowedExtension = /\\.(mp3|wav|m4a|aac|ogg|flac|opus|wma|aiff|aif|mp4|m4v|mov|webm|mkv|avi|mpeg|mpg|3gp|ts)$/i.test(name);
+        var mime = (file.type || "").toLowerCase();
+        return allowedExtension || mime.indexOf("audio/") === 0 || mime.indexOf("video/") === 0;
+      }
+
       var activeLocalFile = null;
       var currentYouTubeId = null;
       var subtitleCues = [];
@@ -1295,13 +1310,25 @@ html,body{background:#000!important;color:#fff!important}.vevo-search,.vevo-resu
 
       localMediaInput.addEventListener("change", function (e) {
         var file = e.target.files && e.target.files[0];
-        if (file) playLocalMediaFile(file);
+        if (!file) return;
+        if (!isSupportedMediaFile(file)) {
+          alert("يرجى اختيار ملف صوت أو فيديو فقط.");
+          e.target.value = "";
+          return;
+        }
+        playLocalMediaFile(file);
       });
 
       aiMediaFileInput.addEventListener("change", function (e) {
-        if (e.target.files && e.target.files[0]) {
-          activeLocalFile = e.target.files[0];
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (!isSupportedMediaFile(file)) {
+          alert("يرجى اختيار ملف صوت أو فيديو فقط.");
+          e.target.value = "";
+          activeLocalFile = null;
+          return;
         }
+        activeLocalFile = file;
       });
 
       document.getElementById("saveTrackBtn").addEventListener("click", function () {
