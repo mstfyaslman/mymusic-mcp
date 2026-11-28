@@ -2777,5 +2777,23 @@ document.getElementById('myLearningCopy').addEventListener('click',async()=>{try
  document.body.appendChild(button);
 })();
 </script>
+
+<style id="mymusic-icon-size-refinement">
+/* Slightly reduce icon dimensions only; preserve original artwork, colors, and shapes. */
+button svg,.nav-btn svg,.btn svg,.tab-btn svg,.social-platforms button svg,
+button .social-brand-icon,.social-platforms button img,.tool-site-logo{
+  width:20px!important;height:20px!important;max-width:20px!important;max-height:20px!important;
+  flex-basis:20px!important;object-fit:contain!important;
+}
+.social-brand-icon{width:20px!important;height:20px!important;flex:0 0 20px!important}
+.platform-brand img{width:21px!important;height:21px!important;object-fit:contain!important}
+#myToolsFab{width:42px!important;height:42px!important}
+#myToolsFab:before{font-size:19px!important}
+#memberMenuButton{width:42px!important;height:42px!important}
+#memberMenuButton span{font-size:22px!important}
+#mmwToggle{width:44px!important;height:44px!important;font-size:18px!important}
+#mmMiniPlayerToggle{font-size:18px!important}
+</style>
+
 </body>
   </html>
