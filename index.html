@@ -618,6 +618,77 @@ html,body{background:#000!important;color:#fff}
 .brand-spotify{--brand-color:#1ed760}.brand-youtube{--brand-color:#ff0033}.brand-facebook{--brand-color:#0866ff}.brand-instagram{--brand-color:#e4405f}
 .social-platforms button{display:inline-flex;align-items:center;gap:8px}
 </style>
+
+<style id="mymusic-editorial-magazine-design">
+/* MyMusic editorial magazine layout — visual layer only; existing controls and scripts remain intact */
+:root{--bg:#000;--surface:#0b0b0b;--surface-2:#111;--border:rgba(255,255,255,.16);--border-soft:rgba(255,255,255,.1);--text:#f7f7f7;--muted:#aaa;--primary:#f2f2f2;--primary-dark:#ccc;--accent:#fff}
+html,body{background:#000!important;color:#f5f5f5!important}
+body{background-image:none!important;font-family:Cairo,Arial,sans-serif}
+.topbar{background:#050505!important;border-bottom:1px solid #444!important;box-shadow:0 8px 30px #000}
+.topbar-inner{min-height:92px;gap:18px}
+.brand{gap:14px}
+.brand-badge{background:#fff!important;color:#000!important;border:2px solid #fff!important;border-radius:2px!important;font-weight:900;box-shadow:none!important}
+.brand h1{font-size:clamp(1.6rem,3vw,2.35rem)!important;letter-spacing:-1px;font-weight:900}
+.brand small{color:#aaa!important;letter-spacing:.2px}
+.nav-links{gap:7px}
+.nav-btn{background:transparent!important;border:1px solid #444!important;border-radius:2px!important;color:#eee!important}
+.nav-btn:hover,.nav-btn:focus-visible{background:#fff!important;color:#000!important}
+main.container{max-width:1440px;padding-top:22px}
+.ad-slot{background:#080808!important;border:1px dashed #555!important;color:#aaa!important;border-radius:2px!important}
+.workshop-hero{position:relative;overflow:hidden;background:#080808!important;border:1px solid #555!important;border-radius:2px!important;padding:clamp(22px,4vw,48px)!important;margin:22px 0!important}
+.workshop-hero:before{content:"MYMUSIC  /  THE MUSIC CULTURE JOURNAL";display:block;color:#aaa;font-size:.72rem;letter-spacing:2.5px;font-weight:800;border-bottom:1px solid #555;padding-bottom:12px;margin-bottom:22px;direction:ltr;text-align:left}
+.workshop-hero h2{font-size:clamp(2rem,5vw,4.2rem)!important;line-height:1.12!important;max-width:900px;font-weight:900!important;letter-spacing:-1.4px}
+.workshop-hero>p{max-width:760px;color:#bbb!important;font-size:1.03rem!important;line-height:1.9}
+.workshop-chip{background:#fff!important;color:#000!important;border:0!important;border-radius:0!important;letter-spacing:1px;font-weight:900}
+.workshop-grid{gap:0!important;border-top:1px solid #555;border-bottom:1px solid #555}
+.workshop-tile{background:transparent!important;border:0!important;border-left:1px solid #444!important;border-radius:0!important;padding:18px!important;min-height:112px}
+.workshop-tile strong{display:block;color:#fff!important;font-size:1.05rem;margin:7px 0}
+.workshop-tile small{color:#aaa!important;line-height:1.6}
+.card,.social-world-card,.social-panel,.info-box,.vevo-search,.vevo-result,.result-box,.info-box,.playlist-item,.url-import-panel,.social-subtitle-settings{background:#090909!important;border:1px solid #3d3d3d!important;border-radius:3px!important;box-shadow:none!important;color:#f4f4f4}
+.card{padding:clamp(14px,2vw,24px)!important;margin-bottom:18px!important}
+.card-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #555;padding-bottom:12px;margin-bottom:16px}
+.card-title>span{font-size:1.18rem;font-weight:900;color:#fff!important}
+.card-title small{color:#999!important}
+.main-grid{gap:18px}
+#playerSection{border-top:4px solid #fff!important}
+#insightsSection{border-top:4px solid #aaa!important}
+#translatorSection{border-top:4px solid #fff!important}
+#socialWorldSection{border-top:4px solid #777!important}
+input,select,textarea{background:#050505!important;color:#f5f5f5!important;border:1px solid #555!important;border-radius:2px!important}
+input::placeholder,textarea::placeholder{color:#888!important}
+.btn,.btn-secondary,.tab-btn,.nav-btn{border-radius:2px!important;box-shadow:none!important}
+.btn{background:#f2f2f2!important;border:1px solid #f2f2f2!important;color:#050505!important;font-weight:800}
+.btn-secondary,.tab-btn{background:#111!important;border:1px solid #555!important;color:#eee!important}
+.tab-btn.active{background:#fff!important;border-color:#fff!important;color:#000!important}
+a,.status-msg{color:#ddd}
+.info-grid{gap:12px}
+.info-box{padding:16px!important}
+.info-box h4{color:#fff!important;font-size:1rem;border-bottom:1px solid #444;padding-bottom:8px}
+.player-stage{border:1px solid #555!important;border-radius:2px!important;background:#000!important}
+.player-placeholder{background:#050505!important}
+.vevo-search{border-color:#555!important}
+.vevo-search .brand-vevo,.vevo-search .brand-button-vevo{--brand-color:#fff}
+.social-platforms button{border-radius:2px!important}
+.social-platforms button.active{outline:1px solid #fff;outline-offset:2px}
+/* Platform logo images and icon artwork intentionally retain their original source, shape and colors. */
+.platform-brand img,.social-platforms button img{filter:none!important;mix-blend-mode:normal!important;opacity:1!important}
+#myToolsPanel,#memberCenter,#mmwPanel{color:inherit}
+.footer{background:#050505!important;border-top:1px solid #444!important}
+@media(min-width:1050px){
+ .main-grid{grid-template-columns:minmax(0,1.65fr) minmax(300px,.8fr);align-items:start}
+ #translatorSection{position:sticky;top:16px}
+}
+@media(max-width:700px){
+ .topbar-inner{align-items:flex-start;padding-top:12px;padding-bottom:12px}
+ .nav-links{width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:5px}
+ .nav-btn{white-space:nowrap;flex:0 0 auto}
+ .workshop-hero{padding:18px!important}
+ .workshop-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .workshop-tile{padding:12px!important;border-bottom:1px solid #444!important}
+ .card-title>span{font-size:1.02rem}
+}
+</style>
+
 </head>
 <body>
 <button id="mmwToggle" type="button" aria-label="فتح النوافذ المتعددة" aria-expanded="false" title="النوافذ المتعددة">▣</button>
