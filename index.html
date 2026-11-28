@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#050608" />
   <title>MyMusic AI — مشغل الكليبات والموسيقى ومترجم الذكاء الاصطناعي</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22black%22/%3E%3Cpath d=%22M18 25h14l18 25 18-25h14v50H67V48L50 71 33 48v27H18z%22 fill=%22white%22/%3E%3C/svg%3E" />
   <meta name="description" content="شاهد الكليبات داخل الموقع، وترجم ملفات الفيديو والصوت لجميع اللغات بالذكاء الاصطناعي، مع قاموس موثوق ونبذة عن كل كليب وفنان وفريق العمل." />
   <meta name="keywords" content="موسيقى, كليبات, ترجمة فيديو بالذكاء الاصطناعي, ترجمة صوت, قاموس, MyMusic AI" />
   <meta property="og:title" content="MyMusic AI — مشغل الكليبات ومترجم الذكاء الاصطناعي" />
@@ -603,6 +604,13 @@ input::placeholder,textarea::placeholder{color:#a9a293!important}
 .mmw-saved{font-size:12px;background:#1c211b;color:#d8c18b;border:1px solid #4f563f;border-radius:8px;padding:6px}
 @media(max-width:600px){#mmwToggle{right:12px;bottom:12px;width:44px;height:44px}#mmwPanel{right:6px;bottom:64px;width:calc(100vw - 12px);height:calc(100dvh - 80px)}}
 </style>
+<style id="mymusic-brand-identity-refinement">
+html,body{background:#000!important;color:#fff!important}.vevo-search,.vevo-result{background:#080808!important;border-color:#333!important}
+.platform-brand{display:flex;align-items:center;gap:10px;color:#fff!important;font-weight:800}.platform-brand img{width:32px;height:32px;object-fit:contain}.platform-vevo{color:#fff!important;letter-spacing:1.5px}
+.brand-search{background:#000!important;color:#fff!important;border:1px solid var(--brand-color,#fff)!important;box-shadow:inset 3px 0 0 var(--brand-color,#fff)}.brand-search::placeholder{color:#aaa!important}.brand-search:focus{outline:2px solid var(--brand-color,#fff)!important;outline-offset:1px}
+.brand-vevo{--brand-color:#fff}.brand-button-vevo{background:#fff!important;color:#000!important;border-color:#fff!important}.brand-spotify{--brand-color:#1ed760}.brand-youtube{--brand-color:#ff0033}.brand-facebook{--brand-color:#0866ff}.brand-instagram{--brand-color:#e4405f}
+.social-platforms button{display:inline-flex;align-items:center;gap:8px}.social-platforms button img{width:20px;height:20px;object-fit:contain}
+</style>
 </head>
 <body>
 <button id="mmwToggle" type="button" aria-label="فتح النوافذ المتعددة" aria-expanded="false" title="النوافذ المتعددة">▣</button>
@@ -700,7 +708,7 @@ input::placeholder,textarea::placeholder{color:#a9a293!important}
       <div class="social-grid">
         <div class="social-panel">
           <strong>عرض منشور عام داخل الموقع</strong>
-          <div class="social-platforms"><button type="button" class="active" data-social-platform="facebook">Facebook</button><button type="button" data-social-platform="instagram">Instagram</button></div>
+          <div class="social-platforms"><button type="button" class="active platform-facebook" data-social-platform="facebook"><img src="https://cdn.simpleicons.org/facebook/0866FF" alt="">Facebook</button><button type="button" class="platform-instagram" data-social-platform="instagram"><img src="https://cdn.simpleicons.org/instagram/E4405F" alt="">Instagram</button></div>
           <div class="input-row"><input id="socialPublicUrl" type="url" placeholder="الصق رابط منشور أو Reel عام من Facebook أو Instagram"></div>
           <button type="button" class="btn" id="socialLoadBtn">عرض داخل MyMusic</button>
           <div id="socialPublicStatus" class="status-msg" role="status">يدعم المنشورات والريلز العامة. قصص Instagram والحسابات الخاصة لا يدعمها التضمين العام.</div>
@@ -825,12 +833,12 @@ input::placeholder,textarea::placeholder{color:#a9a293!important}
  
           <div class="vevo-search" id="vevoSearchBox">
             <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;">
-              <strong>بحث VEVO داخل MyMusic</strong>
+              <strong class="platform-brand platform-vevo"><img src="https://brand.vevo.com/favicon.ico" alt="VEVO" onerror="this.src='https://www.vevo.com/favicon.ico'">VEVO</strong>
               <span class="workshop-chip">بحث من قنوات VEVO الرسمية داخل MyMusic</span>
             </div>
             <div class="input-row" style="margin-top:10px;">
-              <input type="text" id="vevoQuery" placeholder="ابحث باسم الفنان أو الأغنية..." />
-              <button type="button" class="btn" id="vevoSearchBtn">بحث فيديوهات VEVO</button>
+              <input type="text" id="vevoQuery" class="brand-search brand-vevo" placeholder="ابحث باسم الفنان أو الأغنية..." />
+              <button type="button" class="btn brand-button-vevo" id="vevoSearchBtn">بحث فيديوهات VEVO</button>
             </div>
             <div class="status-msg" id="vevoSearchStatus">اختر نتيجة لتشغيلها داخل مشغل MyMusic.</div>
             <div class="vevo-results" id="vevoResults"></div>
@@ -2121,8 +2129,10 @@ input::placeholder,textarea::placeholder{color:#a9a293!important}
         applySubtitleSettings();
         var publicStatus=document.getElementById("socialPublicStatus");
         var platformButtons=[...document.querySelectorAll("[data-social-platform]")];
+         var socialSearch=document.getElementById("socialPublicUrl");
+         if(socialSearch) socialSearch.classList.add("brand-search","brand-facebook");
         var platform="facebook";
-        platformButtons.forEach(function(b){b.addEventListener("click",function(){platform=b.dataset.socialPlatform;platformButtons.forEach(x=>x.classList.toggle("active",x===b));});});
+        platformButtons.forEach(function(b){b.addEventListener("click",function(){platform=b.dataset.socialPlatform;platformButtons.forEach(x=>x.classList.toggle("active",x===b));if(socialSearch){socialSearch.classList.toggle("brand-facebook",platform==="facebook");socialSearch.classList.toggle("brand-instagram",platform==="instagram");}});});
         var loadedMetaScripts={};
         function loadEmbedScript(provider){
           var src=provider==="Instagram"?"https://www.instagram.com/embed.js":"https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v27.0";
