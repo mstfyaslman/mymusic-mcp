@@ -712,6 +712,26 @@ a,.status-msg{color:#ddd}
 .tool-site-logo{width:24px;height:24px;flex:0 0 24px;object-fit:contain;border-radius:5px;background:#fff;padding:2px}
 .tool-site-button span{min-width:0;overflow-wrap:anywhere}
 </style>
+
+<style id="mymusic-final-brand-icon-fix">
+/* Final visual corrections: official social glyphs, high-contrast VEVO, and distinct actions/statuses. */
+#vevoSearchBox{background:#000!important;color:#fff!important;border:1px solid #555!important}
+#vevoSearchBox .platform-vevo{display:inline-flex;align-items:center;justify-content:center;min-width:112px;min-height:48px;padding:7px 16px;background:#000!important;color:#fff!important;border:1px solid #fff!important;border-radius:2px;letter-spacing:2px}
+#vevoSearchBox .vevo-wordmark{display:block;color:#fff!important;font-family:Arial,Helvetica,sans-serif;font-size:1.65rem;font-weight:900;line-height:1;letter-spacing:2px}
+#vevoSearchBox .workshop-chip{background:#111!important;color:#ddd!important;border:1px solid #444!important}
+#vevoSearchBox .brand-button-vevo{background:#fff!important;color:#000!important;border:1px solid #fff!important}
+#vevoSearchBox .brand-search{background:#080808!important;color:#fff!important;border:1px solid #666!important}
+.social-platforms button{gap:9px!important}
+.social-brand-icon{width:23px!important;height:23px!important;flex:0 0 23px!important}
+.social-platforms button.platform-facebook .facebook-brand-icon{background:#fff;border-radius:50%;padding:2px}
+.social-platforms button.platform-instagram .instagram-brand-icon{background:#fff;border-radius:6px;padding:1px}
+/* Actions use an arrow; status and notification regions use a bell and remain visually separate. */
+.btn::before{content:"↗"!important;display:inline-block!important;margin-inline-end:7px!important;font-size:1em!important}
+.status-msg[role="status"]::before,[aria-live="polite"].status-msg::before{content:"🔔"!important;display:inline-block!important;margin-inline-end:7px!important}
+[role="alert"].status-msg::before{content:"⚠️"!important}
+.tool-site-button{display:flex!important;align-items:center!important;gap:10px!important;text-align:start!important}
+.tool-site-logo{width:28px!important;height:28px!important;flex:0 0 28px!important;object-fit:contain!important;background:#fff!important;border-radius:5px!important;padding:3px!important}
+</style>
 </head>
 <body>
 <button id="mmwToggle" type="button" aria-label="فتح النوافذ المتعددة" aria-expanded="false" title="النوافذ المتعددة">▣</button>
@@ -810,7 +830,7 @@ a,.status-msg{color:#ddd}
       <div class="social-grid">
         <div class="social-panel">
           <strong>عرض منشور عام داخل الموقع</strong>
-          <div class="social-platforms"><button type="button" class="active platform-facebook" data-social-platform="facebook"><svg class="social-brand-icon facebook-brand-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#0866FF" d="M9.101 23.691v-8.98H6.133v-3.3h2.968V8.92c0-2.94 1.796-4.546 4.417-4.546 1.255 0 2.333.093 2.647.135v3.07h-1.817c-1.425 0-1.7.677-1.7 1.67v2.19h3.4l-.443 3.3h-2.957v8.98z"/></svg>Facebook</button><button type="button" class="platform-instagram" data-social-platform="instagram"><svg class="social-brand-icon instagram-brand-icon" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="instagramBrandGradient" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FFDC80"/><stop offset=".5" stop-color="#E1306C"/><stop offset="1" stop-color="#833AB4"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="url(#instagramBrandGradient)" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="url(#instagramBrandGradient)" stroke-width="2"/><circle cx="17.5" cy="6.8" r="1.2" fill="#E1306C"/></svg>Instagram</button></div>
+          <div class="social-platforms"><button type="button" class="active platform-facebook" data-social-platform="facebook"><svg class="social-brand-icon facebook-brand-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#0866FF" d="M13.45 21v-8.2h2.76l.41-3.2h-3.17V7.56c0-.93.26-1.56 1.59-1.56h1.7V3.14C16.45 3.05 15.36 3 14.1 3c-2.63 0-4.43 1.6-4.43 4.55V9.6H6.7v3.2h2.97V21z"/></svg>Facebook</button><button type="button" class="platform-instagram" data-social-platform="instagram"><svg class="social-brand-icon instagram-brand-icon" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="instagramBrandGradientMyMusic" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FFDC80"/><stop offset=".48" stop-color="#E1306C"/><stop offset="1" stop-color="#833AB4"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="url(#instagramBrandGradientMyMusic)" stroke-width="2.1"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="url(#instagramBrandGradientMyMusic)" stroke-width="2.1"/><circle cx="17.55" cy="6.55" r="1.35" fill="#E1306C"/></svg>Instagram</button></div>
           <div class="input-row"><input id="socialPublicUrl" type="url" placeholder="الصق رابط منشور أو Reel عام من Facebook أو Instagram"></div>
           <button type="button" class="btn" id="socialLoadBtn">عرض داخل MyMusic</button>
           <div id="socialPublicStatus" class="status-msg" role="status">يدعم المنشورات والريلز العامة. قصص Instagram والحسابات الخاصة لا يدعمها التضمين العام.</div>
@@ -935,7 +955,7 @@ a,.status-msg{color:#ddd}
  
           <div class="vevo-search" id="vevoSearchBox">
             <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;">
-              <strong class="platform-brand platform-vevo"><img src="https://brand.vevo.com/favicon.ico" alt="" onerror="this.src='https://www.vevo.com/favicon.ico'">vevo</strong>
+              <strong class="platform-brand platform-vevo" aria-label="VEVO"><span class="vevo-wordmark">VEVO</span></strong>
               <span class="workshop-chip">بحث من قنوات VEVO الرسمية داخل MyMusic</span>
             </div>
             <div class="input-row" style="margin-top:10px;">
@@ -2540,7 +2560,7 @@ if(items.length>=8){alert('يمكن فتح 8 مواقع في نفس الوقت. 
 let id='site-'+(++serial),frame=document.createElement('iframe');frame.title=name;frame.loading='eager';frame.referrerPolicy='strict-origin-when-cross-origin';frame.setAttribute('sandbox','allow-forms allow-scripts allow-same-origin allow-popups allow-downloads allow-presentation');frame.setAttribute('allow','autoplay; clipboard-read; clipboard-write; fullscreen; picture-in-picture');frame.src=url;frames.append(frame);items.push({id,name,url,frame});activate(id);show(true);if(!restore)save()}
 function closeTab(id){let i=items.findIndex(x=>x.id===id);if(i<0)return;items[i].frame.remove();items.splice(i,1);if(activeId===id)activeId=items[Math.max(0,i-1)]?.id||null;if(activeId)activate(activeId);else{hint.textContent='لا توجد مواقع مفتوحة. اختر موقعاً من المكتبة أو أدخل رابطاً.';document.getElementById('myToolsUrl').value='';renderTabs();save()}}
 function renderTabs(){tabs.replaceChildren();items.forEach(x=>{let b=document.createElement('button');b.type='button';b.className='tools-tab'+(x.id===activeId?' active':'');b.setAttribute('role','tab');let label=document.createElement('span');label.className='tab-name';label.textContent=x.name;b.append(label);let close=document.createElement('span');close.className='tab-close';close.textContent='×';close.title='إغلاق التبويب';close.addEventListener('click',e=>{e.stopPropagation();closeTab(x.id)});b.append(close);b.addEventListener('click',()=>activate(x.id));tabs.append(b)})}
-function render(q=''){let host=document.getElementById('myToolsItems');host.replaceChildren();catalog.forEach(group=>{let matches=group.slice(1).filter(x=>x[0].toLowerCase().includes(q.toLowerCase()));if(!matches.length)return;let section=document.createElement('section');section.className='tool-group';let h=document.createElement('h3');h.textContent=group[0];section.append(h);let list=document.createElement('div');list.className='tool-items';matches.forEach(([name,url])=>{let b=document.createElement('button');b.type='button';b.className='tool-site-button';b.title='فتح '+name+' داخل MyMusic';let logo=document.createElement('img');logo.className='tool-site-logo';logo.alt='';logo.loading='lazy';logo.referrerPolicy='no-referrer';logo.src='https://www.google.com/s2/favicons?domain_url='+encodeURIComponent(url)+'&sz=64';logo.onerror=()=>{logo.hidden=true};let label=document.createElement('span');label.textContent=name;b.append(logo,label);b.addEventListener('click',()=>addTab(name,url));list.append(b)});section.append(list);host.append(section)})}
+function render(q=''){let host=document.getElementById('myToolsItems');host.replaceChildren();catalog.forEach(group=>{let matches=group.slice(1).filter(x=>x[0].toLowerCase().includes(q.toLowerCase()));if(!matches.length)return;let section=document.createElement('section');section.className='tool-group';let h=document.createElement('h3');h.textContent=group[0];section.append(h);let list=document.createElement('div');list.className='tool-items';matches.forEach(([name,url])=>{let b=document.createElement('button');b.type='button';b.className='tool-site-button';b.title='فتح '+name+' داخل MyMusic';let logo=document.createElement('img');logo.className='tool-site-logo';logo.alt='';logo.loading='lazy';logo.referrerPolicy='no-referrer';logo.src='https://www.google.com/s2/favicons?domain_url='+encodeURIComponent(url)+'&sz=64';logo.onerror=()=>{if(!logo.dataset.fallback){logo.dataset.fallback='1';try{logo.src=new URL(url).origin+'/favicon.ico';return}catch(e){}}logo.hidden=true};let label=document.createElement('span');label.textContent=name;b.append(logo,label);b.addEventListener('click',()=>addTab(name,url));list.append(b)});section.append(list);host.append(section)})}
 function openCurrentExternal(){let x=items.find(x=>x.id===activeId);if(x)window.open(x.url,'_blank','noopener,noreferrer')}
 document.getElementById('myToolsSearch').addEventListener('input',e=>render(e.target.value));
 document.getElementById('myToolsGo').addEventListener('click',()=>{try{let url=validUrl(document.getElementById('myToolsUrl').value);addTab(new URL(url).hostname,url)}catch(e){hint.textContent=e.message}});
