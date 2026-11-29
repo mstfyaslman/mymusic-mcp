@@ -824,6 +824,7 @@ a,.status-msg{color:#ddd}
           <h1>MyMusic</h1>
           <small class="mm-brand-tagline">The World Sings</small>
           <small class="mm-brand-descriptor">Music • Education • Culture • Media</small>
+          <button id="myToolsHeaderButton" type="button" class="my-tools-header-button" aria-controls="myToolsPanel">☷ كل المواقع | All Websites</button>
         </div>
       </div>
 
@@ -1267,6 +1268,7 @@ a,.status-msg{color:#ddd}
 <aside id="myToolsPanel" role="dialog" aria-modal="false" aria-label="مساحة المواقع والتبويبات">
 <div class="tools-head"><h2>مساحة التصفح داخل MyMusic</h2><div class="tools-actions"><button id="myToolsBack" type="button">المكتبة</button><button id="myToolsOpenExternal" type="button">فتح خارجي عند الحظر</button><button id="myToolsClose" type="button">إخفاء النافذة</button></div></div>
 <div class="tools-urlbar"><input id="myToolsUrl" type="url" inputmode="url" placeholder="اكتب رابط الموقع https://..."><button id="myToolsGo" type="button">فتح داخل MyMusic</button><button id="myToolsSaveCurrent" type="button">حفظ</button></div>
+<div class="mytools-translatebar" dir="rtl"><label for="myToolsTargetLang">ترجمة الموقع المفتوح</label><select id="myToolsTargetLang"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="tr">Türkçe</option><option value="it">Italiano</option><option value="pt">Português</option><option value="ru">Русский</option><option value="zh-CN">中文</option><option value="ja">日本語</option></select><button id="myToolsTranslatePage" type="button">ترجمة الصفحة</button><small id="myToolsTranslateNote">تفتح نسخة مترجمة إذا سمحت خدمة الترجمة بعرض الموقع. بعض المواقع تمنع التضمين أو الترجمة الخارجية.</small></div>
 <div id="myToolsTabs" class="tools-tabs" role="tablist" aria-label="المواقع المفتوحة"></div>
 <div class="tools-layout"><div class="tools-list"><input id="myToolsSearch" type="search" placeholder="ابحث عن موقع أو تطبيق..."><div id="myToolsItems"></div><div class="tools-offline-note">تُحفظ قائمة المواقع وتُستعاد تلقائياً على هذا الجهاز. إتاحة الموقع دون إنترنت تعتمد على دعم الموقع نفسه والتخزين المسموح به.</div></div><div class="tool-view"><div class="tool-hint" id="myToolsHint">اختر موقعاً أو أدخل رابطاً. سيبقى كل تبويب محمّلاً عند الانتقال إلى تبويب آخر أو إخفاء هذه النافذة.</div><div id="myToolsFrames" class="tools-frames"></div><div class="tool-fallback"><button id="myToolsRetry" type="button">إعادة تحميل التبويب</button><button id="myToolsExternal2" type="button">فتح الموقع في تبويب خارجي</button></div></div></div></aside>
 </main>
@@ -2779,7 +2781,7 @@ a,.status-msg{color:#ddd}
 <script>
 (function(){
 'use strict';
-const catalog=[['المساعدون العامون',['Perplexity','https://www.perplexity.ai/'],['ChatGPT','https://chatgpt.com/'],['Claude','https://claude.ai/']],['التطوير والبرمجة',['Base44','https://base44.com/'],['Replit','https://replit.com/'],['Lovable','https://lovable.dev/'],['Cursor','https://cursor.com/']],['صناعة المحتوى',['Beehiiv','https://www.beehiiv.com/'],['Opus Clip','https://www.opus.pro/'],['Descript','https://www.descript.com/'],['Synthesia','https://www.synthesia.io/'],['HeyGen','https://www.heygen.com/'],['Manus AI','https://manus.im/']],['الإنتاجية',['Wispr Flow','https://wisprflow.ai/'],['Superhuman','https://superhuman.com/'],['Granola','https://www.granola.ai/'],['Gamma','https://gamma.app/'],['Otio AI','https://otio.ai/'],['NotebookLM','https://notebooklm.google/'],['Grammarly','https://www.grammarly.com/']],['الإبداع',['Higgsfield','https://higgsfield.ai/'],['Google Veo','https://deepmind.google/models/veo/'],['Canva','https://www.canva.com/'],['Figma','https://www.figma.com/'],['Pika Labs','https://pika.art/'],['Kling','https://klingai.com/'],['Runway','https://runwayml.com/'],['Midjourney','https://www.midjourney.com/'],['Suno','https://suno.com/'],['ElevenLabs','https://elevenlabs.io/']],['الأتمتة والتكامل',['Clay','https://www.clay.com/'],['Apify','https://apify.com/'],['Notion AI','https://www.notion.so/product/ai'],['Gemini','https://gemini.google.com/'],['Chatbase','https://www.chatbase.co/'],['Claude Code','https://www.anthropic.com/claude-code'],['Lindy AI','https://www.lindy.ai/'],['Zapier','https://zapier.com/'],['n8n','https://n8n.io/'],['Softr','https://www.softr.io/']]];
+const catalog=[['الموسيقى والراديو',['Boomplay','https://www.boomplay.com/'],['نجوم FM','https://www.nogoumfm.net/'],['Anghami','https://www.anghami.com/'],['Spotify','https://open.spotify.com/'],['YouTube Music','https://music.youtube.com/'],['SoundCloud','https://soundcloud.com/']],['المساعدون العامون',['Perplexity','https://www.perplexity.ai/'],['ChatGPT','https://chatgpt.com/'],['Claude','https://claude.ai/']],['التطوير والبرمجة',['Base44','https://base44.com/'],['Replit','https://replit.com/'],['Lovable','https://lovable.dev/'],['Cursor','https://cursor.com/']],['صناعة المحتوى',['Beehiiv','https://www.beehiiv.com/'],['Opus Clip','https://www.opus.pro/'],['Descript','https://www.descript.com/'],['Synthesia','https://www.synthesia.io/'],['HeyGen','https://www.heygen.com/'],['Manus AI','https://manus.im/']],['الإنتاجية',['Wispr Flow','https://wisprflow.ai/'],['Superhuman','https://superhuman.com/'],['Granola','https://www.granola.ai/'],['Gamma','https://gamma.app/'],['Otio AI','https://otio.ai/'],['NotebookLM','https://notebooklm.google/'],['Grammarly','https://www.grammarly.com/']],['الإبداع',['Higgsfield','https://higgsfield.ai/'],['Google Veo','https://deepmind.google/models/veo/'],['Canva','https://www.canva.com/'],['Figma','https://www.figma.com/'],['Pika Labs','https://pika.art/'],['Kling','https://klingai.com/'],['Runway','https://runwayml.com/'],['Midjourney','https://www.midjourney.com/'],['Suno','https://suno.com/'],['ElevenLabs','https://elevenlabs.io/']],['الأتمتة والتكامل',['Clay','https://www.clay.com/'],['Apify','https://apify.com/'],['Notion AI','https://www.notion.so/product/ai'],['Gemini','https://gemini.google.com/'],['Chatbase','https://www.chatbase.co/'],['Claude Code','https://www.anthropic.com/claude-code'],['Lindy AI','https://www.lindy.ai/'],['Zapier','https://zapier.com/'],['n8n','https://n8n.io/'],['Softr','https://www.softr.io/']]];
 const panel=document.getElementById('myToolsPanel'),fab=document.getElementById('myToolsFab'),frames=document.getElementById('myToolsFrames'),tabs=document.getElementById('myToolsTabs'),hint=document.getElementById('myToolsHint'),storageKey='mymusic.workspace.tabs.v2';
 let items=[],activeId=null,serial=0;
 function save(){try{localStorage.setItem(storageKey,JSON.stringify({items:items.map(x=>({id:x.id,name:x.name,url:x.url})),activeId:activeId}))}catch(e){}}
@@ -2794,6 +2796,8 @@ function renderTabs(){tabs.replaceChildren();items.forEach(x=>{let b=document.cr
 function render(q=''){let host=document.getElementById('myToolsItems');host.replaceChildren();catalog.forEach(group=>{let matches=group.slice(1).filter(x=>x[0].toLowerCase().includes(q.toLowerCase()));if(!matches.length)return;let section=document.createElement('section');section.className='tool-group';let h=document.createElement('h3');h.textContent=group[0];section.append(h);let list=document.createElement('div');list.className='tool-items';matches.forEach(([name,url])=>{let b=document.createElement('button');b.type='button';b.className='tool-site-button';b.title='فتح '+name+' داخل MyMusic';let logo=document.createElement('img');logo.className='tool-site-logo';logo.alt='';logo.loading='lazy';logo.referrerPolicy='no-referrer';logo.src='https://www.google.com/s2/favicons?domain_url='+encodeURIComponent(url)+'&sz=64';logo.onerror=()=>{if(!logo.dataset.fallback){logo.dataset.fallback='1';try{logo.src=new URL(url).origin+'/favicon.ico';return}catch(e){}}logo.hidden=true};let label=document.createElement('span');label.textContent=name;b.append(logo,label);b.addEventListener('click',()=>addTab(name,url));list.append(b)});section.append(list);host.append(section)})}
 function openCurrentExternal(){let x=items.find(x=>x.id===activeId);if(x)window.open(x.url,'_blank','noopener,noreferrer')}
 document.getElementById('myToolsSearch').addEventListener('input',e=>render(e.target.value));
+document.getElementById('myToolsHeaderButton').addEventListener('click',()=>{show(true);render();});
+document.getElementById('myToolsTranslatePage').addEventListener('click',()=>{const current=items.find(x=>x.id===activeId);const note=document.getElementById('myToolsTranslateNote');if(!current){note.textContent='افتح موقعاً أولاً ثم اضغط ترجمة الصفحة.';return;}const lang=document.getElementById('myToolsTargetLang').value;const translated='https://translate.google.com/translate?sl=auto&tl='+encodeURIComponent(lang)+'&u='+encodeURIComponent(current.url);try{addTab('ترجمة '+current.name,translated);note.textContent='فُتحت محاولة الترجمة في تبويب جديد. إذا منع الموقع التضمين استخدم فتح خارجي.';}catch(e){note.textContent=e.message;}});
 document.getElementById('myToolsGo').addEventListener('click',()=>{try{let url=validUrl(document.getElementById('myToolsUrl').value);addTab(new URL(url).hostname,url)}catch(e){hint.textContent=e.message}});
 document.getElementById('myToolsUrl').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('myToolsGo').click()});
 document.getElementById('myToolsSaveCurrent').addEventListener('click',()=>{let x=items.find(x=>x.id===activeId);if(!x)return;let saved;try{saved=JSON.parse(localStorage.getItem('mymusic.workspace.saved.v1')||'[]')}catch(e){saved=[]}if(!saved.some(y=>y.url===x.url))saved.push({name:x.name,url:x.url});localStorage.setItem('mymusic.workspace.saved.v1',JSON.stringify(saved));hint.textContent='تم حفظ الموقع في قائمة المواقع المحفوظة على هذا الجهاز.'});
@@ -3324,5 +3328,33 @@ button .social-brand-icon,.social-platforms button img,.tool-site-logo{
 })();
 </script>
 
+<style id="mymusic-requested-interface-fixes">
+:root{--bg:#080b12!important;--surface:#101827!important;--surface-2:#172337!important;--border:rgba(104,153,210,.35)!important;--text:#f4f7fb!important;--muted:#aebbd0!important;--primary:#245b9a!important;--primary-dark:#173d69!important;--accent:#64a7e8!important}
+body{background:#080b12!important;background-image:radial-gradient(ellipse at 50% -20%,rgba(36,91,154,.18),transparent 58%)!important;color:#f4f7fb!important}
+.topbar,.footer{background:rgba(8,11,18,.97)!important;border-color:rgba(104,153,210,.32)!important}
+.card,.modal-content,.social-world-card,#myToolsPanel{background:linear-gradient(145deg,#121c2b,#0b111c)!important;border-color:rgba(104,153,210,.32)!important}
+.workshop-hero,.workshop-tile,.vevo-search,.vevo-result,.result-box,.info-box,.playlist-item,.social-panel,.social-subtitle-settings,.url-import-panel{background:#131e2d!important;border-color:rgba(104,153,210,.27)!important;color:#f4f7fb!important}
+a,.info-box h4,.workshop-tile strong,.workshop-chip,.status-msg{color:#75b8f2!important}
+.btn,.btn:hover,.tab-btn.active,.brand-badge{background:linear-gradient(135deg,#245b9a,#173d69)!important;border-color:#64a7e8!important;color:#fff!important}
+.btn-secondary,.nav-btn,.tab-btn{background:#172337!important;border-color:rgba(104,153,210,.35)!important;color:#f4f7fb!important}
+input,select,textarea{background:#111c2b!important;color:#f4f7fb!important;border-color:rgba(104,153,210,.35)!important}
+input::placeholder,textarea::placeholder{color:#9aabc2!important}
+.ad-slot{background:#101827!important;border-color:rgba(104,153,210,.35)!important;color:#aebbd0!important}
+#myToolsFab,#mmMiniPlayerToggle,#mmFloatingMediaPanel{display:none!important}
+.my-tools-header-button{display:inline-flex;align-items:center;justify-content:center;margin-top:8px;padding:7px 13px;border:1px solid #64a7e8;border-radius:10px;background:#173d69;color:#fff;font:700 13px Cairo,sans-serif;cursor:pointer}
+#myToolsPanel{inset:3vh 3vw!important;background:#0d1725!important;border:1px solid #3979b8!important}
+#myToolsPanel .tools-head{background:#080d16!important;border-color:#3979b8!important}
+#myToolsPanel button{border-color:#3979b8!important}
+.mytools-translatebar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:9px 12px;background:#111c2b;border-bottom:1px solid #315b86}
+.mytools-translatebar label{font-weight:700}
+.mytools-translatebar select{min-width:130px;padding:7px;border-radius:8px}
+.mytools-translatebar button{padding:8px 13px;border-radius:8px;background:#245b9a;color:#fff;border:1px solid #64a7e8;cursor:pointer}
+.mytools-translatebar small{flex-basis:100%;color:#aebbd0}
+#memberMenuButton{border-color:#3979b8!important;background:#111c2b!important;color:#75b8f2!important}
+#memberCenter .mc-drawer{border-color:#3979b8!important;background:linear-gradient(160deg,#172337,#090f18 75%)!important}
+#memberCenter h2,#memberCenter h3{color:#9ccfff!important}
+#memberCenter .mc-close,#memberCenter .mc-nav button,#memberCenter .mc-section,#memberCenter .mc-profile,#memberCenter .mc-action,#memberCenter .mc-plan{border-color:#315b86!important;background:#142238!important;color:#f4f7fb!important}
+@media(max-width:600px){.my-tools-header-button{font-size:12px;padding:6px 10px}.mytools-translatebar{align-items:stretch}.mytools-translatebar select,.mytools-translatebar button{width:100%}}
+</style>
 </body>
   </html>
