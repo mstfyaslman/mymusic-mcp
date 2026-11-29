@@ -3568,12 +3568,13 @@ a,.info-box h4,.workshop-tile strong,.workshop-chip,.status-msg{color:#fff!impor
     }else{
       // Yandex field works as an address/search bar inside MyMusic's existing browser.
       var candidate=query;
-      if(/^www\\./i.test(candidate)) candidate='https://'+candidate;
-      if(/^https?:\\/\\//i.test(candidate)){
+      if(candidate.indexOf('www.')===0) candidate='https://'+candidate;
+      if(candidate.indexOf('http://')===0||candidate.indexOf('https://')===0){
         try{var parsed=new URL(candidate);if(parsed.protocol!=='http:'&&parsed.protocol!=='https:')throw new Error();url=parsed.href;}
         catch(e){if(status)status.textContent='رابط الموقع غير صحيح.';return;}
-      }else if(/^[a-z0-9-]+(\\.[a-z0-9-]+)+(\\/.*)?$/i.test(candidate)){
-        url='https://'+candidate;
+      }else if(candidate.indexOf('.')>0&&candidate.indexOf(' ')===-1){
+        try{url=new URL('https://'+candidate).href;}
+        catch(e){url='https://yandex.com/search/?text='+encodeURIComponent(query);}
       }else{
         url='https://yandex.com/search/?text='+encodeURIComponent(query);
       }
