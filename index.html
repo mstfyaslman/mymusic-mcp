@@ -3141,7 +3141,7 @@ button .social-brand-icon,.social-platforms button img,.tool-site-logo{
   say("جارٍ تحليل الصوت وترجمة الكلام...");
   const r=await fetch("/api/social-live-translate",{method:"POST",body:form});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"تعذر تحليل الصوت.");
   const raw=String(d.text||"").replace(/```(?:srt)?/gi,"").trim();if(!raw||raw==="NO_SPEECH")return;
-  const clean=raw.replace(/^d+s*$/gm,"").replace(/d{2}:d{2}:d{2}[,.]d{3}s*-->s*d{2}:d{2}:d{2}[,.]d{3}/g,"").trim();
+  const clean=raw.replace(/^\d+\s*$/gm,"").replace(/\d{2}:\d{2}:\d{2}[,.]\d{3}\s*-->\s*\d{2}:\d{2}:\d{2}[,.]\d{3}/g,"").trim();
   if(clean)liveResult.value=(liveResult.value+"\n"+clean).trim().slice(-12000);
   say("تتم الترجمة المباشرة. قد يوجد تأخير قصير بسبب معالجة الصوت سحابيًا.");
  }
