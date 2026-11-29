@@ -852,6 +852,17 @@ a,.status-msg{color:#ddd}
   </header>
 
   <main class="container">
+    <section id="mmMagazineSearchHub" aria-label="بحث Google وYandex">
+      <form class="mm-mag-search" id="mmGoogleSearchForm" data-engine="google">
+        <label for="mmGoogleSearchInput">بحث Google</label>
+        <div class="mm-mag-search-row"><input id="mmGoogleSearchInput" type="search" placeholder="ابحث عن موضوع أو معلومة أو موقع..." autocomplete="off"><button type="submit">بحث Google</button></div>
+      </form>
+      <form class="mm-mag-search" id="mmYandexSearchForm" data-engine="yandex">
+        <label for="mmYandexSearchInput">بحث Yandex</label>
+        <div class="mm-mag-search-row"><input id="mmYandexSearchInput" type="search" placeholder="ابحث عبر Yandex..." autocomplete="off"><button type="submit">بحث Yandex</button></div>
+      </form>
+      <p id="mmMagazineSearchStatus" role="status">تُفتح نتائج البحث داخل نافذة التصفح المدمجة في MyMusic. قد تمنع بعض محركات البحث عرض النتائج داخل إطار مضمّن.</p>
+    </section>
     <!-- مساحة إعلانية علوية للربح -->
     <div class="ad-slot" id="adTopBanner">
       <span>مساحة إعلانية (728x90 / Responsive)</span>
@@ -3426,7 +3437,9 @@ a,.info-box h4,.workshop-tile strong,.workshop-chip,.status-msg{color:#fff!impor
  const result=document.getElementById('mmSocialAutoTextResult');
  if(!fab||!menu||!stage)return;
  function syncVisibility(){
-   const hasFacebook=!!stage.querySelector('iframe[src*="facebook"],iframe[src*="fb.watch"],iframe[src*="fb.com"]');
+   const fbButton=document.querySelector('[data-social-platform="facebook"]');
+   const facebookSelected=!!(fbButton&&fbButton.classList.contains('active'));
+   const hasFacebook=facebookSelected||!!stage.querySelector('iframe[src*="facebook"],iframe[src*="fb.watch"],iframe[src*="fb.com"],blockquote');
    fab.style.display=hasFacebook?'flex':'none';
    if(!hasFacebook){menu.classList.remove('open');result.style.display='none';}
  }
@@ -3532,5 +3545,35 @@ a,.info-box h4,.workshop-tile strong,.workshop-chip,.status-msg{color:#fff!impor
 </div>
 <div id="mmSocialAutoTextResult" aria-live="polite"></div>
 
+
+<style id="mymusic-magazine-search-style">
+#mmMagazineSearchHub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px;padding:13px;background:#080d18;border:1px solid #243d76}
+.mm-mag-search{min-width:0;padding:10px;background:#0b1732;border:1px solid rgba(115,150,220,.34)}
+.mm-mag-search label{display:block;margin-bottom:7px;color:#fff;font-weight:800;font-size:13px}
+.mm-mag-search-row{display:flex;gap:7px;min-width:0}
+.mm-mag-search-row input{flex:1;min-width:0;padding:9px 10px!important;border:1px solid #45649b!important;background:#050914!important;color:#fff!important}
+.mm-mag-search-row button{flex:0 0 auto;padding:8px 11px;border:1px solid #fff;background:#780019;color:#fff;font:700 12px Cairo, sans-serif;cursor:pointer}
+#mmMagazineSearchStatus{grid-column:1/-1;color:#cbd7ee;font-size:11px;line-height:1.6}
+@media(max-width:620px){#mmMagazineSearchHub{grid-template-columns:1fr;gap:8px;padding:9px}.mm-mag-search{padding:8px}.mm-mag-search-row button{padding:7px 9px;font-size:11px}}
+</style>
+<script id="mymusic-magazine-search-runtime">
+(function(){
+  var status=document.getElementById('mmMagazineSearchStatus');
+  function openSearch(engine,inputId){
+    var input=document.getElementById(inputId),query=input&&input.value.trim();
+    if(!query){if(status)status.textContent='اكتب الموضوع الذي تريد البحث عنه أولاً.';if(input)input.focus();return;}
+    var url=engine==='google'?'https://www.google.com/search?q='+encodeURIComponent(query):'https://yandex.com/search/?text='+encodeURIComponent(query);
+    var launcher=document.getElementById('myToolsHeaderButton');
+    var address=document.getElementById('myToolsUrl'),go=document.getElementById('myToolsGo');
+    if(!launcher||!address||!go){if(status)status.textContent='مساحة التصفح الداخلية غير جاهزة حالياً.';return;}
+    launcher.click();
+    address.value=url;
+    go.click();
+    if(status)status.textContent='تم إرسال البحث إلى نافذة التصفح داخل MyMusic. إذا منع محرك البحث العرض المضمّن، استخدم خيار الفتح الخارجي من نافذة التصفح.';
+  }
+  document.getElementById('mmGoogleSearchForm').addEventListener('submit',function(e){e.preventDefault();openSearch('google','mmGoogleSearchInput')});
+  document.getElementById('mmYandexSearchForm').addEventListener('submit',function(e){e.preventDefault();openSearch('yandex','mmYandexSearchInput')});
+})();
+</script>
 </body>
   </html>
