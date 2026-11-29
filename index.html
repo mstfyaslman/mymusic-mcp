@@ -553,6 +553,14 @@
 .mm-subtitle-controls button[aria-pressed=true]{background:#5a4827;border-color:#e0c27e;}
 @media(max-width:600px){.mm-subtitle-card{padding:9px 12px;gap:4px}.mm-subtitle-controls button{padding:4px 9px;font-size:11px}}
 
+
+/* Compact language selector and controls without changing button actions */
+#aiTargetLang{flex:0 1 190px!important;min-width:145px!important;width:auto!important;max-width:100%;padding:8px 10px;font-size:.88rem;border-radius:9px;}
+#aiTargetLang:focus{outline:2px solid var(--primary);outline-offset:1px;}
+.input-row:has(#aiTargetLang){align-items:center;gap:7px;}
+.input-row:has(#aiTargetLang) .btn{padding:8px 12px;font-size:.88rem;border-radius:9px;}
+@media(max-width:600px){#aiTargetLang{flex:1 1 100%!important;width:100%!important}.input-row:has(#aiTargetLang) .btn{padding:7px 10px;font-size:.84rem;}}
+
 </style>
 
 <style id="mymusic-global-dark-refresh">
@@ -1102,7 +1110,7 @@ a,.status-msg{color:#ddd}
               <input type="file" id="aiMediaVideoFile" accept="video/*,.mp4,.m4v,.mov,.webm,.mkv,.avi,.mpeg,.mpg,.3gp,.ts" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;" />
             </div>
             <div class="input-row">
-              <select id="aiTargetLang">
+              <select id="aiTargetLang" aria-label="اختيار لغة الترجمة" title="اختر اللغة التي تريد الترجمة إليها">
                 <option value="العربية">الترجمة إلى: العربية</option>
                 <option value="English">الترجمة إلى: الإنجليزية</option>
                 <option value="Français">الترجمة إلى: الفرنسية</option>
@@ -1422,6 +1430,10 @@ a,.status-msg{color:#ddd}
         if(idx!==lastRenderedSubtitleIndex){
           en.textContent=original.text||"";
           ar.textContent=translated?translated.text:"";
+          var selectedLang=document.getElementById("aiTargetLang");
+          var langValue=selectedLang?selectedLang.value:"العربية";
+          ar.lang=langValue==="العربية"?"ar":langValue;
+          ar.dir=/^(العربية|فارسی)$/.test(langValue)?"rtl":"auto";
           var card=overlay.querySelector(".mm-subtitle-card");
           if(card){card.classList.remove("mm-rise","mm-fall");void card.offsetWidth;card.classList.add(subtitleDirection==="up"?"mm-rise":"mm-fall");}
           lastRenderedSubtitleIndex=idx;
@@ -2066,7 +2078,7 @@ a,.status-msg{color:#ddd}
           subtitleCues=parseSrtCues(translated);
           if(!originalSubtitleCues.length||!subtitleCues.length)throw new Error("تم استخراج النص لكن تعذر تجهيز توقيتات الترجمة المتزامنة.");
           subtitleFrozen=false;lastRenderedSubtitleIndex=-1;
-          setStatus(aiMediaStatus,"اكتملت الترجمة الثنائية المتزامنة: الإنجليزية في الأعلى والعربية أسفلها داخل منتصف الشاشة. يمكنك تثبيتها مؤقتاً أو تغيير اتجاه الحركة.","success");
+          setStatus(aiMediaStatus,"اكتملت الترجمة المتزامنة: النص الأصلي بالأعلى والترجمة إلى "+document.getElementById("aiTargetLang").value+" أسفله. يمكنك تغيير اللغة وإعادة الترجمة، أو تثبيت السطر مؤقتاً وتغيير اتجاه الحركة.","success");
           startYouTubeSubtitleSync();
         }catch(err){setStatus(aiMediaStatus,err.message,"error");}
         finally{btn.disabled=false;}
