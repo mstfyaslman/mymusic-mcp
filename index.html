@@ -1401,6 +1401,15 @@ a,.status-msg{color:#ddd}
         return getMediaKind(file) !== "";
       }
 
+      function isGeminiTranscriptionFormat(file) {
+        if (!file) return false;
+        var mime = (file.type || "").toLowerCase().split(";")[0].trim();
+        var supportedMime = /^(audio\/(mpeg|mp3|wav|x-wav|ogg|flac|mp4|webm|aac|3gpp|x-m4a|aiff)|video\/(mp4|mpeg|quicktime|webm|x-msvideo|x-ms-wmv|x-flv|3gpp|x-m4v))$/;
+        if (supportedMime.test(mime)) return true;
+        var name = (file.name || "").toLowerCase();
+        return /\.(mp3|wav|m4a|aac|ogg|flac|aiff|aif|mp4|m4v|mov|webm|avi|wmv|flv|mpeg|mpg|3gp)$/i.test(name);
+      }
+
       var activeLocalFile = null;
       var currentYouTubeId = null;
       var subtitleCues = [];
@@ -1913,6 +1922,7 @@ a,.status-msg{color:#ddd}
       }
       async function transcribeAndTranslateFile(file) {
         if(!file) throw new Error("اختر ملف صوت أو فيديو أولاً.");
+        if(!isGeminiTranscriptionFormat(file)) throw new Error("صيغة الملف مناسبة للتشغيل المحلي لكنها غير مدعومة حاليًا للترجمة عبر Gemini. استخدم MP3 أو WAV أو M4A أو AAC أو OGG أو FLAC أو MP4 أو MOV أو WebM أو AVI.");
         if(file.size>90*1024*1024) throw new Error("حجم الملف أكبر من 90 ميجابايت. استخدم صوتاً مضغوطاً أو قسّم الملف إلى أجزاء.");
         var duration=await getMediaDurationSeconds(file);
         if(duration>34200) throw new Error("الحد الأقصى الحالي لمدة الملف الصوتي 9 ساعات ونصف لكل معالجة. قسّم التسجيل إلى ملفات أقصر.");
