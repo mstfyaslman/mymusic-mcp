@@ -1079,8 +1079,11 @@ a,.status-msg{color:#ddd}
               <div class="progress-track" role="progressbar" aria-label="تقدم جلب الملف" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" id="mediaProgressFill"></div></div>
               <div class="progress-meta"><span id="mediaProgressStatus">جاهز لاستيراد رابط</span><strong id="mediaProgressPercent">0%</strong></div>
             </div>
-            <div class="input-row">
-              <input type="file" id="aiMediaFile" accept=".mp3,.wav,.m4a,.aac,.ogg,.flac,.opus,.wma,.aiff,.aif,.mp4,.m4v,.mov,.webm,.mkv,.avi,.mpeg,.mpg,.3gp,.ts,audio/*,video/*" />
+            <div class="input-row" style="gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary" id="aiPickAudioBtn">🎵 اختيار ملف صوت من الهاتف</button>
+              <button type="button" class="btn btn-secondary" id="aiPickVideoBtn">🎬 اختيار فيديو من الهاتف</button>
+              <input type="file" id="aiMediaFile" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac,.opus,.wma,.aiff,.aif" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;" />
+              <input type="file" id="aiMediaVideoFile" accept="video/*,.mp4,.m4v,.mov,.webm,.mkv,.avi,.mpeg,.mpg,.3gp,.ts" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;" />
             </div>
             <div class="input-row">
               <select id="aiTargetLang">
@@ -1452,6 +1455,33 @@ a,.status-msg{color:#ddd}
           return;
         }
         activeLocalFile = file;
+      });
+
+      // Separate native Android pickers avoid the documents-only chooser shown
+      // when audio and video MIME types are combined in one input.
+      var aiMediaVideoFileInput = document.getElementById("aiMediaVideoFile");
+      document.getElementById("aiPickAudioBtn").addEventListener("click", function () {
+        aiMediaFileInput.click();
+      });
+      document.getElementById("aiPickVideoBtn").addEventListener("click", function () {
+        aiMediaVideoFileInput.click();
+      });
+      aiMediaVideoFileInput.addEventListener("change", function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (!isSupportedMediaFile(file) || !(file.type || "").toLowerCase().startsWith("video/")) {
+          setStatus(aiMediaStatus, "اختر ملف فيديو بصيغة مدعومة من الهاتف.", "error");
+          e.target.value = "";
+          activeLocalFile = null;
+          return;
+        }
+        activeLocalFile = file;
+        // Keep the currently selected media available to all existing translation actions.
+        try {
+          var transfer = new DataTransfer();
+          transfer.items.add(file);
+          aiMediaFileInput.files = transfer.files;
+        } catch (error) {}
       });
 
       document.getElementById("saveTrackBtn").addEventListener("click", function () {
@@ -1846,6 +1876,31 @@ a,.status-msg{color:#ddd}
         if(parsed.protocol!=="https:" && parsed.protocol!=="http:"){setStatus(aiMediaStatus,"استخدم رابط HTTPS أو HTTP مباشر.","error");return;}
         btn.disabled=true; updateMediaProgress(0,"جاري الاتصال بمصدر الملف...");
         try{
+          // YouTube/VEVO share links are not direct media files. Send them to the
+          // server-side Gemini video transcription route instead of the raw-file proxy.
+          var youtubeId = extractYouTubeId(parsed.href);
+          if (youtubeId) {
+            currentYouTubeId = youtubeId;
+            playEmbeddedYouTube(youtubeId, clipTitleInput.value.trim() || "فيديو مستورد", clipArtistInput.value.trim());
+            updateMediaProgress(35, "تم التعرف على رابط YouTube؛ جاري استخراج الكلام والتوقيتات...");
+            var youtubeResult = await safeFetchJson("/api/transcribe-youtube", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ url: "https://www.youtube.com/watch?v=" + youtubeId })
+            });
+            if (!youtubeResult.text || youtubeResult.text.trim() === "NO_SPEECH") {
+              throw new Error("لم يتم العثور على كلام أو كلمات واضحة في صوت الفيديو.");
+            }
+            aiTranscriptOut.textContent = youtubeResult.text;
+            updateMediaProgress(70, "تم استخراج النص؛ جاري ترجمته...");
+            var youtubeTranslation = await translateSrtText(youtubeResult.text, document.getElementById("aiTargetLang").value);
+            aiTranslationOut.textContent = youtubeTranslation;
+            subtitleCues = parseSrtCues(youtubeTranslation);
+            updateMediaProgress(100, "اكتملت ترجمة رابط الفيديو.");
+            startYouTubeSubtitleSync();
+            setStatus(aiMediaStatus, "تم استخراج الكلام وترجمة رابط الفيديو بنجاح.", "success");
+            return;
+          }
           // Fetch direct media through the same-origin Cloudflare Function so source CORS
           // restrictions do not block the browser. This accepts direct media files only.
           var response=await fetch("/api/media-fetch?url="+encodeURIComponent(parsed.href),{method:"GET",cache:"no-store",credentials:"same-origin"});
@@ -1879,7 +1934,7 @@ a,.status-msg{color:#ddd}
           setStatus(aiMediaStatus,"اكتمل جلب الملف وترجمته. يمكنك الآن إنشاء الدبلجة الصوتية.","success");
         }catch(error){
           updateMediaProgress(0,"تعذر جلب الرابط");
-          var message=/Failed to fetch|CORS|NetworkError/i.test(error.message)?"المصدر يمنع الوصول المباشر من المتصفح (CORS) أو يتطلب تسجيل دخول. نزّل الملف المصرح لك به وارفعه من جهازك.":error.message;
+          var message=/Failed to fetch|CORS|NetworkError/i.test(error.message)?"المصدر يمنع الوصول المباشر أو يتطلب تسجيل دخول. جرّب رابط ملف MP4/MP3 مباشر أو اختر الملف من الهاتف.":error.message;
           setStatus(aiMediaStatus,message,"error");
         }finally{btn.disabled=false;}
       });
