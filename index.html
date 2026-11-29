@@ -497,8 +497,7 @@
     .social-account-item{background:#0b1830;border:1px solid #65172b;border-radius:10px;padding:10px;margin:8px 0}
     .social-account-item img,.social-account-item video{width:100%;max-height:260px;object-fit:contain;border-radius:8px;background:#050608}
     .social-small{font-size:.8rem;opacity:.8}
-    @media(max-width:760px){.social-grid{grid-template-columns:1fr}.social-world-card{padding:12px}}
-  
+    @media(max-width:760px){.social-grid{grid-template-columns:1fr}.social-world-card{padding:12px}}  
     /* On-screen subtitle controls for Social World */
     .social-embed-stage{position:relative;display:block}
     .social-subtitle-overlay{position:absolute;z-index:20;left:5%;right:5%;bottom:18px;text-align:center;pointer-events:none;display:none}
@@ -997,8 +996,7 @@ a,.status-msg{color:#ddd}
           <div class="vevo-search" id="vevoSearchBox">
             <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;">
               <strong class="platform-brand platform-vevo" aria-label="VEVO"><span class="vevo-wordmark">VEVO</span></strong>
-              <span class="workshop-chip">بحث من قنوات VEVO الرسمية داخل MyMusic</span>
-            </div>
+              <span class="workshop-chip">بحث من قنوات VEVO الرسمية داخل MyMusic</span>            </div>
             <div class="input-row" style="margin-top:10px;">
               <input type="text" id="vevoQuery" class="brand-search brand-vevo" placeholder="ابحث باسم الفنان أو الأغنية..." />              <button type="button" class="btn brand-button-vevo" id="vevoSearchBtn">بحث فيديوهات VEVO</button>
             </div>
@@ -1497,8 +1495,7 @@ a,.status-msg{color:#ddd}
         if(!overlay)return;
         var idx=originalSubtitleCues.findIndex(function(c){return timeMs>=c.start&&timeMs<c.end;});
         if(idx<0){overlay.style.display="none";lastRenderedSubtitleIndex=-1;return;}
-        var original=originalSubtitleCues[idx];
-        var translated=subtitleCues[idx];
+        var original=originalSubtitleCues[idx];        var translated=subtitleCues[idx];
         var en=overlay.querySelector("#mmSubtitleEnglish"),ar=overlay.querySelector("#mmSubtitleArabic");        if(!en||!ar)return;
         if(idx!==lastRenderedSubtitleIndex){
           en.textContent=original.text||"";
@@ -1997,8 +1994,7 @@ a,.status-msg{color:#ddd}
           if(duration>34200) throw new Error("الحد الأقصى الحالي لمدة الملف الصوتي 9 ساعات ونصف لكل معالجة.");
           if(getMediaKind(file)==="video" && duration>3600) throw new Error("لترجمة فيديو أطول من ساعة، استخرج الصوت أولاً ثم ارفعه.");
           formData = new FormData();
-          formData.append("file",file,file.name||"mymusic-media");
-          formData.append("uploadOnly","1");          uploaded = await safeFetchJson("/api/transcribe",{method:"POST",body:formData});
+          formData.append("file",file,file.name||"mymusic-media");          formData.append("uploadOnly","1");          uploaded = await safeFetchJson("/api/transcribe",{method:"POST",body:formData});
         }
         var transcriptParts=[], segmentSeconds=900, segmentCount=Math.ceil(duration/segmentSeconds);
         try {
@@ -2497,8 +2493,7 @@ a,.status-msg{color:#ddd}
             var finalSrt=translated.join("\n\n");
             document.getElementById("socialSrtText").value=finalSrt;subtitleCues=parseSocialSrt(finalSrt);subtitleClock=0;paintSubtitle();
             subtitleStatus.textContent="اكتملت ترجمة "+subtitleCues.length+" سطر مع التحقق من ثبات التوقيتات. اضغط بدء ساعة الترجمة عند بداية الفيديو.";
-          }catch(e){subtitleStatus.textContent=e.message;}          finally{btn.disabled=false;}
-        });
+          }catch(e){subtitleStatus.textContent=e.message;}          finally{btn.disabled=false;}        });
         document.getElementById("socialSyncPlayBtn").addEventListener("click",function(){if(subtitleRunning)return;subtitleRunning=true;subtitleLastTick=performance.now();subtitleTimer=requestAnimationFrame(tickSubtitle);});
         document.getElementById("socialSyncPauseBtn").addEventListener("click",function(){subtitleRunning=false;if(subtitleTimer)cancelAnimationFrame(subtitleTimer);});
         document.getElementById("socialSyncResetBtn").addEventListener("click",function(){subtitleRunning=false;if(subtitleTimer)cancelAnimationFrame(subtitleTimer);subtitleClock=0;paintSubtitle();});
@@ -2997,8 +2992,7 @@ document.getElementById('myLearningCopy').addEventListener('click',async()=>{try
  '<button type="button" data-action="translate"><span>文</span><b>ترجمة</b><small>ترجمة الوسيط الحالي بالتزامن</small></button>'+
  '<button type="button" data-action="video"><span>▶</span><b>فيديو</b><small>اختيار فيديو وتشغيله</small></button>'+
  '<button type="button" data-action="audio"><span>♫</span><b>صوتي</b><small>اختيار ملف صوت وتشغيله</small></button>'+ '<p class="mm-float-status" aria-live="polite">اختر وظيفة لبدء العمل.</p>';
- document.body.appendChild(panel);document.body.appendChild(button);
- function close(){panel.classList.remove("open");button.setAttribute("aria-expanded","false");}
+ document.body.appendChild(panel);document.body.appendChild(button); function close(){panel.classList.remove("open");button.setAttribute("aria-expanded","false");}
  button.addEventListener("click",function(){var isOpen=panel.classList.toggle("open");button.setAttribute("aria-expanded",String(isOpen));});
  panel.querySelector("[data-close]").addEventListener("click",close);
  panel.addEventListener("click",function(e){
@@ -3205,7 +3199,7 @@ button .social-brand-icon,.social-platforms button img,.tool-site-logo{
     </div>
    </article>
   </div>
-  <div class="mm-edu-viewer">
+  <div class="mm-edu-viewer" id="mmEduViewer">
    <div class="mm-edu-viewer-top"><div><span class="mm-edu-eyebrow">INTEGRATED LEARNING BROWSER</span><h3 id="mmEduViewerTitle">افتح أي منصة تعليمية داخل MyMusic</h3></div><div class="mm-edu-viewer-actions"><a id="mmEduExternal" href="https://moe.gov.eg/ar/" target="_blank" rel="noopener noreferrer">فتح خارج الموقع ↗</a><button type="button" id="mmEduClose">إغلاق العرض</button></div></div>
    <p id="mmEduViewerNote" class="mm-edu-note">سنحاول عرض الموقع هنا. بعض الجهات تمنع التضمين داخل مواقع أخرى؛ في هذه الحالة استخدم رابط الفتح الخارجي. لا يعني ظهور الموقع هنا وجود شراكة أو اعتماد رسمي.</p>
    <iframe id="mmEduFrame" title="Educational website viewer" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen; autoplay" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads"></iframe>
@@ -3321,7 +3315,7 @@ button .social-brand-icon,.social-platforms button img,.tool-site-logo{
      batch.forEach((x,i)=>{const value=translated.get(i);if(value)x.node.nodeValue=value;});done+=batch.length;
     }
     try{localStorage.setItem('mymusic.site.language',code)}catch(e){}
-   }catch(error){nodes.forEach(x=>{if(!x.node.isConnected)return;if(x.node.nodeValue!==x.original&&!x.node.nodeValue.trim().startsWith('[['))return;});alert('تعذر إكمال ترجمة الواجهة: '+error.message+' — يمكنك إعادة المحاولة أو اختيار العربية.');}
+   }catch(error){nodes.forEach(x=>{if(x.node.isConnected)x.node.nodeValue=x.original;});document.documentElement.lang='ar';document.documentElement.dir='rtl';lang.value='ar';alert('تعذر إكمال ترجمة الواجهة: '+error.message+' — أُعيدت الصفحة إلى العربية ويمكنك إعادة المحاولة.');}
    finally{lang.disabled=false;busy=false;}
   }
   lang.addEventListener('change',()=>applyLanguage(lang.value));
