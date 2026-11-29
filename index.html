@@ -857,9 +857,9 @@ a,.status-msg{color:#ddd}
         <label for="mmGoogleSearchInput">بحث Google</label>
         <div class="mm-mag-search-row"><input id="mmGoogleSearchInput" type="search" placeholder="ابحث عن موضوع أو معلومة أو موقع..." autocomplete="off"><button type="submit">بحث Google</button></div>
       </form>
-      <form class="mm-mag-search" id="mmYandexSearchForm" data-engine="yandex">
-        <label for="mmYandexSearchInput">بحث Yandex</label>
-        <div class="mm-mag-search-row"><input id="mmYandexSearchInput" type="search" placeholder="ابحث عبر Yandex..." autocomplete="off"><button type="submit">بحث Yandex</button></div>
+      <form class="mm-mag-search" id="mmYandexSearchForm" data-engine="yandex-browser">
+        <label for="mmYandexSearchInput">متصفح Yandex | افتح موقعاً أو ابحث</label>
+        <div class="mm-mag-search-row"><input id="mmYandexSearchInput" type="text" placeholder="اكتب رابط موقع أو كلمة للبحث..." autocomplete="off" inputmode="url"><button type="submit">فتح في المتصفح</button></div>
       </form>
       <p id="mmMagazineSearchStatus" role="status">تُفتح نتائج البحث داخل نافذة التصفح المدمجة في MyMusic. قد تمنع بعض محركات البحث عرض النتائج داخل إطار مضمّن.</p>
     </section>
@@ -3561,15 +3561,32 @@ a,.info-box h4,.workshop-tile strong,.workshop-chip,.status-msg{color:#fff!impor
   var status=document.getElementById('mmMagazineSearchStatus');
   function openSearch(engine,inputId){
     var input=document.getElementById(inputId),query=input&&input.value.trim();
-    if(!query){if(status)status.textContent='اكتب الموضوع الذي تريد البحث عنه أولاً.';if(input)input.focus();return;}
-    var url=engine==='google'?'https://www.google.com/search?q='+encodeURIComponent(query):'https://yandex.com/search/?text='+encodeURIComponent(query);
+    if(!query){if(status)status.textContent='اكتب كلمة البحث أو رابط الموقع أولاً.';if(input)input.focus();return;}
+    var url;
+    if(engine==='google'){
+      url='https://www.google.com/search?q='+encodeURIComponent(query);
+    }else{
+      // Yandex field works as an address/search bar inside MyMusic's existing browser.
+      var candidate=query;
+      if(/^www\\./i.test(candidate)) candidate='https://'+candidate;
+      if(/^https?:\\/\\//i.test(candidate)){
+        try{var parsed=new URL(candidate);if(parsed.protocol!=='http:'&&parsed.protocol!=='https:')throw new Error();url=parsed.href;}
+        catch(e){if(status)status.textContent='رابط الموقع غير صحيح.';return;}
+      }else if(/^[a-z0-9-]+(\\.[a-z0-9-]+)+(\\/.*)?$/i.test(candidate)){
+        url='https://'+candidate;
+      }else{
+        url='https://yandex.com/search/?text='+encodeURIComponent(query);
+      }
+    }
     var launcher=document.getElementById('myToolsHeaderButton');
     var address=document.getElementById('myToolsUrl'),go=document.getElementById('myToolsGo');
     if(!launcher||!address||!go){if(status)status.textContent='مساحة التصفح الداخلية غير جاهزة حالياً.';return;}
     launcher.click();
     address.value=url;
     go.click();
-    if(status)status.textContent='تم إرسال البحث إلى نافذة التصفح داخل MyMusic. إذا منع محرك البحث العرض المضمّن، استخدم خيار الفتح الخارجي من نافذة التصفح.';
+    if(status)status.textContent=engine==='google'
+      ?'تم إرسال البحث إلى نافذة التصفح داخل MyMusic. قد تمنع بعض المواقع ومحركات البحث العرض داخل الإطار؛ استخدم الفتح الخارجي عند الحاجة.'
+      :'تم فتح الطلب عبر مساحة التصفح المدمجة في MyMusic. اكتب رابطاً لفتح موقع أو كلمة للبحث عبر Yandex. هذا ليس تطبيق Yandex Browser الأصلي، بل مساحة تصفح MyMusic.';
   }
   document.getElementById('mmGoogleSearchForm').addEventListener('submit',function(e){e.preventDefault();openSearch('google','mmGoogleSearchInput')});
   document.getElementById('mmYandexSearchForm').addEventListener('submit',function(e){e.preventDefault();openSearch('yandex','mmYandexSearchInput')});
