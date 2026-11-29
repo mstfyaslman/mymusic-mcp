@@ -1112,8 +1112,8 @@ a,.status-msg{color:#ddd}
             <div class="input-row" style="gap:8px;flex-wrap:wrap;">
               <button type="button" class="btn btn-secondary" id="aiPickAudioBtn">🎵 اختيار ملف صوت من الهاتف</button>
               <button type="button" class="btn btn-secondary" id="aiPickVideoBtn">🎬 اختيار فيديو من الهاتف</button>
-              <input type="file" id="aiMediaFile" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac,.opus,.wma,.aiff,.aif" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;" />
-              <input type="file" id="aiMediaVideoFile" accept="video/*,.mp4,.m4v,.mov,.webm,.mkv,.avi,.wmv,.flv,.mpeg,.mpg,.3gp,.ts" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;" />
+              <input type="file" id="aiMediaFile" accept="audio/*,.mp3,.wav,.m4a,.m4b,.aac,.ogg,.oga,.flac,.opus,.wma,.aiff,.aif,.amr,.ape,.wv,.tta,.caf,.ac3,.eac3,.dts,.mka,.mid,.midi" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;" />
+              <input type="file" id="aiMediaVideoFile" accept="video/*,.mp4,.m4v,.mov,.webm,.mkv,.avi,.wmv,.flv,.mpeg,.mpg,.mpe,.3gp,.3g2,.ts,.mts,.m2ts,.vob,.ogv,.rm,.rmvb,.asf,.divx,.mxf" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;" />
             </div>
             <div class="input-row">
               <select id="aiTargetLang" aria-label="اختيار لغة الترجمة" title="اختر اللغة التي تريد الترجمة إليها">
@@ -1392,8 +1392,8 @@ a,.status-msg{color:#ddd}
         // Android providers can return an empty or generic MIME type.
         // Use the filename extension as a reliable fallback.
         var name = (file.name || "").toLowerCase();
-        if (/\.(mp3|wav|m4a|aac|ogg|flac|opus|wma|aiff|aif)$/i.test(name)) return "audio";
-        if (/\.(mp4|m4v|mov|webm|mkv|avi|wmv|flv|mpeg|mpg|3gp|ts)$/i.test(name)) return "video";
+        if (/\.(mp3|wav|m4a|m4b|aac|ogg|oga|opus|flac|wma|aiff|aif|amr|ape|wv|tta|caf|ac3|eac3|dts|mka|mid|midi)$/i.test(name)) return "audio";
+        if (/\.(mp4|m4v|mov|webm|mkv|avi|wmv|flv|mpeg|mpg|mpe|3gp|3g2|ts|mts|m2ts|vob|ogv|ogg|rm|rmvb|asf|divx|mxf)$/i.test(name)) return "video";
         return "";
       }
 
@@ -1407,7 +1407,55 @@ a,.status-msg{color:#ddd}
         var supportedMime = /^(audio\/(mpeg|mp3|wav|x-wav|ogg|flac|mp4|webm|aac|3gpp|x-m4a|aiff)|video\/(mp4|mpeg|quicktime|webm|x-msvideo|x-ms-wmv|x-flv|3gpp|x-m4v))$/;
         if (supportedMime.test(mime)) return true;
         var name = (file.name || "").toLowerCase();
-        return /\.(mp3|wav|m4a|aac|ogg|flac|aiff|aif|mp4|m4v|mov|webm|avi|wmv|flv|mpeg|mpg|3gp)$/i.test(name);
+        return /\.(mp3|wav|m4a|m4b|aac|ogg|oga|flac|aiff|aif|mp4|m4v|mov|webm|avi|wmv|flv|mpeg|mpg|3gp)$/i.test(name);
+      }
+
+      // Convert uncommon containers/codecs in the browser before sending them to Gemini.
+      // FFmpeg is loaded only on demand, so normal MP3/MP4 workflows stay lightweight.
+      var mmFfmpegPromise = null;
+      async function convertMediaForGemini(file) {
+        if (isGeminiTranscriptionFormat(file)) return file;
+        if (!window.isSecureContext) throw new Error("تحويل الصيغ الإضافية يحتاج فتح MyMusic عبر HTTPS.");
+        if (file.size > 90 * 1024 * 1024) throw new Error("الملف أكبر من 90 ميجابايت؛ قلّل حجمه قبل التحويل.");
+        setStatus(aiMediaStatus, "الصيغة تحتاج تحويلًا للتوافق؛ جاري تحميل محرك التحويل مرة واحدة...", "");
+        if (!mmFfmpegPromise) {
+          mmFfmpegPromise = (async function () {
+            var mod = await import("https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js");
+            var util = await import("https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.1/dist/esm/index.js");
+            var ffmpeg = new mod.FFmpeg();
+            ffmpeg.on("progress", function (event) {
+              if (event && Number.isFinite(event.progress)) setStatus(aiMediaStatus, "جاري تحويل الملف للتوافق: " + Math.round(event.progress * 100) + "%", "");
+            });
+            await ffmpeg.load({
+              coreURL: await util.toBlobURL("https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd/ffmpeg-core.js", "text/javascript"),
+              wasmURL: "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd/ffmpeg-core.wasm"
+            });
+            return { ffmpeg: ffmpeg, util: util };
+          })().catch(function (error) { mmFfmpegPromise = null; throw error; });
+        }
+        var engine = await mmFfmpegPromise;
+        var inputName = "input-" + Date.now() + "." + ((String(file.name || "").match(/\.([a-z0-9]+)$/i) || [,"bin"])[1].toLowerCase());
+        var outputName = getMediaKind(file) === "video" ? "mymusic-compatible.mp4" : "mymusic-compatible.mp3";
+        try {
+          await engine.ffmpeg.writeFile(inputName, new Uint8Array(await file.arrayBuffer()));
+          var args = getMediaKind(file) === "video"
+            ? ["-i", inputName, "-map", "0:v:0", "-map", "0:a:0?", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "28", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", outputName]
+            : ["-i", inputName, "-vn", "-ac", "2", "-ar", "44100", "-c:a", "libmp3lame", "-b:a", "96k", outputName];
+          await engine.ffmpeg.exec(args);
+          var data = await engine.ffmpeg.readFile(outputName);
+          if (!data || !data.length) throw new Error("لم ينتج محرك التحويل ملفًا صالحًا.");
+          var type = getMediaKind(file) === "video" ? "video/mp4" : "audio/mpeg";
+          var converted = new File([data], outputName, { type: type, lastModified: Date.now() });
+          if (converted.size > 90 * 1024 * 1024) throw new Error("حجم الملف بعد التحويل تجاوز 90 ميجابايت.");
+          return converted;
+        } catch (error) {
+          var message = String(error && error.message || error);
+          if (/unknown encoder|encoder .* not found|not found/i.test(message)) throw new Error("محرك التحويل لا يحتوي على المشفّر المطلوب لهذه الصيغة. جرّب MP3 أو MP4 أو WAV أو WebM.");
+          throw new Error("تعذر تحويل هذه الصيغة: " + message.slice(0, 220));
+        } finally {
+          try { await engine.ffmpeg.deleteFile(inputName); } catch (e) {}
+          try { await engine.ffmpeg.deleteFile(outputName); } catch (e) {}
+        }
       }
 
       var activeLocalFile = null;
@@ -1922,8 +1970,10 @@ a,.status-msg{color:#ddd}
       }
       async function transcribeAndTranslateFile(file) {
         if(!file) throw new Error("اختر ملف صوت أو فيديو أولاً.");
-        if(!isGeminiTranscriptionFormat(file)) throw new Error("صيغة الملف مناسبة للتشغيل المحلي لكنها غير مدعومة حاليًا للترجمة عبر Gemini. استخدم MP3 أو WAV أو M4A أو AAC أو OGG أو FLAC أو MP4 أو MOV أو WebM أو AVI.");
-        if(file.size>90*1024*1024) throw new Error("حجم الملف أكبر من 90 ميجابايت. استخدم صوتاً مضغوطاً أو قسّم الملف إلى أجزاء.");
+        if(!getMediaKind(file)) throw new Error("لم أتمكن من تحديد نوع الملف. اختر ملف صوت أو فيديو معروف الامتداد.");
+        if(file.size>90*1024*1024) throw new Error("حجم الملف أكبر من 90 ميجابايت. استخدم ملفًا أصغر أو اضغطه أولاً.");
+        file = await convertMediaForGemini(file);
+        if(file !== activeLocalFile) { activeLocalFile = file; playLocalMediaFile(file); }
         var duration=await getMediaDurationSeconds(file);
         if(duration>34200) throw new Error("الحد الأقصى الحالي لمدة الملف الصوتي 9 ساعات ونصف لكل معالجة. قسّم التسجيل إلى ملفات أقصر.");
         if(getMediaKind(file)==="video" && duration>3600) throw new Error("لترجمة فيديو أطول من ساعة، اضغط «تحويل الفيديو إلى صوت» أولاً، ثم ارفع المسار الصوتي الناتج. ترجمة الصوت تدعم التقسيم إلى أجزاء حتى 3 ساعات وأكثر.");
