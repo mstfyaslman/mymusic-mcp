@@ -873,7 +873,7 @@ a,.status-msg{color:#ddd}
     </section>
 
     <section class="workshop-hero" id="workshopSection">
-      <figure class="mymusic-cover-figure"><img src="/cover.jpg" alt="غلاف MyMusic" loading="eager"><figcaption>MyMusic · اكتشف واستمع وتعلّم</figcaption></figure>
+      <figure class="mymusic-cover-figure mm-youtube-cover"><img src="/cover.jpg" alt="غلاف MyMusic" loading="eager"><a class="mm-youtube-cover-launch" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="فتح YouTube في علامة تبويب جديدة" title="فتح YouTube مع إبقاء MyMusic مفتوحاً"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg></a><figcaption>MyMusic · اكتشف واستمع وتعلّم</figcaption></figure>
       <span class="workshop-chip">MyMusic Learning Lab</span>
       <h2>ورشة العمل والتعلّم الذكي</h2>
       <p>مساحة واحدة للطلاب والمهندسين والأطباء وكل من يريد التعلّم، مع مشغل فيديو وصوت وترجمة وقاموس للمصطلحات.</p>
@@ -3443,6 +3443,20 @@ a,.info-box h4,.workshop-tile strong,.workshop-chip,.status-msg{color:#fff!impor
 .topbar .nav-links .nav-btn:focus-visible{outline:2px solid #c51b3a!important;outline-offset:2px}
 .topbar .nav-links{scrollbar-color:#651126 #000!important}
 @media(max-width:760px){.topbar-inner{background:#000!important}.topbar .nav-links{padding:5px 2px!important}}
+</style>
+<style id="mymusic-youtube-cover-shortcut">
+.mm-youtube-cover{position:relative}
+.mm-youtube-cover .mm-youtube-cover-launch{
+ position:absolute;top:10px;right:10px;z-index:4;width:27px;height:20px;
+ display:grid;place-items:center;padding:0;border-radius:5px;
+ background:rgba(15,0,3,.72);border:1px solid rgba(255,255,255,.72);
+ color:#fff!important;text-decoration:none!important;
+ box-shadow:0 1px 5px rgba(0,0,0,.45);opacity:.92;
+ transition:transform .15s ease,opacity .15s ease,background .15s ease
+}
+.mm-youtube-cover .mm-youtube-cover-launch svg{width:13px;height:13px;display:block}
+.mm-youtube-cover .mm-youtube-cover-launch:hover,
+.mm-youtube-cover .mm-youtube-cover-launch:focus-visible{opacity:1;transform:scale(1.08);background:#b00020;outline:2px solid #fff;outline-offset:2px}
 </style>
 </body>
   </html>
