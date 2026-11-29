@@ -1502,9 +1502,9 @@ a,.status-msg{color:#ddd}
           return;
         }
 
-        if (/^https?:\/\/.+\.(mp4|webm|mp3|wav|m4a|ogg)(\?.*)?$/i.test(urlVal)) {
+        if (/^https?:\/\/.+\.(mp4|m4v|mov|webm|avi|wmv|flv|mpeg|mpg|3gp|mp3|wav|m4a|aac|ogg|flac|aiff|aif|opus|wma)([?#].*)?$/i.test(urlVal)) {
           currentYouTubeId = null;
-          var isAudio = /\.(mp3|wav|m4a|ogg)(\?.*)?$/i.test(urlVal);
+          var isAudio = /\.(mp3|wav|m4a|aac|ogg|flac|aiff|aif|opus|wma)([?#].*)?$/i.test(urlVal);
           playerStage.innerHTML = isAudio
             ? '<audio controls autoplay src="' + escapeHtml(urlVal) + '"></audio>'
             : '<video controls autoplay playsinline src="' + escapeHtml(urlVal) + '"></video>';
