@@ -1413,8 +1413,8 @@ a,.status-msg{color:#ddd}
       // Convert uncommon containers/codecs in the browser before sending them to Gemini.
       // FFmpeg is loaded only on demand, so normal MP3/MP4 workflows stay lightweight.
       var mmFfmpegPromise = null;
-      async function convertMediaForGemini(file) {
-        if (isGeminiTranscriptionFormat(file)) return file;
+      async function convertMediaForGemini(file, forceConvert) {
+        if (isGeminiTranscriptionFormat(file) && !forceConvert) return file;
         if (!window.isSecureContext) throw new Error("تحويل الصيغ الإضافية يحتاج فتح MyMusic عبر HTTPS.");
         if (file.size > 90 * 1024 * 1024) throw new Error("الملف أكبر من 90 ميجابايت؛ قلّل حجمه قبل التحويل.");
         setStatus(aiMediaStatus, "الصيغة تحتاج تحويلًا للتوافق؛ جاري تحميل محرك التحويل مرة واحدة...", "");
@@ -1972,14 +1972,34 @@ a,.status-msg{color:#ddd}
         if(!file) throw new Error("اختر ملف صوت أو فيديو أولاً.");
         if(!getMediaKind(file)) throw new Error("لم أتمكن من تحديد نوع الملف. اختر ملف صوت أو فيديو معروف الامتداد.");
         if(file.size>90*1024*1024) throw new Error("حجم الملف أكبر من 90 ميجابايت. استخدم ملفًا أصغر أو اضغطه أولاً.");
-        file = await convertMediaForGemini(file);
-        if(file !== activeLocalFile) { activeLocalFile = file; playLocalMediaFile(file); }
+        var originalSelectedFile = file;
+        file = await convertMediaForGemini(file, false);
+        if(file !== originalSelectedFile) { activeLocalFile = file; playLocalMediaFile(file); }
+        var conversionApplied = file !== originalSelectedFile;
         var duration=await getMediaDurationSeconds(file);
         if(duration>34200) throw new Error("الحد الأقصى الحالي لمدة الملف الصوتي 9 ساعات ونصف لكل معالجة. قسّم التسجيل إلى ملفات أقصر.");
         if(getMediaKind(file)==="video" && duration>3600) throw new Error("لترجمة فيديو أطول من ساعة، اضغط «تحويل الفيديو إلى صوت» أولاً، ثم ارفع المسار الصوتي الناتج. ترجمة الصوت تدعم التقسيم إلى أجزاء حتى 3 ساعات وأكثر.");
         var formData=new FormData(); formData.append("file",file,file.name||"mymusic-media"); formData.append("uploadOnly","1");
         setStatus(aiMediaStatus,"جاري رفع الملف مرة واحدة إلى Gemini Files API ("+Math.ceil(duration/60)+" دقيقة)...","");
-        var uploaded=await safeFetchJson("/api/transcribe",{method:"POST",body:formData});
+        var uploaded;
+        try {
+          uploaded = await safeFetchJson("/api/transcribe",{method:"POST",body:formData});
+        } catch (uploadError) {
+          // A nominally supported extension may contain an unsupported codec/container.
+          // Retry once after a real transcode instead of rejecting the user's file.
+          if (conversionApplied) throw uploadError;
+          setStatus(aiMediaStatus,"تعذر قبول الترميز الأصلي؛ جاري تحويله لصيغة قياسية ثم إعادة المحاولة...","");
+          file = await convertMediaForGemini(originalSelectedFile, true);
+          activeLocalFile = file;
+          playLocalMediaFile(file);
+          duration = await getMediaDurationSeconds(file);
+          if(duration>34200) throw new Error("الحد الأقصى الحالي لمدة الملف الصوتي 9 ساعات ونصف لكل معالجة.");
+          if(getMediaKind(file)==="video" && duration>3600) throw new Error("لترجمة فيديو أطول من ساعة، استخرج الصوت أولاً ثم ارفعه.");
+          formData = new FormData();
+          formData.append("file",file,file.name||"mymusic-media");
+          formData.append("uploadOnly","1");
+          uploaded = await safeFetchJson("/api/transcribe",{method:"POST",body:formData});
+        }
         var transcriptParts=[], segmentSeconds=900, segmentCount=Math.ceil(duration/segmentSeconds);
         try {
           for(var startSec=0,index=0;startSec<duration;startSec+=segmentSeconds,index++){
