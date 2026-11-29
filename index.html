@@ -764,6 +764,11 @@ a,.status-msg{color:#ddd}
 #playerSection.mm-player-collapsed{display:none!important}
 @media(max-width:600px){#mmMiniPlayerToggle{right:11px;bottom:14px;width:38px;height:38px;min-width:38px;font-size:17px}}
 </style>
+<style id="mymusic-cover-visibility">
+.mymusic-cover-figure{margin:0 auto 18px;max-width:820px;overflow:hidden;border:1px solid #555;background:#050608;border-radius:12px}
+.mymusic-cover-figure img{display:block;width:100%;max-height:260px;aspect-ratio:16/5;object-fit:cover;object-position:center}
+.mymusic-cover-figure figcaption{padding:6px 12px;color:#ddd;font-size:12px;text-align:center}
+</style>
 </head>
 <body>
 <button id="mmwToggle" type="button" aria-label="فتح النوافذ المتعددة" aria-expanded="false" title="النوافذ المتعددة">▣</button>
@@ -843,6 +848,7 @@ a,.status-msg{color:#ddd}
 
  
     <section class="workshop-hero" id="workshopSection">
+      <figure class="mymusic-cover-figure"><img src="/cover.jpg" alt="غلاف MyMusic" loading="eager"><figcaption>MyMusic · اكتشف واستمع وتعلّم</figcaption></figure>
       <span class="workshop-chip">MyMusic Learning Lab</span>
       <h2>ورشة العمل والتعلّم الذكي</h2>
       <p>مساحة واحدة للطلاب والمهندسين والأطباء وكل من يريد التعلّم، مع مشغل فيديو وصوت وترجمة وقاموس للمصطلحات.</p>
@@ -1522,6 +1528,7 @@ a,.status-msg{color:#ddd}
           return;
         }
         activeLocalFile = file;
+        playLocalMediaFile(file);
       });
 
       // Separate native Android pickers avoid the documents-only chooser shown
@@ -1543,6 +1550,7 @@ a,.status-msg{color:#ddd}
           return;
         }
         activeLocalFile = file;
+        playLocalMediaFile(file);
         // Keep the currently selected media available to all existing translation actions.
         try {
           var transfer = new DataTransfer();
@@ -2887,22 +2895,66 @@ document.getElementById('myLearningCopy').addEventListener('click',async()=>{try
 
 <script id="mymusic-mini-player-toggle-script">
 (function(){
+ "use strict";
  var section=document.getElementById("playerSection");
  if(!section||document.getElementById("mmMiniPlayerToggle"))return;
  var button=document.createElement("button");
  button.type="button";button.id="mmMiniPlayerToggle";button.textContent="♫";
- button.setAttribute("aria-label","إخفاء المشغل");button.setAttribute("aria-controls","playerSection");button.setAttribute("aria-expanded","true");
- button.title="إخفاء أو إظهار المشغل — يستمر التشغيل عند إخفائه";
- button.addEventListener("click",function(){
-  var collapsed=section.classList.toggle("mm-player-collapsed");
-  button.setAttribute("aria-expanded",String(!collapsed));
-  button.setAttribute("aria-label",collapsed?"إظهار المشغل":"إخفاء المشغل");
-  button.title=collapsed?"إظهار المشغل":"إخفاء المشغل — يستمر التشغيل عند إخفائه";
-  button.textContent=collapsed?"▶":"♫";
+ button.setAttribute("aria-label","فتح أدوات المشغل");button.setAttribute("aria-expanded","false");
+ button.title="أدوات الترجمة والفيديو والصوت";
+ var panel=document.createElement("div");
+ panel.id="mmFloatingMediaPanel";
+ panel.setAttribute("role","group");panel.setAttribute("aria-label","أدوات مشغل MyMusic");
+ panel.innerHTML='<div class="mm-float-head"><strong>MYMUSIC PLAYER</strong><button type="button" data-close aria-label="إغلاق">×</button></div>'+
+ '<button type="button" data-action="translate"><span>文</span><b>ترجمة</b><small>ترجمة الوسيط الحالي بالتزامن</small></button>'+
+ '<button type="button" data-action="video"><span>▶</span><b>فيديو</b><small>اختيار فيديو وتشغيله</small></button>'+
+ '<button type="button" data-action="audio"><span>♫</span><b>صوتي</b><small>اختيار ملف صوت وتشغيله</small></button>'+
+ '<p class="mm-float-status" aria-live="polite">اختر وظيفة لبدء العمل.</p>';
+ document.body.appendChild(panel);document.body.appendChild(button);
+ function close(){panel.classList.remove("open");button.setAttribute("aria-expanded","false");}
+ button.addEventListener("click",function(){var isOpen=panel.classList.toggle("open");button.setAttribute("aria-expanded",String(isOpen));});
+ panel.querySelector("[data-close]").addEventListener("click",close);
+ panel.addEventListener("click",function(e){
+  var action=e.target.closest("[data-action]");if(!action)return;
+  var kind=action.getAttribute("data-action");
+  if(kind==="video"){
+    var pick=document.getElementById("aiPickVideoBtn");
+    if(pick)pick.click();
+  }else if(kind==="audio"){
+    var pickAudio=document.getElementById("aiPickAudioBtn");
+    if(pickAudio)pickAudio.click();
+  }else if(kind==="translate"){
+    close();
+    var translator=document.getElementById("translatorSection");
+    if(translator)translator.scrollIntoView({behavior:"smooth",block:"start"});
+    var translate=document.getElementById("aiTranslateMediaBtn");
+    var media=document.getElementById("aiMediaFile"),video=document.getElementById("aiMediaVideoFile"),local=document.getElementById("localMediaInput");
+    if((media&&media.files&&media.files.length)||(video&&video.files&&video.files.length)||(local&&local.files&&local.files.length)){
+      if(translate)translate.click();
+    }else{
+      var player=document.getElementById("playerStage");
+      var currentVideo=document.getElementById("translateCurrentVideoBtn");
+      if(player&&player.querySelector("iframe")&&currentVideo)currentVideo.click();
+      else{var pick=document.getElementById("aiPickVideoBtn");if(pick)pick.click();}
+    }
+  }
  });
- document.body.appendChild(button);
+ document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});
 })();
 </script>
+<style id="mymusic-floating-media-panel-style">
+#mmMiniPlayerToggle{position:fixed;right:14px;bottom:18px;z-index:2147483000;width:42px;height:42px;min-width:42px;padding:0;border:1.5px solid #aeb4bb;border-radius:50%;background:linear-gradient(145deg,#fff3a6 0%,#e6bd36 42%,#c5cbd2 76%,#f8f8f8 100%);color:#171717;box-shadow:0 3px 13px #0009,inset 0 1px 2px #fff;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;line-height:1;cursor:pointer}
+#mmFloatingMediaPanel{position:fixed;right:14px;bottom:70px;z-index:2147482999;width:min(290px,calc(100vw - 28px));padding:12px;background:#080a0f;border:1px solid #aeb4bb;border-radius:14px;box-shadow:0 12px 40px #000c;color:#fff;display:none;gap:8px;font-family:Cairo,Arial,sans-serif}
+#mmFloatingMediaPanel.open{display:grid}
+#mmFloatingMediaPanel .mm-float-head{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 8px;border-bottom:1px solid #444}
+#mmFloatingMediaPanel .mm-float-head button{border:0;background:transparent;color:#fff;font-size:24px;cursor:pointer}
+#mmFloatingMediaPanel [data-action]{display:grid;grid-template-columns:38px 1fr;grid-template-rows:auto auto;column-gap:9px;align-items:center;text-align:right;padding:9px;background:#151820;border:1px solid #555;border-radius:9px;color:#fff;font:inherit;cursor:pointer}
+#mmFloatingMediaPanel [data-action] span{grid-row:1/3;grid-column:1;width:34px;height:34px;display:grid;place-items:center;background:#252a33;border-radius:50%;font-size:19px}
+#mmFloatingMediaPanel [data-action] b{grid-column:2;font-size:14px}
+#mmFloatingMediaPanel [data-action] small{grid-column:2;color:#bbb;font-size:11px}
+#mmFloatingMediaPanel .mm-float-status{font-size:11px;color:#ddd;line-height:1.6;margin:0}
+@media(max-width:600px){#mmMiniPlayerToggle{right:11px;bottom:14px;width:40px;height:40px;min-width:40px}#mmFloatingMediaPanel{right:10px;bottom:62px}}
+</style>
 
 <style id="mymusic-icon-size-refinement">
 /* Slightly reduce icon dimensions only; preserve original artwork, colors, and shapes. */
