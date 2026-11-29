@@ -987,7 +987,7 @@ a,.status-msg{color:#ddd}
 
           <div class="input-row" style="align-items:center;">
             <label for="localMediaInput" style="font-size:0.9rem;color:var(--muted);">أو اختر ملف فيديو/صوت من جهازك للتشغيل والترجمة:</label>
-            <input type="file" id="localMediaInput" accept=".mp3,.wav,.m4a,.aac,.ogg,.flac,.opus,.wma,.aiff,.aif,.mp4,.m4v,.mov,.webm,.mkv,.avi,.mpeg,.mpg,.3gp,.ts,audio/*,video/*" />
+            <input type="file" id="localMediaInput" accept=".mp3,.wav,.m4a,.aac,.ogg,.flac,.opus,.wma,.aiff,.aif,.mp4,.m4v,.mov,.webm,.mkv,.avi,.wmv,.flv,.mpeg,.mpg,.3gp,.ts,audio/*,video/*" />
           </div>
 
  
@@ -1113,7 +1113,7 @@ a,.status-msg{color:#ddd}
               <button type="button" class="btn btn-secondary" id="aiPickAudioBtn">🎵 اختيار ملف صوت من الهاتف</button>
               <button type="button" class="btn btn-secondary" id="aiPickVideoBtn">🎬 اختيار فيديو من الهاتف</button>
               <input type="file" id="aiMediaFile" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac,.opus,.wma,.aiff,.aif" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;" />
-              <input type="file" id="aiMediaVideoFile" accept="video/*,.mp4,.m4v,.mov,.webm,.mkv,.avi,.mpeg,.mpg,.3gp,.ts" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;" />
+              <input type="file" id="aiMediaVideoFile" accept="video/*,.mp4,.m4v,.mov,.webm,.mkv,.avi,.wmv,.flv,.mpeg,.mpg,.3gp,.ts" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;" />
             </div>
             <div class="input-row">
               <select id="aiTargetLang" aria-label="اختيار لغة الترجمة" title="اختر اللغة التي تريد الترجمة إليها">
@@ -1393,7 +1393,7 @@ a,.status-msg{color:#ddd}
         // Use the filename extension as a reliable fallback.
         var name = (file.name || "").toLowerCase();
         if (/\.(mp3|wav|m4a|aac|ogg|flac|opus|wma|aiff|aif)$/i.test(name)) return "audio";
-        if (/\.(mp4|m4v|mov|webm|mkv|avi|mpeg|mpg|3gp|ts)$/i.test(name)) return "video";
+        if (/\.(mp4|m4v|mov|webm|mkv|avi|wmv|flv|mpeg|mpg|3gp|ts)$/i.test(name)) return "video";
         return "";
       }
 
@@ -2035,7 +2035,7 @@ a,.status-msg{color:#ddd}
         btn.disabled=true;
         var video=null, objectUrl=null, recorder=null, audioContext=null;
         try{
-          if(!file.type.startsWith("video/")) {
+          if(getMediaKind(file)!=="video") {
             setStatus(aiMediaStatus,"الملف صوتي بالفعل؛ جاري تقسيمه إلى أجزاء للترجمة الطويلة...","");
             await transcribeAndTranslateFile(file); return;
           }
