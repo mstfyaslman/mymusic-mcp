@@ -559,6 +559,15 @@
 .input-row:has(#aiTargetLang) .btn{padding:8px 12px;font-size:.88rem;border-radius:9px;}
 @media(max-width:600px){#aiTargetLang{flex:1 1 100%!important;width:100%!important}.input-row:has(#aiTargetLang) .btn{padding:7px 10px;font-size:.84rem;}}
 
+
+/* Tiny non-obstructive Social World translator key */
+#mmSocialTranslateFab{position:fixed;right:9px;bottom:92px;z-index:10001;width:34px;height:34px;border:1px solid rgba(255,255,255,.65);border-radius:50%;background:rgba(16,33,61,.72);color:#fff;font-size:16px;display:none;align-items:center;justify-content:center;padding:0;box-shadow:0 2px 9px #0007;opacity:.82;cursor:pointer;touch-action:manipulation}
+#mmSocialTranslateMenu{position:fixed;right:9px;bottom:132px;z-index:10002;width:min(230px,calc(100vw - 28px));padding:10px;background:rgba(5,6,8,.96);border:1px solid #65172b;border-radius:11px;color:#fff;display:none;box-shadow:0 6px 22px #0009;font-size:12px}
+#mmSocialTranslateMenu.open{display:grid;gap:7px}
+#mmSocialTranslateMenu select,#mmSocialTranslateMenu button{width:100%;min-height:32px;font:inherit;border-radius:7px;border:1px solid #65172b;background:#10213d;color:#fff;padding:6px}
+#mmSocialTranslateMenu .mm-translate-status{font-size:11px;line-height:1.4;opacity:.85}
+#mmSocialAutoTextResult{position:fixed;right:9px;bottom:174px;z-index:10000;max-width:min(280px,calc(100vw - 30px));max-height:22vh;overflow:auto;padding:7px 10px;border-radius:8px;background:rgba(0,0,0,.78);color:#fff;font-size:13px;line-height:1.45;pointer-events:none;display:none;white-space:pre-wrap}
+
 </style>
 
 <style id="mymusic-global-dark-refresh">
@@ -3409,7 +3418,58 @@ a,.info-box h4,.workshop-tile strong,.workshop-chip,.status-msg{color:#fff!impor
 #myToolsPanel .tools-layout{padding:6px!important;gap:6px!important}#myToolsPanel .tools-list{padding:6px!important}#myToolsPanel .tool-hint{padding:5px 8px!important;font-size:11px!important}
 @media(max-width:760px){.mm-magazine-hero{min-height:0;padding:22px;flex-direction:column;align-items:flex-start}.mm-magazine-note{min-height:80px;width:100%;flex-direction:row;gap:8px;font-size:16px}.mm-magazine-note b{font-size:14px}.mm-magazine-feature{grid-template-columns:1fr;gap:12px}.mm-feature-mark{min-height:95px;font-size:58px}.mm-magazine-cards{grid-template-columns:1fr}.mm-magazine-section-head{align-items:flex-start;flex-direction:column}}
 </style>
-<script id="mymusic-magazine-runtime">(function(){var nav=document.querySelector('.nav-links');if(nav&&!nav.querySelector('.mm-magazine-nav')){var a=document.createElement('a');a.className='nav-btn mm-magazine-nav';a.href='#mmEditorialMagazine';a.textContent='المجلة';nav.appendChild(a);}})();</script>
+<script id="mymusic-magazine-runtime">(function(){var nav=document.querySelector('.nav-links');if(nav&&!nav.querySelector('.mm-magazine-nav')){var a=document.createElement('a');a.className='nav-btn mm-magazine-nav';a.href='#mmEditorialMagazine';a.textContent='المجلة';nav.appendChild(a);}})();
+(function(){
+ const fab=document.getElementById('mmSocialTranslateFab'),menu=document.getElementById('mmSocialTranslateMenu');
+ const stage=document.getElementById('socialEmbedStage'),lang=document.getElementById('socialTargetLang');
+ const floatingLang=document.getElementById('mmSocialFloatingLang'),status=document.getElementById('mmSocialFloatingStatus');
+ const result=document.getElementById('mmSocialAutoTextResult');
+ if(!fab||!menu||!stage)return;
+ function syncVisibility(){
+   const hasFacebook=!!stage.querySelector('iframe[src*="facebook"],iframe[src*="fb.watch"],iframe[src*="fb.com"]');
+   fab.style.display=hasFacebook?'flex':'none';
+   if(!hasFacebook){menu.classList.remove('open');result.style.display='none';}
+ }
+ fab.addEventListener('click',function(){menu.classList.toggle('open');});
+ floatingLang.addEventListener('change',function(){lang.value=this.value;lang.dispatchEvent(new Event('change',{bubbles:true}));});
+ document.getElementById('mmSocialStartAudio').addEventListener('click',function(){
+   lang.value=floatingLang.value;lang.dispatchEvent(new Event('change',{bubbles:true}));
+   document.getElementById('socialLiveAudioStart').click();
+   status.textContent='اتبع نافذة المشاركة واختر تبويب Facebook وفعّل مشاركة الصوت.';
+ });
+ document.getElementById('mmSocialStartMic').addEventListener('click',function(){
+   lang.value=floatingLang.value;lang.dispatchEvent(new Event('change',{bubbles:true}));
+   document.getElementById('socialLiveMicStart').click();
+   status.textContent='اسمح باستخدام الميكروفون، ثم شغّل الفيديو بصوت مسموع.';
+ });
+ document.getElementById('mmSocialStopAudio').addEventListener('click',function(){
+   document.getElementById('socialLiveAudioStop').click();
+   status.textContent='تم طلب إيقاف استقبال الصوت.';
+ });
+ const known=new Set();let textTimer=null,lastText='';
+ function collectReadableText(){
+   const walker=document.createTreeWalker(stage,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+     if(!n.nodeValue||!n.nodeValue.trim()||n.parentElement.closest('script,style,button,select,textarea,option'))return NodeFilter.FILTER_REJECT;
+     return NodeFilter.FILTER_ACCEPT;
+   }});
+   const parts=[];let node;while((node=walker.nextNode())&&parts.join(' ').length<1700){const t=node.nodeValue.trim();if(t.length>2)parts.push(t);}
+   return parts.join('\n').slice(0,1800);
+ }
+ async function autoTranslateReadableText(){
+   const text=collectReadableText();if(!text||text===lastText||text.length<4)return;lastText=text;
+   try{
+     const response=await fetch('/api/gemini',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:'ترجم النص التالي إلى اللغة ذات الرمز '+floatingLang.value+'. أعد الترجمة فقط دون شرح:\n'+text})});
+     const data=await response.json();if(!response.ok)throw new Error(data.error||'تعذرت الترجمة');
+     if(data.text){result.textContent=data.text;result.style.display='block';}
+   }catch(e){status.textContent='تعذر ترجمة النصوص المقروءة تلقائياً: '+e.message;}
+ }
+ const observer=new MutationObserver(function(){clearTimeout(textTimer);textTimer=setTimeout(autoTranslateReadableText,900);syncVisibility();});
+ observer.observe(stage,{subtree:true,childList:true,characterData:true});
+ syncVisibility();setInterval(syncVisibility,1800);
+ status.textContent='الترجمة الصوتية تحتاج موافقتك. النصوص التي يتيحها المتصفح للقراءة ستترجم تلقائياً؛ محتوى إطار Facebook الداخلي محمي ولا يمكن قراءته مباشرة.';
+})();
+
+</script>
 
 <style id="mymusic-topnav-dark-red-readable">
 /* Top navigation: readable deep-red lettering on a solid black bar */
@@ -3458,5 +3518,19 @@ a,.info-box h4,.workshop-tile strong,.workshop-chip,.status-msg{color:#fff!impor
 .mm-youtube-cover .mm-youtube-cover-launch:hover,
 .mm-youtube-cover .mm-youtube-cover-launch:focus-visible{opacity:1;transform:scale(1.08);background:#b00020;outline:2px solid #fff;outline-offset:2px}
 </style>
+
+<button id="mmSocialTranslateFab" type="button" aria-label="مفتاح ترجمة Facebook" title="ترجمة الفيديو والنصوص">文</button>
+<div id="mmSocialTranslateMenu" role="dialog" aria-label="إعدادات الترجمة العائمة">
+  <strong>ترجمة Facebook</strong>
+  <select id="mmSocialFloatingLang" aria-label="اختر لغة الترجمة">
+    <option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="tr">Türkçe</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="pt">Português</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option>
+  </select>
+  <button id="mmSocialStartAudio" type="button">بدء ترجمة صوت الفيديو</button>
+  <button id="mmSocialStartMic" type="button">استخدام ميكروفون الهاتف</button>
+  <button id="mmSocialStopAudio" type="button">إيقاف الترجمة</button>
+  <div class="mm-translate-status" id="mmSocialFloatingStatus">اختر اللغة ثم ابدأ استقبال الصوت. سيطلب المتصفح موافقتك على مشاركة الصوت.</div>
+</div>
+<div id="mmSocialAutoTextResult" aria-live="polite"></div>
+
 </body>
   </html>
