@@ -537,6 +537,22 @@
 #myToolsPanel .tools-frames iframe.active{display:block}
 #myToolsPanel .tools-offline-note{font-size:.78rem;color:#b7b1a4;line-height:1.6;margin-top:12px}
 @media(max-width:700px){#myToolsPanel .tools-layout{grid-template-columns:1fr;grid-template-rows:minmax(110px,28%) 1fr}#myToolsPanel .tools-urlbar{flex-wrap:wrap}#myToolsPanel .tools-urlbar input{flex-basis:100%}}
+
+/* Bilingual karaoke-style subtitles: centered TV/desktop presentation */
+.subtitle-overlay{left:3%!important;right:3%!important;top:50%!important;bottom:auto!important;transform:translateY(-50%);display:none;pointer-events:none!important;background:transparent!important;padding:0!important;border-radius:0!important;}
+.mm-subtitle-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;width:max-content;max-width:96%;margin:auto;padding:13px 20px;border:1px solid rgba(255,255,255,.28);border-radius:12px;background:rgba(0,0,0,.82);box-shadow:0 8px 28px rgba(0,0,0,.55);pointer-events:auto;}
+.mm-subtitle-en,.mm-subtitle-ar{display:block;max-width:100%;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.42;text-shadow:0 2px 5px #000;font-weight:800;}
+.mm-subtitle-en{color:#fff;font-size:clamp(16px,2.25vw,26px);direction:ltr;}
+.mm-subtitle-ar{color:#f3d48c;font-size:clamp(17px,2.35vw,28px);direction:rtl;}
+.mm-subtitle-card.mm-rise{animation:mmSubtitleRise .38s ease-out both;}
+.mm-subtitle-card.mm-fall{animation:mmSubtitleFall .38s ease-out both;}
+@keyframes mmSubtitleRise{from{opacity:0;transform:translateY(58px)}to{opacity:1;transform:translateY(0)}}
+@keyframes mmSubtitleFall{from{opacity:0;transform:translateY(-58px)}to{opacity:1;transform:translateY(0)}}
+.mm-subtitle-controls{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:5px;}
+.mm-subtitle-controls button{border:1px solid rgba(255,255,255,.45);border-radius:999px;background:#151515;color:#fff;padding:5px 12px;font:700 12px inherit;cursor:pointer;pointer-events:auto;}
+.mm-subtitle-controls button[aria-pressed=true]{background:#5a4827;border-color:#e0c27e;}
+@media(max-width:600px){.mm-subtitle-card{padding:9px 12px;gap:4px}.mm-subtitle-controls button{padding:4px 9px;font-size:11px}}
+
 </style>
 
 <style id="mymusic-global-dark-refresh">
@@ -1365,13 +1381,52 @@ a,.status-msg{color:#ddd}
       var activeLocalFile = null;
       var currentYouTubeId = null;
       var subtitleCues = [];
+      var originalSubtitleCues = [];
+      var subtitleDirection = "up";
+      var subtitleFrozen = false;
+      var lastRenderedSubtitleIndex = -1;
       var savedPlaylist = safeStorageGet("mymusic_playlist", []);
       var savedWords = safeStorageGet("mymusic_vocab", []);
 
       function ensureSubtitleOverlay() {
         var overlay=document.getElementById("subtitleOverlay");
         if(!overlay){overlay=document.createElement("div");overlay.id="subtitleOverlay";overlay.className="subtitle-overlay";playerStage.appendChild(overlay);}
+        if(!overlay.querySelector(".mm-subtitle-card")){
+          overlay.innerHTML='<div class="mm-subtitle-card mm-rise"><span class="mm-subtitle-en" id="mmSubtitleEnglish"></span><span class="mm-subtitle-ar" id="mmSubtitleArabic"></span><div class="mm-subtitle-controls"><button type="button" id="mmSubtitlePause" aria-pressed="false">إيقاف الترجمة مؤقتاً</button><button type="button" id="mmSubtitleDirection">اتجاه الحركة: من أسفل لأعلى</button></div></div>';
+          var pauseBtn=overlay.querySelector("#mmSubtitlePause");
+          var directionBtn=overlay.querySelector("#mmSubtitleDirection");
+          pauseBtn.addEventListener("click",function(){
+            subtitleFrozen=!subtitleFrozen;
+            pauseBtn.textContent=subtitleFrozen?"استكمال الترجمة":"إيقاف الترجمة مؤقتاً";
+            pauseBtn.setAttribute("aria-pressed",String(subtitleFrozen));
+          });
+          directionBtn.addEventListener("click",function(){
+            subtitleDirection=subtitleDirection==="up"?"down":"up";
+            directionBtn.textContent=subtitleDirection==="up"?"اتجاه الحركة: من أسفل لأعلى":"اتجاه الحركة: من أعلى لأسفل";
+            var card=overlay.querySelector(".mm-subtitle-card");
+            if(card){card.classList.remove("mm-rise","mm-fall");card.classList.add(subtitleDirection==="up"?"mm-rise":"mm-fall");}
+          });
+        }
         return overlay;
+      }
+      function renderBilingualSubtitle(timeMs){
+        if(subtitleFrozen)return;
+        var overlay=document.getElementById("subtitleOverlay");
+        if(!overlay)return;
+        var idx=originalSubtitleCues.findIndex(function(c){return timeMs>=c.start&&timeMs<c.end;});
+        if(idx<0){overlay.style.display="none";lastRenderedSubtitleIndex=-1;return;}
+        var original=originalSubtitleCues[idx];
+        var translated=subtitleCues[idx];
+        var en=overlay.querySelector("#mmSubtitleEnglish"),ar=overlay.querySelector("#mmSubtitleArabic");
+        if(!en||!ar)return;
+        if(idx!==lastRenderedSubtitleIndex){
+          en.textContent=original.text||"";
+          ar.textContent=translated?translated.text:"";
+          var card=overlay.querySelector(".mm-subtitle-card");
+          if(card){card.classList.remove("mm-rise","mm-fall");void card.offsetWidth;card.classList.add(subtitleDirection==="up"?"mm-rise":"mm-fall");}
+          lastRenderedSubtitleIndex=idx;
+        }
+        overlay.style.display="block";
       }
 
       function playEmbeddedYouTube(videoId, title, artist) {
@@ -2006,8 +2061,12 @@ a,.status-msg{color:#ddd}
           if(!original.text || original.text.trim()==="NO_SPEECH") throw new Error("لم يتم العثور على كلام أو كلمات واضحة في صوت الفيديو.");
           aiTranscriptOut.textContent=original.text;
           var translated=await translateSrtText(original.text||"",document.getElementById("aiTargetLang").value);
-          aiTranslationOut.textContent=translated; subtitleCues=parseSrtCues(translated);
-          setStatus(aiMediaStatus,"تمت ترجمة النص. عرض الترجمة المتزامنة يعتمد على دعم مشغل YouTube للتحكم بالتوقيت.","success");
+          aiTranslationOut.textContent=translated;
+          originalSubtitleCues=parseSrtCues(original.text);
+          subtitleCues=parseSrtCues(translated);
+          if(!originalSubtitleCues.length||!subtitleCues.length)throw new Error("تم استخراج النص لكن تعذر تجهيز توقيتات الترجمة المتزامنة.");
+          subtitleFrozen=false;lastRenderedSubtitleIndex=-1;
+          setStatus(aiMediaStatus,"اكتملت الترجمة الثنائية المتزامنة: الإنجليزية في الأعلى والعربية أسفلها داخل منتصف الشاشة. يمكنك تثبيتها مؤقتاً أو تغيير اتجاه الحركة.","success");
           startYouTubeSubtitleSync();
         }catch(err){setStatus(aiMediaStatus,err.message,"error");}
         finally{btn.disabled=false;}
@@ -2023,7 +2082,7 @@ a,.status-msg{color:#ddd}
               window.myMusicYTPlayer=player;
               if(ytSyncTimer)clearInterval(ytSyncTimer);
               ytSyncTimer=setInterval(function(){
-                try{var t=player.getCurrentTime()*1000;var cue=subtitleCues.find(function(c){return t>=c.start&&t<c.end;});overlay.textContent=cue?cue.text:"";overlay.style.display=cue?"block":"none";}catch(e){}
+                try{var t=player.getCurrentTime()*1000;renderBilingualSubtitle(t);}catch(e){}
               },250);
             }}});
           }catch(e){}
