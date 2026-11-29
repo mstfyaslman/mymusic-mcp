@@ -13,9 +13,20 @@ export async function onRequest({ request, env }) {
   if (!file || typeof file.arrayBuffer !== "function") return json({ error: "اختر ملف صوت أو فيديو أولاً." }, 400);
   if (!file.size) return json({ error: "الملف فارغ." }, 400);
   if (file.size > 90 * 1024 * 1024) return json({ error: "الحد الحالي 90 ميجابايت للملف. للملفات الأكبر استخرج الصوت بجودة مضغوطة أو قسّمه إلى أجزاء." }, 413);
-  const mime = (file.type || "").toLowerCase();
-  const supported = /^(audio\/(mpeg|mp3|wav|x-wav|ogg|flac|mp4|webm|aac|3gpp|x-m4a)|video\/(mp4|mpeg|quicktime|webm|x-msvideo|x-ms-wmv|x-flv|3gpp|x-m4v))$/;
-  if (!supported.test(mime)) return json({ error: "صيغة غير مدعومة. استخدم MP4 أو MOV أو WebM أو MP3 أو WAV." }, 415);
+  const suppliedMime = (file.type || "").toLowerCase().split(";")[0].trim();
+  const extension = String(file.name || "").toLowerCase().match(/\.([a-z0-9]+)$/)?.[1] || "";
+  const inferredMime = ({
+    mp3: "audio/mpeg", wav: "audio/wav", m4a: "audio/mp4",
+    aac: "audio/aac", ogg: "audio/ogg", flac: "audio/flac",
+    aiff: "audio/aiff", aif: "audio/aiff",
+    mp4: "video/mp4", m4v: "video/mp4", mov: "video/quicktime",
+    webm: "video/webm", avi: "video/x-msvideo", wmv: "video/x-ms-wmv",
+    flv: "video/x-flv", mpeg: "video/mpeg", mpg: "video/mpeg",
+    "3gp": "video/3gpp"
+  })[extension] || "";
+  const supported = /^(audio\/(mpeg|mp3|wav|x-wav|ogg|flac|mp4|webm|aac|3gpp|x-m4a|aiff)|video\/(mp4|mpeg|quicktime|webm|x-msvideo|x-ms-wmv|x-flv|3gpp|x-m4v))$/;
+  const mime = supported.test(suppliedMime) ? suppliedMime : inferredMime;
+  if (!supported.test(mime)) return json({ error: "صيغة الملف غير مدعومة للترجمة. استخدم MP4 أو MOV أو WebM أو MP3 أو WAV أو M4A أو AAC أو OGG أو FLAC." }, 415);
   let uploadedName = "";
   let keepUploaded = false;
   try {
