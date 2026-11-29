@@ -3062,5 +3062,113 @@ button .social-brand-icon,.social-platforms button img,.tool-site-logo{
 #mmMiniPlayerToggle{font-size:18px!important}
 </style>
 
+
+<!-- MyMusic partner radio and streaming hub: additive section only -->
+<section id="mmPartnerHub" class="mm-partner-hub" aria-labelledby="mmPartnerTitle">
+ <div class="mm-partner-inner">
+  <div class="mm-partner-kicker">MYMUSIC • GLOBAL MUSIC NETWORK</div>
+  <h2 id="mmPartnerTitle">عالم الموسيقى والراديو العالمي</h2>
+  <p class="mm-partner-intro">منصة واحدة تجمع محطات الراديو وخدمات الموسيقى، مع أدوات ترجمة للنصوص والكلمات والصوت المباشر.</p>
+  <div class="mm-partner-grid">
+   <article class="mm-partner-card mm-nogoum">
+    <div class="mm-partner-brand"><span class="mm-brand-mark">100.6</span><div><h3>نجوم إف إم</h3><small>NOJOUM FM • EGYPT</small></div></div>
+    <p>إذاعة مصرية رائدة تبث على تردد 100.6 FM، تأسست عام 2003 وتقدم برامج ومحتوى موسيقيًا متنوعًا.</p>
+    <div class="mm-partner-actions"><a href="https://www.nogoumfm.net/" target="_blank" rel="noopener noreferrer">الموقع الرسمي والبث المباشر ↗</a><a href="https://play.google.com/store/apps/details?id=org.extremesolution.nogoumfm" target="_blank" rel="noopener noreferrer">تطبيق نجوم FM ↗</a></div>
+    <div class="mm-partner-note">لتشغيل الصوت المباشر والترجمة الفورية، افتح البث الرسمي أولاً ثم ارجع إلى أداة ترجمة الصوت أدناه واختر مشاركة صوت التبويب.</div>
+   </article>
+   <article class="mm-partner-card mm-boom">
+    <div class="mm-partner-brand"><span class="mm-brand-mark">B</span><div><h3>Boomplay</h3><small>GLOBAL MUSIC STREAMING</small></div></div>
+    <p>خدمة موسيقى واكتشاف فنانين وقوائم تشغيل وبودكاست، مع تطبيق للهواتف وموقع ويب.</p>
+    <div class="mm-partner-actions"><a href="https://www.boomplay.com/" target="_blank" rel="noopener noreferrer">موقع Boomplay ↗</a><a href="https://play.google.com/store/apps/details?id=com.afmobi.boomplayer" target="_blank" rel="noopener noreferrer">تطبيق Boomplay ↗</a></div>
+    <div class="mm-partner-note">افتح الموسيقى في تبويب منفصل، ثم استخدم أداة التقاط صوت التبويب والترجمة أسفل الصفحة.</div>
+   </article>
+   <article class="mm-partner-card mm-anghami">
+    <div class="mm-partner-brand"><span class="mm-brand-mark">A</span><div><h3>أنغامي</h3><small>ANGHAMI</small></div></div>
+    <p>استكشف الموسيقى العربية والعالمية من خلال الخدمة الرسمية.</p>
+    <div class="mm-partner-actions"><a href="https://www.anghami.com/" target="_blank" rel="noopener noreferrer">فتح أنغامي ↗</a></div>
+   </article>
+   <article class="mm-partner-card mm-spotify">
+    <div class="mm-partner-brand"><span class="mm-brand-mark">S</span><div><h3>Spotify</h3><small>SPOTIFY</small></div></div>
+    <p>اكتشف الأغاني والبودكاست وقوائم التشغيل عبر Spotify.</p>
+    <div class="mm-partner-actions"><a href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer">فتح Spotify ↗</a></div>
+   </article>
+  </div>
+  <div class="mm-translate-panel">
+   <div class="mm-translate-heading"><div><span class="mm-partner-kicker">MYMUSIC TRANSLATION STUDIO</span><h3>استوديو الترجمة الموسيقية</h3></div><span class="mm-live-pill">ترجمة متعددة اللغات</span></div>
+   <div class="mm-translate-columns">
+    <div class="mm-translate-box">
+     <h4>ترجمة النصوص وكلمات الأغاني</h4>
+     <label for="mmPartnerText">الصق النص أو كلمات الأغنية التي تملك حق استخدامها</label>
+     <textarea id="mmPartnerText" rows="5" maxlength="3500" placeholder="اكتب أو الصق النص هنا..."></textarea>
+     <div class="mm-translate-controls"><select id="mmPartnerLang" aria-label="لغة الترجمة"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="tr">Türkçe</option><option value="it">Italiano</option><option value="pt">Português</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option><option value="hi">हिन्दी</option></select><button type="button" id="mmPartnerTranslate">ترجم النص</button></div>
+     <div id="mmPartnerTextResult" class="mm-partner-result" aria-live="polite">ستظهر الترجمة هنا.</div>
+    </div>
+    <div class="mm-translate-box">
+     <h4>ترجمة صوت الراديو أو الموسيقى مباشرة</h4>
+     <p class="mm-partner-help">افتح نجوم FM أو Boomplay في تبويب آخر. اضغط بدء مشاركة التبويب واختر التبويب مع تفعيل مشاركة الصوت. سيحوّل MyMusic المقاطع الصوتية إلى نص مترجم بتأخير معالجة قصير.</p>
+     <div class="mm-translate-controls mm-audio-actions"><button type="button" id="mmPartnerCapture">بدء مشاركة صوت التبويب</button><button type="button" id="mmPartnerMic">استخدام الميكروفون</button><button type="button" id="mmPartnerStop" disabled>إيقاف</button></div>
+     <div id="mmPartnerAudioStatus" class="mm-partner-result" aria-live="polite">لم يبدأ استقبال الصوت بعد.</div>
+     <textarea id="mmPartnerLiveResult" rows="6" readonly placeholder="ستظهر الترجمة المباشرة هنا..."></textarea>
+    </div>
+   </div>
+   <p class="mm-partner-disclaimer">ملاحظة: الترجمة الصوتية تعتمد على سماح المتصفح بمشاركة صوت التبويب أو الميكروفون، وعلى توفر خدمة المعالجة. لا يتم استخراج كلمات الأغاني المحمية تلقائيًا؛ استخدم النصوص التي تملك حق استخدامها. خدمات نجوم FM وBoomplay وأنغامي وSpotify مستقلة وتظل خاضعة لشروطها.</p>
+  </div>
+ </div>
+</section>
+<style id="mm-partner-hub-style">
+.mm-partner-hub{margin:38px auto 28px;padding:34px 0;background:radial-gradient(ellipse at 50% 0%,#4b3a12 0%,#17130a 36%,#070707 78%);border-top:1px solid #a88735;border-bottom:1px solid #a88735;color:#f7f2df}
+.mm-partner-inner{width:min(1180px,94%);margin:auto}.mm-partner-kicker{color:#d8b65a;font-size:11px;letter-spacing:2px;font-weight:800}.mm-partner-hub h2{font-size:clamp(24px,4vw,36px);color:#f5d77b;margin:5px 0}.mm-partner-intro{color:#d0c8b2;margin-bottom:22px}
+.mm-partner-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.mm-partner-card{background:linear-gradient(145deg,#171717,#090909);border:1px solid #826b32;border-radius:16px;padding:19px;box-shadow:0 8px 26px #0008}.mm-partner-brand{display:flex;align-items:center;gap:12px;margin-bottom:12px}.mm-partner-brand h3{color:#f3d477;font-size:21px}.mm-partner-brand small{color:#b7a777;font-size:10px;letter-spacing:1.4px}.mm-brand-mark{width:48px;height:48px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#f3d77c,#80601b);color:#17120a;font-weight:900;font-size:19px}.mm-partner-card p{color:#d7d0bd;font-size:13px;line-height:1.9;min-height:48px}.mm-partner-actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.mm-partner-actions a,.mm-translate-controls button{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#f1d47a,#a47b27);color:#17120a;border:1px solid #f6df99;border-radius:9px;padding:9px 13px;font:700 12px Cairo,Arial,sans-serif}.mm-partner-note,.mm-partner-help{color:#bfb59a;font-size:12px;line-height:1.8}.mm-translate-panel{margin-top:22px;padding:20px;background:#0b0b0b;border:1px solid #9a7a31;border-radius:17px}.mm-translate-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}.mm-translate-heading h3{color:#f2d477;font-size:22px}.mm-live-pill{border:1px solid #b18c37;border-radius:30px;padding:5px 12px;color:#e6ca7c;font-size:11px}.mm-translate-columns{display:grid;grid-template-columns:1fr 1fr;gap:14px}.mm-translate-box{background:#141414;border:1px solid #40351d;border-radius:12px;padding:15px;min-width:0}.mm-translate-box h4{color:#e8cb7c;margin-bottom:10px}.mm-translate-box label{display:block;color:#cfc5a9;font-size:12px;margin-bottom:7px}.mm-translate-box textarea{width:100%;resize:vertical;background:#080808;color:#fff;border:1px solid #5d4c26;border-radius:9px;padding:11px;font:13px/1.8 Cairo,Arial,sans-serif;margin:8px 0}.mm-translate-controls{display:flex;gap:8px;flex-wrap:wrap}.mm-translate-controls select{flex:1;min-width:120px;background:#090909;color:#f5e5b4;border:1px solid #80652c;border-radius:8px;padding:9px}.mm-translate-controls button{cursor:pointer}.mm-translate-controls button:disabled{opacity:.45;cursor:not-allowed}.mm-partner-result{margin-top:10px;min-height:42px;padding:10px;background:#090909;border:1px solid #40351d;border-radius:9px;color:#e8dfc8;font-size:12px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}.mm-partner-disclaimer{margin-top:13px;color:#a99f88;font-size:11px;line-height:1.8}
+@media(max-width:700px){.mm-partner-grid,.mm-translate-columns{grid-template-columns:1fr}.mm-partner-card p{min-height:0}.mm-partner-hub{padding:25px 0}.mm-translate-panel{padding:13px}.mm-audio-actions button{flex:1}}
+</style>
+<script id="mm-partner-hub-script">
+(function(){
+ const byId=id=>document.getElementById(id);
+ const translateBtn=byId("mmPartnerTranslate"),textInput=byId("mmPartnerText"),textResult=byId("mmPartnerTextResult"),lang=byId("mmPartnerLang");
+ translateBtn.addEventListener("click",async function(){
+  const text=textInput.value.trim();if(!text){textResult.textContent="أدخل النص المراد ترجمته أولاً.";return;}
+  if(text.length>3500){textResult.textContent="النص طويل؛ قسّمه إلى مقاطع أقصر.";return;}
+  translateBtn.disabled=true;textResult.textContent="جارٍ الترجمة بالذكاء الاصطناعي...";
+  try{const r=await fetch("/api/gemini",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:"ترجم النص التالي إلى اللغة ذات الرمز "+lang.value+". أعد الترجمة فقط مع الحفاظ على المعنى والتنسيق:\n"+text})});const d=await r.json();if(!r.ok)throw new Error(d.error||"تعذرت الترجمة.");textResult.textContent=d.text||"لم تصل نتيجة ترجمة.";}
+  catch(e){textResult.textContent=e.message||"حدث خطأ أثناء الترجمة.";}finally{translateBtn.disabled=false;}
+ });
+ const captureBtn=byId("mmPartnerCapture"),micBtn=byId("mmPartnerMic"),stopBtn=byId("mmPartnerStop"),status=byId("mmPartnerAudioStatus"),liveResult=byId("mmPartnerLiveResult");
+ let stream=null,recorder=null,active=false,startedAt=0,queue=Promise.resolve(),pending=0;
+ function say(message,error){status.textContent=message;status.style.borderColor=error?"#b34a4a":"#80652c";}
+ function stop(){active=false;if(recorder&&recorder.state!=="inactive"){try{recorder.stop();}catch(e){}}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}captureBtn.disabled=false;micBtn.disabled=false;stopBtn.disabled=true;say("تم إيقاف الالتقاط. جارٍ إنهاء المقاطع المتبقية...");}
+ async function sendChunk(blob,offset){
+  if(!blob||blob.size<500)return;const form=new FormData();form.append("audio",blob,"partner-live-audio.webm");form.append("language",lang.value);form.append("offsetMs",String(Math.max(0,Math.round(offset))));
+  say("جارٍ تحليل الصوت وترجمة الكلام...");
+  const r=await fetch("/api/social-live-translate",{method:"POST",body:form});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"تعذر تحليل الصوت.");
+  const raw=String(d.text||"").replace(/```(?:srt)?/gi,"").trim();if(!raw||raw==="NO_SPEECH")return;
+  const clean=raw.replace(/^d+s*$/gm,"").replace(/d{2}:d{2}:d{2}[,.]d{3}s*-->s*d{2}:d{2}:d{2}[,.]d{3}/g,"").trim();
+  if(clean)liveResult.value=(liveResult.value+"\n"+clean).trim().slice(-12000);
+  say("تتم الترجمة المباشرة. قد يوجد تأخير قصير بسبب معالجة الصوت سحابيًا.");
+ }
+ async function loop(){
+  if(!stream||!stream.getAudioTracks().length)throw new Error("لم يصل صوت. اختر مشاركة صوت التبويب في نافذة المتصفح.");
+  while(active){
+   const chunks=[];const mime=["audio/webm;codecs=opus","audio/webm","audio/mp4"].find(x=>MediaRecorder.isTypeSupported(x))||"";
+   recorder=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream);const start=performance.now()-startedAt;
+   const stopped=new Promise(resolve=>recorder.addEventListener("stop",resolve,{once:true}));
+   recorder.addEventListener("dataavailable",e=>{if(e.data&&e.data.size)chunks.push(e.data);});recorder.start();
+   await Promise.race([new Promise(resolve=>setTimeout(resolve,8000)),stopped]);if(recorder.state!=="inactive")recorder.stop();await stopped;
+   if(chunks.length){const blob=new Blob(chunks,{type:recorder.mimeType||"audio/webm"});if(pending<4){pending++;queue=queue.then(()=>sendChunk(blob,start)).catch(e=>say(e.message,true)).finally(()=>pending--);}else say("المعالجة متأخرة؛ تم تجاوز مقطع مؤقت.");}
+  }
+  await queue;
+ }
+ async function start(mode){
+  if(active)return;if(!navigator.mediaDevices||typeof MediaRecorder==="undefined"){say("المتصفح لا يدعم التقاط الصوت. استخدم Chrome حديثًا أو أداة رفع الملفات.",true);return;}
+  captureBtn.disabled=true;micBtn.disabled=true;liveResult.value="";say(mode==="tab"?"اختر تبويب الراديو أو Boomplay وفعّل مشاركة صوت التبويب...":"اسمح باستخدام الميكروفون ثم شغّل الصوت بالقرب من الهاتف...");
+  try{
+   stream=mode==="tab"?await navigator.mediaDevices.getDisplayMedia({video:true,audio:true}):await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+   if(!stream.getAudioTracks().length)throw new Error("لم يتم اختيار مشاركة الصوت. أعد المحاولة وفعّل مشاركة صوت التبويب.");
+   active=true;startedAt=performance.now();stopBtn.disabled=false;stream.getTracks().forEach(t=>t.addEventListener("ended",stop,{once:true}));say("بدأ استقبال الصوت والترجمة. اترك الراديو أو الموسيقى يعملان.");await loop();
+  }catch(e){if(active)stop();else{if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;captureBtn.disabled=false;micBtn.disabled=false;stopBtn.disabled=true;}say(e.message||"تعذر بدء استقبال الصوت.",true);}
+ }
+ captureBtn.addEventListener("click",()=>start("tab"));micBtn.addEventListener("click",()=>start("mic"));stopBtn.addEventListener("click",stop);
+})();
+</script>
+
 </body>
   </html>
