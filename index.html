@@ -1384,12 +1384,21 @@ a,.status-msg{color:#ddd}
       var aiMediaFileInput = document.getElementById("aiMediaFile");
       var playlistContainer = document.getElementById("playlistContainer");
 
-      function isSupportedMediaFile(file) {
-        if (!file) return false;
-        var name = (file.name || "").toLowerCase();
-        var allowedExtension = /\\.(mp3|wav|m4a|aac|ogg|flac|opus|wma|aiff|aif|mp4|m4v|mov|webm|mkv|avi|mpeg|mpg|3gp|ts)$/i.test(name);
+      function getMediaKind(file) {
+        if (!file) return "";
         var mime = (file.type || "").toLowerCase();
-        return allowedExtension || mime.indexOf("audio/") === 0 || mime.indexOf("video/") === 0;
+        if (mime.indexOf("audio/") === 0) return "audio";
+        if (mime.indexOf("video/") === 0) return "video";
+        // Android providers can return an empty or generic MIME type.
+        // Use the filename extension as a reliable fallback.
+        var name = (file.name || "").toLowerCase();
+        if (/\.(mp3|wav|m4a|aac|ogg|flac|opus|wma|aiff|aif)$/i.test(name)) return "audio";
+        if (/\.(mp4|m4v|mov|webm|mkv|avi|mpeg|mpg|3gp|ts)$/i.test(name)) return "video";
+        return "";
+      }
+
+      function isSupportedMediaFile(file) {
+        return getMediaKind(file) !== "";
       }
 
       var activeLocalFile = null;
@@ -1466,7 +1475,7 @@ a,.status-msg{color:#ddd}
         currentYouTubeId = null;
         activeLocalFile = file;
         var objectUrl = URL.createObjectURL(file);
-        var isAudio = file.type && file.type.indexOf("audio/") === 0;
+        var isAudio = getMediaKind(file) === "audio";
         playerStage.innerHTML = isAudio
           ? '<audio controls autoplay src="' + objectUrl + '"></audio>'
           : '<video controls autoplay playsinline src="' + objectUrl + '"></video>';
@@ -1543,7 +1552,7 @@ a,.status-msg{color:#ddd}
       aiMediaVideoFileInput.addEventListener("change", function (e) {
         var file = e.target.files && e.target.files[0];
         if (!file) return;
-        if (!isSupportedMediaFile(file) || !(file.type || "").toLowerCase().startsWith("video/")) {
+        if (getMediaKind(file) !== "video") {
           setStatus(aiMediaStatus, "اختر ملف فيديو بصيغة مدعومة من الهاتف.", "error");
           e.target.value = "";
           activeLocalFile = null;
