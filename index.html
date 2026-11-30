@@ -4243,7 +4243,7 @@ a,.info-box h4,.workshop-tile strong,.workshop-chip,.status-msg{color:#fff!impor
 <script src="receiver-bridge.js"></script>
 <script src="/mm-visual-directory.js" defer></script>
 
-<!-- MyMusic smart scroll video playback v2: one active player, explicit YouTube API setup -->
+<!-- MyMusic smart scroll video playback v3: one player and user-controlled audio -->
 <script id="mymusic-smart-scroll-video-playback">
 (function(){
   'use strict';
@@ -4269,15 +4269,15 @@ a,.info-box h4,.workshop-tile strong,.workshop-chip,.status-msg{color:#fff!impor
     return el instanceof HTMLVideoElement || isYouTubeFrame(el);
   }
 
-  function sendYT(frame, func) {
-    if (!frame || !frame.contentWindow || !frame.dataset.mmApiReady) return;
+  function sendYT(frame, func, args) {
+    if (!frame || !frame.contentWindow || frame.dataset.mmApiReady !== '1') return;
+    const host = new URL(frame.src, location.href).hostname.toLowerCase();
+    const target = host.includes('youtube-nocookie.com')
+      ? 'https://www.youtube-nocookie.com' : 'https://www.youtube.com';
     try {
       frame.contentWindow.postMessage(JSON.stringify({
-        event: 'command', func: func, args: []
-      }), 'https://www.youtube-nocookie.com');
-      frame.contentWindow.postMessage(JSON.stringify({
-        event: 'command', func: func, args: []
-      }), 'https://www.youtube.com');
+        event: 'command', func: func, args: args || []
+      }), target);
     } catch (_) {}
   }
 
@@ -4286,17 +4286,17 @@ a,.info-box h4,.workshop-tile strong,.workshop-chip,.status-msg{color:#fff!impor
     try {
       const u = new URL(frame.src, location.href);
       u.searchParams.set('enablejsapi', '1');
-      u.searchParams.set('autoplay', '0');
+      u.searchParams.set('autoplay', '1');
       u.searchParams.set('mute', audioEnabled ? '0' : '1');
       u.searchParams.set('playsinline', '1');
       u.searchParams.set('origin', location.origin);
+      frame.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
       frame.dataset.mmApiPrepared = '1';
-      frame.dataset.mmApiReady = '';
+      frame.dataset.mmApiReady = '0';
       frame.addEventListener('load', function(){
         frame.dataset.mmApiReady = '1';
         if (active === frame) {
-          if (audioEnabled) sendYT(frame, 'unMute');
-          else sendYT(frame, 'mute');
+          sendYT(frame, audioEnabled ? 'unMute' : 'mute');
           sendYT(frame, 'playVideo');
         } else {
           sendYT(frame, 'pauseVideo');
@@ -4326,25 +4326,25 @@ a,.info-box h4,.workshop-tile strong,.workshop-chip,.status-msg{color:#fff!impor
       el.defaultMuted = !audioEnabled;
       el.muted = !audioEnabled;
       el.playsInline = true;
-      el.removeAttribute('muted');
       el.setAttribute('playsinline', '');
-      if (!audioEnabled) el.setAttribute('muted', '');
+      if (audioEnabled) el.removeAttribute('muted');
+      else el.setAttribute('muted', '');
       const p = el.play();
       if (p && typeof p.catch === 'function') p.catch(function(){});
     } else if (isYouTubeFrame(el)) {
-      if (el.dataset.mmApiPrepared !== '1') {
-        prepareFrame(el);
-      } else if (el.dataset.mmApiReady === '1') {
-        if (audioEnabled) sendYT(el, 'unMute');
-        else sendYT(el, 'mute');
+      if (el.dataset.mmApiPrepared !== '1') prepareFrame(el);
+      else if (el.dataset.mmApiReady === '1') {
+        sendYT(el, audioEnabled ? 'unMute' : 'mute');
         sendYT(el, 'playVideo');
       }
     }
   }
 
   function enableAudio() {
-    if (audioEnabled) return;
     audioEnabled = true;
+    audioButton.textContent = 'الصوت مفعّل';
+    audioButton.setAttribute('aria-pressed', 'true');
+    audioButton.style.opacity = '0.75';
     if (!active) return;
     if (active instanceof HTMLVideoElement) {
       active.muted = false;
@@ -4354,10 +4354,19 @@ a,.info-box h4,.workshop-tile strong,.workshop-chip,.status-msg{color:#fff!impor
       if (p && typeof p.catch === 'function') p.catch(function(){});
     } else if (isYouTubeFrame(active)) {
       sendYT(active, 'unMute');
-      frameSetVolume(active);
+      sendYT(active, 'setVolume', [100]);
       sendYT(active, 'playVideo');
     }
   }
+
+  const audioButton = document.createElement('button');
+  audioButton.type = 'button';
+  audioButton.textContent = '🔊 تفعيل صوت الفيديو';
+  audioButton.setAttribute('aria-label', 'تفعيل صوت الفيديو');
+  audioButton.setAttribute('aria-pressed', 'false');
+  audioButton.style.cssText = 'position:fixed;z-index:9999;bottom:16px;left:50%;transform:translateX(-50%);padding:10px 18px;border:1px solid #e05672;border-radius:24px;background:#8b132d;color:#fff;font:600 14px Cairo,Arial,sans-serif;box-shadow:0 4px 18px #0008;cursor:pointer;direction:rtl';
+  audioButton.addEventListener('click', enableAudio);
+  (document.body || document.documentElement).appendChild(audioButton);
 
   function chooseActive() {
     let best = null, bestRatio = 0;
@@ -4391,18 +4400,6 @@ a,.info-box h4,.workshop-tile strong,.workshop-chip,.status-msg{color:#fff!impor
     switching = false;
   }
 
-  function frameSetVolume(frame) {
-    if (!frame || !frame.contentWindow || !frame.dataset.mmApiReady) return;
-    try {
-      frame.contentWindow.postMessage(JSON.stringify({event:'command',func:'setVolume',args:[100]}), 'https://www.youtube.com');
-      frame.contentWindow.postMessage(JSON.stringify({event:'command',func:'setVolume',args:[100]}), 'https://www.youtube-nocookie.com');
-    } catch (_) {}
-  }
-
-  document.addEventListener('pointerdown', enableAudio, {capture:true, once:true, passive:true});
-  document.addEventListener('touchstart', enableAudio, {capture:true, once:true, passive:true});
-  document.addEventListener('keydown', enableAudio, {capture:true, once:true});
-
   const observer = new IntersectionObserver(function(entries) {
     entries.forEach(function(entry) {
       ratios.set(entry.target, entry.isIntersecting ? entry.intersectionRatio : 0);
@@ -4433,15 +4430,23 @@ a,.info-box h4,.workshop-tile strong,.workshop-chip,.status-msg{color:#fff!impor
     root.querySelectorAll('video, iframe').forEach(register);
   }
 
-  scan(document);
-  const mutations = new MutationObserver(function(records) {
-    records.forEach(function(record) {
-      record.addedNodes.forEach(function(node) {
-        if (node.nodeType === 1) scan(node);
+  function start() {
+    scan(document);
+    const mutations = new MutationObserver(function(records) {
+      records.forEach(function(record) {
+        record.addedNodes.forEach(function(node) {
+          if (node.nodeType === 1) scan(node);
+        });
       });
     });
-  });
-  mutations.observe(document.documentElement, { childList: true, subtree: true });
+    mutations.observe(document.documentElement, { childList: true, subtree: true });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, {once:true});
+  } else {
+    start();
+  }
 
   document.addEventListener('visibilitychange', function() {
     if (document.hidden) switchTo(null);
