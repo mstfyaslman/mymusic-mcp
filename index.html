@@ -3848,5 +3848,35 @@ a,.info-box h4,.workshop-tile strong,.workshop-chip,.status-msg{color:#fff!impor
   if(!window.isSecureContext)report('يلزم فتح MyMusic عبر HTTPS لاستخدام صلاحيات USB وBluetooth وSerial.',false);
 })();
 </script>
+
+<!-- MyMusic fix: prevent closed UI layers from intercepting app clicks -->
+<style id="mymusic-invisible-layer-fix">
+  .modal:not(.open),
+  #memberCenter:not(.open),
+  #myToolsPanel:not(.open),
+  #mmwPanel:not(.open),
+  #mmSocialTranslateMenu:not(.open) {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  .modal.open,
+  #memberCenter.open,
+  #myToolsPanel.open,
+  #mmwPanel.open,
+  #mmSocialTranslateMenu.open {
+    visibility: visible;
+    pointer-events: auto;
+  }
+  #memberCenter:not(.open) .mc-backdrop,
+  #memberCenter:not(.open) .mc-drawer {
+    display: none !important;
+    pointer-events: none !important;
+  }
+  #myToolsFab, #mmwToggle, #memberMenuButton, #mmSocialTranslateFab {
+    pointer-events: auto;
+  }
+</style>
+
 </body>
   </html>
