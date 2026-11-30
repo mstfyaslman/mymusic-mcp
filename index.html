@@ -4253,6 +4253,7 @@ a,.info-box h4,.workshop-tile strong,.workshop-chip,.status-msg{color:#fff!impor
   const ratios = new Map();
   let active = null;
   let switching = false;
+  let audioEnabled = false;
 
   function isYouTubeFrame(el) {
     if (!(el instanceof HTMLIFrameElement)) return false;
@@ -4286,7 +4287,7 @@ a,.info-box h4,.workshop-tile strong,.workshop-chip,.status-msg{color:#fff!impor
       const u = new URL(frame.src, location.href);
       u.searchParams.set('enablejsapi', '1');
       u.searchParams.set('autoplay', '0');
-      u.searchParams.set('mute', '1');
+      u.searchParams.set('mute', audioEnabled ? '0' : '1');
       u.searchParams.set('playsinline', '1');
       u.searchParams.set('origin', location.origin);
       frame.dataset.mmApiPrepared = '1';
@@ -4294,7 +4295,8 @@ a,.info-box h4,.workshop-tile strong,.workshop-chip,.status-msg{color:#fff!impor
       frame.addEventListener('load', function(){
         frame.dataset.mmApiReady = '1';
         if (active === frame) {
-          sendYT(frame, 'mute');
+          if (audioEnabled) sendYT(frame, 'unMute');
+          else sendYT(frame, 'mute');
           sendYT(frame, 'playVideo');
         } else {
           sendYT(frame, 'pauseVideo');
@@ -4321,20 +4323,39 @@ a,.info-box h4,.workshop-tile strong,.workshop-chip,.status-msg{color:#fff!impor
   function playOne(el) {
     if (!el) return;
     if (el instanceof HTMLVideoElement) {
-      el.muted = true;
-      el.defaultMuted = true;
+      el.defaultMuted = !audioEnabled;
+      el.muted = !audioEnabled;
       el.playsInline = true;
-      el.setAttribute('muted', '');
+      el.removeAttribute('muted');
       el.setAttribute('playsinline', '');
+      if (!audioEnabled) el.setAttribute('muted', '');
       const p = el.play();
       if (p && typeof p.catch === 'function') p.catch(function(){});
     } else if (isYouTubeFrame(el)) {
       if (el.dataset.mmApiPrepared !== '1') {
         prepareFrame(el);
       } else if (el.dataset.mmApiReady === '1') {
-        sendYT(el, 'mute');
+        if (audioEnabled) sendYT(el, 'unMute');
+        else sendYT(el, 'mute');
         sendYT(el, 'playVideo');
       }
+    }
+  }
+
+  function enableAudio() {
+    if (audioEnabled) return;
+    audioEnabled = true;
+    if (!active) return;
+    if (active instanceof HTMLVideoElement) {
+      active.muted = false;
+      active.defaultMuted = false;
+      active.removeAttribute('muted');
+      const p = active.play();
+      if (p && typeof p.catch === 'function') p.catch(function(){});
+    } else if (isYouTubeFrame(active)) {
+      sendYT(active, 'unMute');
+      frameSetVolume(active);
+      sendYT(active, 'playVideo');
     }
   }
 
@@ -4369,6 +4390,18 @@ a,.info-box h4,.workshop-tile strong,.workshop-chip,.status-msg{color:#fff!impor
     if (active) playOne(active);
     switching = false;
   }
+
+  function frameSetVolume(frame) {
+    if (!frame || !frame.contentWindow || !frame.dataset.mmApiReady) return;
+    try {
+      frame.contentWindow.postMessage(JSON.stringify({event:'command',func:'setVolume',args:[100]}), 'https://www.youtube.com');
+      frame.contentWindow.postMessage(JSON.stringify({event:'command',func:'setVolume',args:[100]}), 'https://www.youtube-nocookie.com');
+    } catch (_) {}
+  }
+
+  document.addEventListener('pointerdown', enableAudio, {capture:true, once:true, passive:true});
+  document.addEventListener('touchstart', enableAudio, {capture:true, once:true, passive:true});
+  document.addEventListener('keydown', enableAudio, {capture:true, once:true});
 
   const observer = new IntersectionObserver(function(entries) {
     entries.forEach(function(entry) {
