@@ -4492,5 +4492,70 @@ a,.info-box h4,.workshop-tile strong,.workshop-chip,.status-msg{color:#fff!impor
 })();
 </script>
 
+
+<!-- MyMusic external sites: load only after the visitor selects a destination. -->
+<style id="mmExternalSitesStyles">
+  #mmExternalSitesLauncher{position:fixed;right:14px;bottom:18px;z-index:10060;border:1px solid #fff;border-radius:999px;background:#102b52;color:#fff;padding:11px 16px;font:700 14px Cairo,Arial,sans-serif;box-shadow:0 8px 24px #0008;cursor:pointer}
+  #mmExternalSitesOverlay{position:fixed;inset:0;z-index:10070;display:none;flex-direction:column;background:#050608;color:#fff}
+  #mmExternalSitesOverlay.mm-open{display:flex}
+  #mmExternalSitesOverlay .mm-ext-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;background:#0b1830;border-bottom:1px solid #31527c}
+  #mmExternalSitesOverlay .mm-ext-title{font-weight:800;margin-inline-end:auto}
+  #mmExternalSitesOverlay button,#mmExternalSitesOverlay a{font:600 13px Cairo,Arial,sans-serif;border:1px solid #42648e;border-radius:8px;background:#102b52;color:#fff;padding:7px 11px;text-decoration:none;cursor:pointer}
+  #mmExternalSitesOverlay .mm-ext-stage{position:relative;flex:1;min-height:0;background:#050608}
+  #mmExternalSitesFrame{width:100%;height:100%;border:0;background:#fff;display:block}
+  #mmExternalSitesOverlay .mm-ext-empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:#dbe7f7;pointer-events:none}
+  @media(max-width:600px){#mmExternalSitesLauncher{right:10px;bottom:12px;padding:9px 12px}#mmExternalSitesOverlay .mm-ext-head{padding:8px}#mmExternalSitesOverlay .mm-ext-title{width:100%}}
+</style>
+<button id="mmExternalSitesLauncher" type="button" aria-haspopup="dialog" aria-controls="mmExternalSitesOverlay">مواقع MyMusic الخارجية</button>
+<section id="mmExternalSitesOverlay" role="dialog" aria-modal="true" aria-label="مواقع MyMusic الخارجية">
+  <div class="mm-ext-head">
+    <strong class="mm-ext-title">مواقع MyMusic — فتح خارجي عند الطلب</strong>
+    <button type="button" data-mm-ext-url="https://mymusic-egypt.pages.dev/">MyMusic Egypt</button>
+    <button type="button" data-mm-ext-url="https://mymusic-3k6.pages.dev/">MyMusic 3K6</button>
+    <a id="mmExternalSitesNewTab" href="https://mymusic-egypt.pages.dev/" target="_blank" rel="noopener noreferrer">فتح في تبويب مستقل</a>
+    <button id="mmExternalSitesClose" type="button" aria-label="إغلاق النافذة">إغلاق ✕</button>
+  </div>
+  <div class="mm-ext-stage">
+    <div class="mm-ext-empty" id="mmExternalSitesHint">اختر أحد الموقعين لفتحه هنا بحجم الشاشة. لن يتم تحميله قبل اختيارك.</div>
+    <iframe id="mmExternalSitesFrame" title="موقع خارجي من MyMusic" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+  </div>
+</section>
+<script id="mmExternalSitesController">
+(function(){
+  'use strict';
+  const launcher=document.getElementById('mmExternalSitesLauncher');
+  const overlay=document.getElementById('mmExternalSitesOverlay');
+  const frame=document.getElementById('mmExternalSitesFrame');
+  const hint=document.getElementById('mmExternalSitesHint');
+  const newTab=document.getElementById('mmExternalSitesNewTab');
+  const close=document.getElementById('mmExternalSitesClose');
+  if(!launcher||!overlay||!frame||!hint||!newTab||!close)return;
+  let lastFocus=null;
+  function open(){lastFocus=document.activeElement;overlay.classList.add('mm-open');document.body.style.overflow='hidden';close.focus();}
+  function load(url){
+    if(url!=='https://mymusic-egypt.pages.dev/'&&url!=='https://mymusic-3k6.pages.dev/')return;
+    open();
+    hint.style.display='none';
+    newTab.href=url;
+    frame.src=url;
+  }
+  function shut(){
+    overlay.classList.remove('mm-open');
+    document.body.style.overflow='';
+    frame.removeAttribute('src');
+    hint.style.display='grid';
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  }
+  launcher.addEventListener('click',function(){open();});
+  overlay.querySelectorAll('[data-mm-ext-url]').forEach(function(button){
+    button.addEventListener('click',function(){load(button.getAttribute('data-mm-ext-url'));});
+  });
+  close.addEventListener('click',shut);
+  overlay.addEventListener('click',function(e){if(e.target===overlay)shut();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&overlay.classList.contains('mm-open'))shut();});
+  newTab.addEventListener('click',function(){shut();});
+})();
+</script>
+
 </body>
   </html>
