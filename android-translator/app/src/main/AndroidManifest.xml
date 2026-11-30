@@ -6,22 +6,17 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <application
-        android:allowBackup="false"
-        android:label="MyMusic Translator"
-        android:theme="@android:style/Theme.Material.Light.NoActionBar"
-        android:usesCleartextTraffic="false">
-        <activity
-            android:name=".MainActivity"
-            android:exported="true">
+    <uses-feature android:name="android.hardware.usb.host" android:required="false" />
+    <application android:allowBackup="false" android:label="MyMusic Bridge"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar" android:usesCleartextTraffic="false">
+        <activity android:name=".ReceiverBridgeActivity" android:exported="false" />
+        <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <service
-            android:name=".TranslatorOverlayService"
-            android:exported="false"
+        <service android:name=".TranslatorOverlayService" android:exported="false"
             android:foregroundServiceType="mediaProjection|microphone" />
     </application>
 </manifest>
