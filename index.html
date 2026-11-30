@@ -866,6 +866,13 @@ a,.status-msg{color:#ddd}
               <article class="mm-ih-card"><strong>منفذ تسلسلي</strong><p>لبعض كابلات الصيانة ومحولات USB-to-Serial على المتصفحات الداعمة.</p><button type="button" class="mc-action" id="mmSerialConnect">اختيار منفذ</button></article>
             </div>
             <div id="mmDeviceStatus" class="mm-ih-state" role="status" aria-live="polite">لا يوجد جهاز متصل حالياً.</div>
+            <div class="mm-bridge-live" id="mmBridgeLive">
+              <strong>حالة MyMusic Bridge</strong>
+              <span id="mmBridgeState" role="status" aria-live="polite">غير متصل — لم يتم العثور على برنامج Bridge محلي.</span>
+              <div id="mmBridgeDevices">لن تظهر أجهزة هنا إلا بعد تثبيت Bridge وتشغيله ومنحه الإذن.</div>
+              <button type="button" class="mc-action" id="mmBridgeRetry">إعادة فحص Bridge</button>
+            </div>
+
             <div class="mm-device-actions"><button type="button" class="mc-action" id="mmDeviceDisconnect" disabled>إلغاء اختيار / فصل</button></div>
             <p class="mc-muted">رقم الهاتف وحده لا ينشئ اتصالاً بالجهاز. الاتصال عبر الشبكة يحتاج تطبيق MyMusic Bridge مثبتاً وموافقاً عليه. تحديث Firmware يتطلب موديل الجهاز وبروتوكول الشركة وملفاً موثوقاً متوافقاً؛ لن نرسل ملفاً عشوائياً أو نبدأ تفليشاً تلقائياً.</p>
           </section>
@@ -2932,7 +2939,7 @@ fab.addEventListener('click',()=>show(!panel.classList.contains('open')));docume
 document.getElementById('myToolsBack').addEventListener('click',()=>{const open=panel.classList.toggle('show-library');if(open)render(document.getElementById('myToolsSearch').value);hint.textContent=open?'اختر موقعاً من مكتبة المواقع؛ مساحة العرض تظل مفتوحة.':'تم إخفاء مكتبة المواقع لتوسيع مساحة العرض.'});
 document.getElementById('myToolsOpenExternal').addEventListener('click',openCurrentExternal);document.getElementById('myToolsExternal2').addEventListener('click',openCurrentExternal);
 document.getElementById('myToolsRetry').addEventListener('click',()=>{let x=items.find(x=>x.id===activeId);if(x)x.frame.src=x.url});
-document.getElementById('myToolsTextRun').addEventListener('click',async()=>{const source=document.getElementById('myToolsTextInput').value.trim(),status=document.getElementById('myToolsTextStatus'),out=document.getElementById('myToolsTextOutput'),lang=document.getElementById('myToolsTargetLang').value;if(!source){status.textContent='الصق النص أولاً.';return;}const chunks=[];for(let i=0;i<source.length;i+=3200)chunks.push(source.slice(i,i+3200));const button=document.getElementById('myToolsTextRun');button.disabled=true;out.textContent='';const results=[];try{for(let i=0;i<chunks.length;i++){status.textContent='جارٍ ترجمة الجزء '+(i+1)+' من '+chunks.length+'...';const response=await fetch('/api/gemini',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:'ترجم النص التالي بدقة إلى اللغة ذات الرمز '+lang+'. حافظ على أسماء الأشخاص والعلامات التجارية والأرقام والتوقيتات وتنسيق الحوار، وأعد الترجمة فقط دون مقدمة أو شرح. إذا كان النص ترجمة مصاحبة لفيديو، لا تحذف طوابع الوقت ولا تغيّر ترتيب الأسطر.\\n\\n'+chunks[i],maxOutputTokens:4096})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||'تعذر إتمام الترجمة ('+response.status+').');if(!data.text)throw new Error('وصل رد فارغ من خدمة الترجمة.');results.push(data.text);out.textContent=results.join('\\n\\n');}status.textContent='اكتملت ترجمة النص.';}catch(e){status.textContent='تعذر إكمال الترجمة: '+e.message+' — احتفظنا بالنتيجة الجزئية.';}finally{button.disabled=false;}});
+document.getElementById('myToolsTextRun').addEventListener('click',async()=>{const source=document.getElementById('myToolsTextInput').value.trim(),status=document.getElementById('myToolsTextStatus'),out=document.getElementById('myToolsTextOutput'),lang=document.getElementById('myToolsTargetLang').value;if(!source){status.textContent='الصق النص أولاً.';return;}const chunks=[];for(let i=0;i<source.length;i+=3200)chunks.push(source.slice(i,i+3200));const button=document.getElementById('myToolsTextRun');button.disabled=true;out.textContent='';const results=[];try{for(let i=0;i<chunks.length;i++){status.textContent='جارٍ ترجمة الجزء '+(i+1)+' من '+chunks.length+'...';const response=await fetch('/api/chatgpt',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:'ترجم النص التالي بدقة إلى اللغة ذات الرمز '+lang+'. حافظ على أسماء الأشخاص والعلامات التجارية والأرقام والتوقيتات وتنسيق الحوار، وأعد الترجمة فقط دون مقدمة أو شرح. إذا كان النص ترجمة مصاحبة لفيديو، لا تحذف طوابع الوقت ولا تغيّر ترتيب الأسطر.\\n\\n'+chunks[i],maxOutputTokens:4096})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||'تعذر إتمام الترجمة ('+response.status+').');if(!data.text)throw new Error('وصل رد فارغ من خدمة الترجمة.');results.push(data.text);out.textContent=results.join('\\n\\n');}status.textContent='اكتملت ترجمة النص.';}catch(e){status.textContent='تعذر إكمال الترجمة: '+e.message+' — احتفظنا بالنتيجة الجزئية.';}finally{button.disabled=false;}});
 document.getElementById('myToolsAudioJump').addEventListener('click',()=>{document.getElementById('translatorSection').scrollIntoView({behavior:'smooth',block:'start'});show(false);});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open'))show(false)});
 render();
@@ -3741,6 +3748,12 @@ a,.info-box h4,.workshop-tile strong,.workshop-chip,.status-msg{color:#fff!impor
 .mm-care-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .mm-care-actions button{font-size:.78rem}
 @media(max-width:520px){.mm-care-grid{grid-template-columns:1fr}.mm-care-actions button{width:100%}}
+.mm-bridge-live{margin:10px 0;padding:11px;border:1px solid #40516c;border-radius:9px;background:#091525;color:#dbe7f8;font-size:.82rem}
+.mm-bridge-live strong,.mm-bridge-live span{display:block;margin-bottom:7px}
+.mm-bridge-live button{margin-top:8px}
+.mm-bridge-live [data-state="connected"]{color:#77d6a1}
+.mm-bridge-live [data-state="disconnected"]{color:#ffb4a9}
+
 </style>
 <script id="mm-integrations-hub-runtime">
 (function(){
@@ -3792,6 +3805,46 @@ a,.info-box h4,.workshop-tile strong,.workshop-chip,.status-msg{color:#fff!impor
 </script>
 <script>
 (function(){
+  var bridgeState=document.getElementById('mmBridgeState');
+  var bridgeDevices=document.getElementById('mmBridgeDevices');
+  var bridgeSocket=null,bridgeRetryTimer=null;
+  function bridgeDisconnected(message){
+    bridgeState.textContent=message||'غير متصل — برنامج MyMusic Bridge غير متاح.';
+    bridgeState.dataset.state='disconnected';
+    bridgeDevices.textContent='لا توجد بيانات أجهزة حية.';
+  }
+  function connectMyMusicBridge(){
+    if(bridgeSocket){try{bridgeSocket.close()}catch(e){}}
+    bridgeDisconnected('جارٍ البحث عن MyMusic Bridge على هذا الجهاز...');
+    try{
+      bridgeSocket=new WebSocket('ws://127.0.0.1:8765');
+      bridgeSocket.addEventListener('open',function(){
+        bridgeState.textContent='تم الاتصال ببرنامج Bridge؛ جارٍ انتظار حالة الأجهزة.';
+        bridgeState.dataset.state='connected';
+        bridgeSocket.send(JSON.stringify({type:'status_request',protocol:1}));
+      });
+      bridgeSocket.addEventListener('message',function(event){
+        var data;try{data=JSON.parse(event.data)}catch(e){return}
+        if(data.type!=='bridge_status'||data.protocol!==1)return;
+        bridgeState.textContent=data.connected?'متصل ببرنامج MyMusic Bridge':'برنامج Bridge يعمل ولا يوجد جهاز متصل';
+        bridgeState.dataset.state=data.connected?'connected':'disconnected';
+        if(!Array.isArray(data.devices)||!data.devices.length){bridgeDevices.textContent='Bridge متصل؛ لا توجد أجهزة متصلة حالياً.';return}
+        bridgeDevices.textContent=data.devices.map(function(d){
+          return (d.name||'جهاز')+' — '+(d.kind||'اتصال')+' — '+(d.model||'الموديل غير معروف')+' — '+(d.connectionState||'الحالة غير محددة');
+        }).join(' | ');
+      });
+      bridgeSocket.addEventListener('error',function(){bridgeDisconnected('غير متصل — لم يستجب MyMusic Bridge على هذا الجهاز.')});
+      bridgeSocket.addEventListener('close',function(){bridgeDisconnected('غير متصل — MyMusic Bridge مغلق أو غير مثبت.')});
+    }catch(e){bridgeDisconnected('غير متصل — تعذر بدء الاتصال المحلي.')}
+  }
+  document.getElementById('mmBridgeRetry').addEventListener('click',connectMyMusicBridge);
+  connectMyMusicBridge();
+  bridgeRetryTimer=window.setInterval(function(){
+    if(!bridgeSocket||bridgeSocket.readyState===WebSocket.CLOSED)connectMyMusicBridge();
+    else if(bridgeSocket.readyState===WebSocket.OPEN)bridgeSocket.send(JSON.stringify({type:'status_request',protocol:1}));
+  },5000);
+  window.addEventListener('beforeunload',function(){if(bridgeRetryTimer)clearInterval(bridgeRetryTimer);if(bridgeSocket)bridgeSocket.close()});
+
   var status=document.getElementById('mmDeviceStatus');
   if(!status)return;
   var current=null,kind='';
