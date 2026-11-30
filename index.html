@@ -3811,7 +3811,7 @@ a,.info-box h4,.workshop-tile strong,.workshop-chip,.status-msg{color:#fff!impor
     if(!navigator.usb){report('هذا المتصفح لا يدعم WebUSB. جرّب متصفحاً مدعوماً أو تطبيق MyMusic Bridge.',false);return}
     try{
       var d=await navigator.usb.requestDevice({filters:[]});current=d;kind='usb';
-      report('تم اكتشاف واختيار '+(d.productName||'جهاز USB')+' عبر USB. الشركة المصنّعة: '+(d.manufacturerName||'غير معروفة')+'، Vendor ID: '+d.vendorId+'، Product ID: '+d.productId+'. هذا اكتشاف فقط؛ لم يتم فتح الجهاز أو تحميل Firmware.',true);
+      report('تم اكتشاف واختيار '+(d.productName||'جهاز USB')+' عبر USB. الشركة المصنّعة: '+(d.manufacturerName||'غير معروفة')+'، Vendor ID: '+d.vendorId+'، Product ID: '+d.productId+'. الحالة: مكتشف فقط، وليس اتصال صيانة مؤكداً.',false);
       d.addEventListener('disconnect',forget,{once:true});
     }catch(e){if(e.name==='NotFoundError')report('لم يتم اختيار جهاز USB.',false);else report('تعذر الوصول إلى USB: '+e.message,false)}
   });
@@ -3829,7 +3829,7 @@ a,.info-box h4,.workshop-tile strong,.workshop-chip,.status-msg{color:#fff!impor
     if(!navigator.serial){report('هذا المتصفح لا يدعم Web Serial. جرّب Chrome على الكمبيوتر أو تطبيق MyMusic Bridge.',false);return}
     try{
       var p=await navigator.serial.requestPort();var info=p.getInfo?p.getInfo():{};current=p;kind='serial';
-      report('تم اختيار منفذ USB-Serial'+(info.usbVendorId?'، Vendor ID: '+info.usbVendorId:'')+(info.usbProductId?'، Product ID: '+info.usbProductId:'')+'. لم يُفتح المنفذ لأن سرعة الاتصال وبروتوكول الريسيفر غير معروفين.',true);
+      report('تم اختيار منفذ USB-Serial'+(info.usbVendorId?'، Vendor ID: '+info.usbVendorId:'')+(info.usbProductId?'، Product ID: '+info.usbProductId:'')+'. الحالة: المنفذ مكتشف فقط؛ لم يُفتح لعدم معرفة سرعة الاتصال والبروتوكول.',false);
       p.addEventListener('disconnect',forget,{once:true});
     }catch(e){if(e.name==='NotFoundError')report('لم يتم اختيار منفذ.',false);else report('تعذر اختيار المنفذ: '+e.message,false)}
   });
