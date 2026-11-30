@@ -40,3 +40,18 @@ The GitHub Actions workflow `.github/workflows/android-translator.yml` runs the 
 6. Choose the spoken language and start microphone translation. OCR checks visible screen text automatically while the capture session is active.
 
 The screen-sharing notification and floating panel remain visible while the service runs. Stop the service from the panel when finished.
+
+
+## MyMusic Receiver USB Bridge (prototype)
+
+The companion app now includes a read-only USB Host diagnostic screen for receiver connection troubleshooting.
+
+1. Build and install the Android debug app.
+2. Connect the receiver to the phone with a data-capable OTG adapter and power the receiver.
+3. Open **MyMusic Bridge للريسيفر**, tap **فحص USB وطلب الإذن**, and approve Android's USB permission dialog.
+4. Tap **تشغيل جسر الموقع**. Keep this screen open.
+5. Open the MyMusic website on the same phone and tap **الاتصال بتطبيق الهاتف** in the device panel.
+
+The local WebSocket endpoint binds only to 127.0.0.1:8765 and is read-only. It reports USB VID/PID, product/manufacturer strings, interface classes and endpoint metadata. It does not send vendor-specific commands, dump firmware, unlock encryption, or flash the receiver.
+
+**Important:** a receiver may expose no USB data interface to Android, or its USB port may be service-only / host-only. VID/PID detection and Android permission are not proof of receiver protocol support. The exact RX50 hardware revision, chipset, bootloader/service protocol, and a verified firmware image are still required before safe read/write or firmware operations can be implemented. This prototype has not been tested on the user's physical RX50.

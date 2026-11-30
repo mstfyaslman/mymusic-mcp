@@ -870,6 +870,7 @@ a,.status-msg{color:#ddd}
             <p class="mc-muted">جرّب الاتصال المباشر من المتصفح. سيظهر نوع الاتصال وحالة الاكتشاف بوضوح؛ اكتشاف الجهاز لا يعني أن بروتوكول تحديثه مدعوم.</p>
             <div class="mm-ih-grid">
               <article class="mm-ih-card"><strong>USB / OTG</strong><p>وصل الهاتف أو الريسيفر بكابل USB ثم اختر الجهاز من نافذة المتصفح.</p><button type="button" class="mc-action" id="mmUsbConnect">فحص USB</button></article>
+              <article class="mm-ih-card"><strong>تطبيق Android Bridge</strong><p>افتح تطبيق MyMusic Bridge على الهاتف، وافحص USB ووافق على إذن Android، ثم شغّل جسر الموقع.</p><button type="button" class="mc-action" id="mmAndroidBridgeConnect">الاتصال بتطبيق الهاتف</button></article><article class="mm-ih-card"><strong>تثبيت تطبيق Bridge</strong><p>نزّل حزمة Android التجريبية من صفحة البناء، ثم استخرج APK وثبّته يدوياً بعد موافقتك.</p><a class="mc-action" id="mmBridgeDownload" href="https://github.com/mstfyaslman/mymusic-mcp/actions/runs/46343312532" target="_blank" rel="noopener">تنزيل نسخة Android التجريبية</a></article>
               <article class="mm-ih-card"><strong>Bluetooth</strong><p>اكتشاف جهاز قريب والاقتران بعد اختيارك وموافقتك، إذا كان يدعم Bluetooth GATT.</p><button type="button" class="mc-action" id="mmBtConnect">بحث Bluetooth</button></article>
               <article class="mm-ih-card"><strong>منفذ تسلسلي</strong><p>لبعض كابلات الصيانة ومحولات USB-to-Serial على المتصفحات الداعمة.</p><button type="button" class="mc-action" id="mmSerialConnect">اختيار منفذ</button></article>
             </div>
@@ -879,7 +880,7 @@ a,.status-msg{color:#ddd}
               <span id="mmReceiverState">حالة الريسيفر: غير معروفة — لم يصل تقرير موثّق من برنامج الربط بعد.</span>
               <small>سيظهر «الريسيفر متصل» فقط بعد أن يقرأ برنامج MyMusic Bridge الجهاز فعلياً ويرسل حالة حديثة موثّقة. اختيار USB أو اكتشاف Bluetooth وحده لا يكفي.</small>
             </div>
-            <div class="mm-device-actions"><button type="button" class="mc-action" id="mmDeviceDisconnect" disabled>إلغاء اختيار / فصل</button></div>
+            <div class="mm-device-actions"><button type="button" class="mc-action" id="mmDeviceDisconnect" disabled>إلغاء اختيار / فصل</button></div><div class="mm-device-actions"><button type="button" class="mc-action" id="mmBridgeAskAI">حلّل بيانات USB باستخدام ChatGPT</button></div><div id="mmBridgeAIStatus" class="mm-ih-state" role="status" aria-live="polite">بعد اتصال الجسر ورصد جهاز USB، أرسل بياناته للمساعد لتحليلها.</div><pre id="mmBridgeAIResult" class="mm-ih-plan" aria-live="polite">ستظهر هنا نتيجة تحليل بيانات USB.</pre>
             <p class="mc-muted">رقم الهاتف وحده لا ينشئ اتصالاً بالجهاز. الاتصال عبر الشبكة يحتاج تطبيق MyMusic Bridge مثبتاً وموافقاً عليه. تحديث Firmware يتطلب موديل الجهاز وبروتوكول الشركة وملفاً موثوقاً متوافقاً؛ لن نرسل ملفاً عشوائياً أو نبدأ تفليشاً تلقائياً.</p>
           </section>
           <section class="mm-device-panel mm-care-assistant" id="mmDeviceCareAssistant">
@@ -4002,5 +4003,6 @@ a,.info-box h4,.workshop-tile strong,.workshop-chip,.status-msg{color:#fff!impor
   @media(max-width:700px){#myToolsPanel{inset:6vh 8px 8vh!important;max-height:86dvh!important}#myToolsPanel .tools-head{padding:7px!important}#myToolsPanel .tools-head h2{display:none!important}#myToolsPanel .tools-actions{width:100%;justify-content:space-between}#myToolsPanel .tools-actions button{padding:6px 8px!important;font-size:11px!important}}
 </style>
 <script src="/mymusic-tools-launcher.js" defer></script>
+<script src="receiver-bridge.js"></script>
 </body>
   </html>
