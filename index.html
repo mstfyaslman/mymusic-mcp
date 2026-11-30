@@ -866,11 +866,16 @@ a,.status-msg{color:#ddd}
               <article class="mm-ih-card"><strong>منفذ تسلسلي</strong><p>لبعض كابلات الصيانة ومحولات USB-to-Serial على المتصفحات الداعمة.</p><button type="button" class="mc-action" id="mmSerialConnect">اختيار منفذ</button></article>
             </div>
             <div id="mmDeviceStatus" class="mm-ih-state" role="status" aria-live="polite">لا يوجد جهاز متصل حالياً.</div>
+            <div class="mm-bridge-status" aria-live="polite">
+              <strong>حالة MyMusic Bridge: <span id="mmBridgeState">غير متصل</span></strong>
+              <span id="mmReceiverState">حالة الريسيفر: غير معروفة — لم يصل تقرير موثّق من برنامج الربط بعد.</span>
+              <small>سيظهر «الريسيفر متصل» فقط بعد أن يقرأ برنامج MyMusic Bridge الجهاز فعلياً ويرسل حالة حديثة موثّقة. اختيار USB أو اكتشاف Bluetooth وحده لا يكفي.</small>
+            </div>
             <div class="mm-device-actions"><button type="button" class="mc-action" id="mmDeviceDisconnect" disabled>إلغاء اختيار / فصل</button></div>
             <p class="mc-muted">رقم الهاتف وحده لا ينشئ اتصالاً بالجهاز. الاتصال عبر الشبكة يحتاج تطبيق MyMusic Bridge مثبتاً وموافقاً عليه. تحديث Firmware يتطلب موديل الجهاز وبروتوكول الشركة وملفاً موثوقاً متوافقاً؛ لن نرسل ملفاً عشوائياً أو نبدأ تفليشاً تلقائياً.</p>
           </section>
           <section class="mm-device-panel mm-care-assistant" id="mmDeviceCareAssistant">
-            <h5>مساعد صيانة الريسيفر والهواتف · MyMusic AI</h5>
+            <h5>مساعد ChatGPT لصيانة الريسيفر والهواتف · MyMusic</h5>
             <p class="mc-muted">مساعد إرشادي لمختلف الشركات والموديلات. أدخل بيانات الجهاز ليحدد المسار المناسب؛ لا يعتبر الجهاز متصلاً ولا ينفذ تحديثاً قبل توفر دعم موثوق وموافقتك.</p>
             <div class="mm-care-grid">
               <label>نوع الجهاز<select id="mmCareType"><option value="receiver">ريسيفر</option><option value="phone">هاتف</option></select></label>
@@ -3734,6 +3739,8 @@ a,.info-box h4,.workshop-tile strong,.workshop-chip,.status-msg{color:#fff!impor
 .mm-ih-consent input{width:auto!important}
 .mm-ih-builder{margin-top:14px;padding-top:12px;border-top:1px solid #34445c}
 @media(max-width:520px){.mm-ih-grid{grid-template-columns:1fr}.mm-ih-card p{min-height:0}}
+.mm-bridge-status{display:grid;gap:5px;margin:10px 0;padding:10px;border:1px solid #53647b;border-radius:9px;background:#101e32;color:#dce7f5;font-size:.82rem}
+.mm-bridge-status small{color:#aebed2;line-height:1.5}
 .mm-care-assistant{margin-top:14px;padding:13px;border:1px solid #3b506d;border-radius:12px;background:#0d1a2b}
 .mm-care-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
 .mm-care-grid label{display:flex;flex-direction:column;gap:5px;color:#d8e4f4;font-size:.8rem}
