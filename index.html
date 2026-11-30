@@ -869,6 +869,28 @@ a,.status-msg{color:#ddd}
             <div class="mm-device-actions"><button type="button" class="mc-action" id="mmDeviceDisconnect" disabled>إلغاء اختيار / فصل</button></div>
             <p class="mc-muted">رقم الهاتف وحده لا ينشئ اتصالاً بالجهاز. الاتصال عبر الشبكة يحتاج تطبيق MyMusic Bridge مثبتاً وموافقاً عليه. تحديث Firmware يتطلب موديل الجهاز وبروتوكول الشركة وملفاً موثوقاً متوافقاً؛ لن نرسل ملفاً عشوائياً أو نبدأ تفليشاً تلقائياً.</p>
           </section>
+          <section class="mm-device-panel mm-care-assistant" id="mmDeviceCareAssistant">
+            <h5>مساعد صيانة الريسيفر والهواتف · MyMusic AI</h5>
+            <p class="mc-muted">مساعد إرشادي لمختلف الشركات والموديلات. أدخل بيانات الجهاز ليحدد المسار المناسب؛ لا يعتبر الجهاز متصلاً ولا ينفذ تحديثاً قبل توفر دعم موثوق وموافقتك.</p>
+            <div class="mm-care-grid">
+              <label>نوع الجهاز<select id="mmCareType"><option value="receiver">ريسيفر</option><option value="phone">هاتف</option></select></label>
+              <label>الشركة المصنّعة<input id="mmCareBrand" maxlength="80" placeholder="اسم الشركة"></label>
+              <label>الموديل / رقم الطراز<input id="mmCareModel" maxlength="100" placeholder="الموديل كما على الملصق"></label>
+              <label>إصدار السوفت أو النظام<input id="mmCareVersion" maxlength="100" placeholder="اختياري"></label>
+              <label>المهمة<select id="mmCareTask">
+                <option value="diagnose">تشخيص الأعطال</option><option value="official-firmware">تحديث السوفت الرسمي</option><option value="backup">نسخ احتياطي واستعادة</option><option value="themes">إضافة سمات وواجهات</option><option value="network">إعداد الشبكة</option><option value="subscription">الاشتراك والدفع والتفعيل الرسمي</option><option value="pairing">الربط بالهاتف أو الكمبيوتر</option>
+              </select></label>
+              <label>تفاصيل إضافية<input id="mmCareDetails" maxlength="400" placeholder="وصف العطل أو مزود الاشتراك (اختياري)"></label>
+            </div>
+            <div class="mm-care-actions">
+              <button type="button" class="mc-action" id="mmCareAnalyze">حلّل الجهاز وجهّز خطوات العمل</button>
+              <button type="button" class="mc-action" id="mmCareSupportSearch">بحث الدعم الرسمي</button>
+              <button type="button" class="mc-action" id="mmCarePaymentSearch">بحث موقع الدفع الرسمي</button>
+            </div>
+            <div id="mmCareStatus" class="mm-ih-state" role="status" aria-live="polite">أدخل الشركة والموديل لبدء المساعدة.</div>
+            <pre id="mmCareResult" class="mm-ih-plan" aria-live="polite">ستظهر هنا خطوات التشخيص والتحديث الآمن والربط. لا تضع كلمات مرور أو بيانات بطاقات أو مفاتيح اشتراك هنا.</pre>
+            <p class="mc-muted">التحديث الفعلي يتطلب Firmware رسمياً مطابقاً للموديل واللوحة، والتحقق من سلامته وخطة استعادة. الاشتراكات عبر مزود مرخص فقط؛ لا نوفر سيرفرات غير مصرح بها أو مفاتيح فك تشفير.</p>
+          </section>
           <div id="mmIhNotice" class="mc-muted" role="status" aria-live="polite"></div>
         </div>
       </section>
@@ -3712,6 +3734,13 @@ a,.info-box h4,.workshop-tile strong,.workshop-chip,.status-msg{color:#fff!impor
 .mm-ih-consent input{width:auto!important}
 .mm-ih-builder{margin-top:14px;padding-top:12px;border-top:1px solid #34445c}
 @media(max-width:520px){.mm-ih-grid{grid-template-columns:1fr}.mm-ih-card p{min-height:0}}
+.mm-care-assistant{margin-top:14px;padding:13px;border:1px solid #3b506d;border-radius:12px;background:#0d1a2b}
+.mm-care-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.mm-care-grid label{display:flex;flex-direction:column;gap:5px;color:#d8e4f4;font-size:.8rem}
+.mm-care-grid input,.mm-care-grid select{box-sizing:border-box;width:100%;min-width:0;background:#07101e;color:#fff;border:1px solid #455875;border-radius:8px;padding:9px;font:inherit}
+.mm-care-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.mm-care-actions button{font-size:.78rem}
+@media(max-width:520px){.mm-care-grid{grid-template-columns:1fr}.mm-care-actions button{width:100%}}
 </style>
 <script id="mm-integrations-hub-runtime">
 (function(){
@@ -3727,6 +3756,39 @@ a,.info-box h4,.workshop-tile strong,.workshop-chip,.status-msg{color:#fff!impor
  root.querySelectorAll('[data-ih-config]').forEach(function(btn){btn.addEventListener('click',function(){var p=btn.dataset.ihConfig,urls={cloudflare:'https://dash.cloudflare.com/profile/api-tokens',telegram:'https://t.me/BotFather',youtube:'https://console.cloud.google.com/apis/credentials',drive:'https://console.cloud.google.com/apis/credentials'};var labels={cloudflare:'أنشئ API Token بصلاحيات محدودة، ثم احفظه في Cloudflare Pages كمتغير سري باسم CLOUDFLARE_API_TOKEN. لا تلصق الرمز هنا.',telegram:'أنشئ بوت عبر BotFather، ثم احفظ Bot Token كمتغير سري TELEGRAM_BOT_TOKEN في Cloudflare. لا تضعه في المتصفح.',youtube:'أنشئ OAuth Client في Google Cloud وفعّل YouTube Data API. يلزم تنفيذ نقطة OAuth آمنة قبل اعتبار الحساب متصلاً.',drive:'أنشئ OAuth Client في Google Cloud وفعّل Google Drive API. يلزم تنفيذ نقطة OAuth آمنة قبل اعتبار الحساب متصلاً.'};document.getElementById('mmIhNotice').textContent=labels[p];if(urls[p])window.open(urls[p],'_blank','noopener,noreferrer')})});
  document.getElementById('mmBuildWorkflow').addEventListener('click',async function(){var prompt=document.getElementById('mmWorkflowPrompt').value.trim(),status=document.getElementById('mmWorkflowStatus'),out=document.getElementById('mmWorkflowPlan'),btn=this;if(!prompt){status.textContent='اكتب وصف المهمة أولاً.';return}btn.disabled=true;status.textContent='الذكاء الاصطناعي يحلل طلبك ويجهز خطوات التنفيذ...';out.textContent='';try{var instruction='أنت مخطط تنفيذ داخل منصة MyMusic AI. حوّل طلب المستخدم إلى خطة عملية منظمة. حدد الخدمات والتوصيلات المطلوبة، الملفات أو التصاميم اللازمة، الصلاحيات والموافقات، والخطوات التي يمكن تنفيذها الآن مقابل ما يحتاج ربطاً رسمياً. لا تدّع تنفيذ أي إجراء خارجي ولا تخترع صلاحيات أو اتصالات. أظهر بوضوح أن الإرسال والنشر وتعديل الإنتاج يتطلب موافقة المستخدم.\n\nطلب المستخدم:\n'+prompt+'\n\nحالة الربط: GitHub وGitLab عبر OAuth في الموقع؛ Meta يتطلب إعداد تطبيق Meta وKV؛ Cloudflare وTelegram وGoogle يحتاجون إعداد أسرار خادم وتكامل OAuth/API منفصل.';var r=await fetch('/api/gemini',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:instruction,maxOutputTokens:1800})});var d=await r.json().catch(function(){return{}});if(!r.ok||!d.text)throw new Error(d.error||'تعذر الوصول إلى خدمة الذكاء الاصطناعي.');out.textContent=d.text;status.textContent='اكتملت الخطة. هذه خطة مقترحة وليست تنفيذاً أو نشراً فعلياً.'}catch(e){status.textContent='تعذر إعداد الخطة: '+e.message}finally{btn.disabled=false}});
 })();
+<script id="mm-device-care-assistant-runtime">
+(function(){
+ 'use strict';
+ var root=document.getElementById('mmDeviceCareAssistant');if(!root||root.dataset.ready)return;root.dataset.ready='1';
+ function v(id){return (document.getElementById(id).value||'').trim()}
+ function data(){return {type:v('mmCareType'),brand:v('mmCareBrand'),model:v('mmCareModel'),version:v('mmCareVersion'),task:v('mmCareTask'),details:v('mmCareDetails')}}
+ function openSearch(q){window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank','noopener,noreferrer')}
+ document.getElementById('mmCareSupportSearch').addEventListener('click',function(){
+   var d=data();if(!d.brand||!d.model){document.getElementById('mmCareStatus').textContent='اكتب الشركة والموديل أولاً.';return}
+   openSearch(d.brand+' '+d.model+' official support firmware manual');
+   document.getElementById('mmCareStatus').textContent='تحقق من موقع الشركة المصنعة ورقم الموديل قبل تنزيل أي ملف.';
+ });
+ document.getElementById('mmCarePaymentSearch').addEventListener('click',function(){
+   var d=data();if(!d.brand&&!d.details){document.getElementById('mmCareStatus').textContent='اكتب اسم الشركة أو مزود الاشتراك المرخص أولاً.';return}
+   openSearch((d.details||d.brand)+' official subscription payment authorized provider');
+   document.getElementById('mmCareStatus').textContent='هذه نتائج بحث فقط؛ اختر موقع المزود الرسمي وتحقق من النطاق قبل الدفع.';
+ });
+ document.getElementById('mmCareAnalyze').addEventListener('click',async function(){
+   var d=data(),status=document.getElementById('mmCareStatus'),out=document.getElementById('mmCareResult'),btn=this;
+   if(!d.brand||!d.model){status.textContent='أدخل الشركة والموديل بدقة أولاً.';return}
+   btn.disabled=true;status.textContent='جارٍ إعداد خطة مساعدة للجهاز...';out.textContent='';
+   var names={'diagnose':'تشخيص العطل','official-firmware':'التحديث الرسمي','backup':'النسخ الاحتياطي','themes':'السمات والواجهات','network':'إعداد الشبكة','subscription':'الاشتراك الرسمي','pairing':'الربط'};
+   var prompt='أنت مساعد صيانة داخل MyMusic AI. أعد إرشادات حذرة للجهاز التالي ولا تخترع مواصفات أو روابط أو ملفات Firmware أو سيرفرات. إذا لم تتأكد من توافق الموديل فاطلب بيانات إضافية. لا تطلب كلمات مرور أو بيانات بطاقة أو مفاتيح اشتراك. لا تقدم سيرفرات غير مصرح بها أو مفاتيح فك تشفير أو تجاوز اشتراكات القنوات؛ وجّه لمزود مرخص فقط. لا تدّع أنك اتصلت أو حدثت الجهاز. أي Firmware يجب أن يكون رسمياً ومطابقاً تماماً للموديل واللوحة، مع تحقق checksum أو signature وخطة استعادة وموافقة المستخدم. افصل بين الإرشادات وما يحتاج أداة أو فني أو تكامل خادمي. بيانات الجهاز: '+JSON.stringify(d)+'. المهمة: '+names[d.task]+'. أخرج: ما يلزم تأكيده، الخطوات الآمنة، الأدوات المطلوبة، المخاطر، وكيفية التحقق من النجاح.';
+   try{
+     var r=await fetch('/api/gemini',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:prompt,maxOutputTokens:2000})});
+     var x=await r.json().catch(function(){return {}});
+     if(!r.ok||!x.text)throw new Error(x.error||'خدمة الذكاء الاصطناعي غير متاحة.');
+     out.textContent=x.text;status.textContent='اكتملت الإرشادات؛ لم يتم الاتصال بالجهاز أو تنزيل أو تثبيت أي برنامج.';
+   }catch(e){status.textContent='تعذر إعداد الإرشادات: '+e.message}
+   finally{btn.disabled=false}
+ });
+})();
+</script>
 </script>
 <script>
 (function(){
