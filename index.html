@@ -4242,5 +4242,127 @@ a,.info-box h4,.workshop-tile strong,.workshop-chip,.status-msg{color:#fff!impor
 <script src="/mymusic-tools-launcher.js" defer></script>
 <script src="receiver-bridge.js"></script>
 <script src="/mm-visual-directory.js" defer></script>
+
+<!-- MyMusic smart scroll video playback -->
+<script id="mymusic-smart-scroll-video-playback">
+(function(){
+  'use strict';
+  if (!('IntersectionObserver' in window)) return;
+
+  const candidates = new Set();
+  let active = null;
+
+  function isYouTubeFrame(el) {
+    if (!(el instanceof HTMLIFrameElement)) return false;
+    try {
+      const host = new URL(el.src, location.href).hostname.toLowerCase();
+      return host === 'youtu.be' || host.endsWith('youtube.com') ||
+             host.endsWith('youtube-nocookie.com') || host.endsWith('vevo.com');
+    } catch (_) { return false; }
+  }
+
+  function isManaged(el) {
+    if (el instanceof HTMLVideoElement) return true;
+    if (!isYouTubeFrame(el)) return false;
+    return !!(el.closest('.ws-card, .vevo-result, .social-embed-stage, #playerSection, .artist-card, .artist-video, .mm-artist-card') ||
+              el.matches('.ws-video, [data-autoplay-scroll]'));
+  }
+
+  function sendYouTubeCommand(frame, command) {
+    try {
+      frame.contentWindow.postMessage(JSON.stringify({
+        event: 'command', func: command, args: []
+      }), '*');
+    } catch (_) {}
+  }
+
+  function pause(el) {
+    if (!el) return;
+    if (el instanceof HTMLVideoElement) {
+      el.pause();
+      return;
+    }
+    if (isYouTubeFrame(el)) sendYouTubeCommand(el, 'pauseVideo');
+  }
+
+  function play(el) {
+    if (el instanceof HTMLVideoElement) {
+      el.muted = true;
+      el.playsInline = true;
+      el.setAttribute('playsinline', '');
+      el.setAttribute('autoplay', '');
+      const result = el.play();
+      if (result && typeof result.catch === 'function') result.catch(function(){});
+      return;
+    }
+    if (!isYouTubeFrame(el)) return;
+    if (el.dataset.mmScrollApiReady !== '1') {
+      try {
+        const url = new URL(el.src, location.href);
+        url.searchParams.set('enablejsapi', '1');
+        url.searchParams.set('autoplay', '1');
+        url.searchParams.set('mute', '1');
+        url.searchParams.set('playsinline', '1');
+        url.searchParams.set('origin', location.origin);
+        el.dataset.mmScrollApiReady = '1';
+        el.src = url.toString();
+      } catch (_) {}
+    } else {
+      sendYouTubeCommand(el, 'mute');
+      sendYouTubeCommand(el, 'playVideo');
+    }
+  }
+
+  function setActive(next) {
+    if (active === next) return;
+    if (active) pause(active);
+    active = next || null;
+    if (active) play(active);
+  }
+
+  const visibility = new Map();
+  const observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      visibility.set(entry.target, entry.isIntersecting ? entry.intersectionRatio : 0);
+    });
+    let best = null, bestRatio = 0;
+    visibility.forEach(function(ratio, el){
+      if (!el.isConnected) { visibility.delete(el); return; }
+      if (ratio > bestRatio) { bestRatio = ratio; best = el; }
+    });
+    setActive(bestRatio >= 0.62 ? best : null);
+  }, { threshold: [0, 0.25, 0.45, 0.62, 0.8, 1] });
+
+  function scan(root) {
+    if (!root || !root.querySelectorAll) return;
+    const nodes = [];
+    if (root.matches && isManaged(root)) nodes.push(root);
+    root.querySelectorAll('video, iframe').forEach(function(el){
+      if (isManaged(el)) nodes.push(el);
+    });
+    nodes.forEach(function(el){
+      if (candidates.has(el)) return;
+      candidates.add(el);
+      observer.observe(el);
+    });
+  }
+
+  scan(document);
+  const mutationObserver = new MutationObserver(function(records){
+    records.forEach(function(record){
+      record.addedNodes.forEach(function(node){
+        if (node.nodeType === 1) scan(node);
+      });
+    });
+  });
+  mutationObserver.observe(document.documentElement, {childList:true,subtree:true});
+
+  document.addEventListener('visibilitychange', function(){
+    if (document.hidden) setActive(null);
+  });
+  window.addEventListener('pagehide', function(){ setActive(null); });
+})();
+</script>
+
 </body>
   </html>
