@@ -941,6 +941,7 @@ a,.status-msg{color:#ddd}
         <button type="button" class="nav-btn" data-scroll="partnerMusicSection">Spotify وAnghami</button>
         <button type="button" class="nav-btn" data-scroll="translatorSection">مترجم AI والقاموس</button>
         <button type="button" class="nav-btn" data-scroll="insightsSection">معلومات الكليب</button>
+        <button type="button" class="nav-btn" data-scroll="worldStarsSection">نجوم العالم</button>
         <button type="button" class="nav-btn" data-legal="about">من نحن</button>
       </nav>
       <div class="mm-language-control"><label for="mmSiteLanguage">Language</label><select id="mmSiteLanguage" aria-label="Change website language"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="tr">Türkçe</option><option value="it">Italiano</option><option value="pt">Português</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ja">日本語</option><option value="hi">हिन्दी</option></select></div>
@@ -966,6 +967,109 @@ a,.status-msg{color:#ddd}
     </div>
 
  
+
+
+    <style id="mm-world-stars-style">
+      #worldStarsSection{margin:22px auto;padding:18px;border:1px solid #7b2940;border-radius:18px;background:linear-gradient(145deg,#111a2c,#080b12);color:#f4f6fb}
+      #worldStarsSection .ws-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+      #worldStarsSection h2{font-size:clamp(1.15rem,3vw,1.65rem);margin:0}
+      #worldStarsSection .ws-sub{color:#bac7dc;font-size:.85rem}
+      #worldStarsSection .ws-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+      #worldStarsSection .ws-card{min-width:0;overflow:hidden;border:1px solid #34445c;border-radius:14px;background:#0b1423}
+      #worldStarsSection .ws-cover{width:100%;height:220px;object-fit:cover;display:block;background:#101a2c}
+      #worldStarsSection .ws-body{padding:12px}
+      #worldStarsSection .ws-body h3{font-size:1rem;margin:0 0 5px}
+      #worldStarsSection .ws-body p{font-size:.82rem;line-height:1.65;color:#c6d1e2;margin:6px 0}
+      #worldStarsSection .ws-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+      #worldStarsSection .ws-links a,#worldStarsSection .ws-ad{display:inline-block;padding:6px 9px;border:1px solid #754054;border-radius:8px;background:#281321;color:#fff;font-size:.75rem}
+      #worldStarsSection .ws-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+      #worldStarsSection .ws-photos img{width:100%;height:112px;object-fit:cover;border-radius:8px;background:#18243a}
+      #worldStarsSection .ws-news{margin-top:9px;padding-top:8px;border-top:1px solid #29384f}
+      #worldStarsSection .ws-news a{display:block;color:#f3b5c3;font-size:.78rem;margin:5px 0}
+      #worldStarsSection .ws-note{margin:12px 0 0;padding:10px;border-radius:10px;background:#111f35;color:#cbd7e8;font-size:.78rem;line-height:1.6}
+      #worldStarsSection .ws-video{width:100%;aspect-ratio:16/9;border:0;border-radius:9px;margin-top:8px;background:#000}
+      #worldStarsSection .ws-memorial{border-color:#8b6b3b;background:#17140f}
+      @media(max-width:640px){#worldStarsSection{padding:12px}#worldStarsSection .ws-grid{grid-template-columns:1fr}#worldStarsSection .ws-cover{height:230px}}
+    </style>
+    <section id="worldStarsSection" aria-labelledby="worldStarsTitle">
+      <div class="ws-head">
+        <div><h2 id="worldStarsTitle">🌍 نجوم العالم • MyMusic World Stars</h2><div class="ws-sub">صور الفنانين • الكليبات الرسمية • الأخبار الموسيقية • ترويج فني داخل MyMusic</div></div>
+        <span class="ws-ad">مساحة ترويج فني داخل الموقع</span>
+      </div>
+      <div class="ws-grid">
+        <article class="ws-card">
+          <img class="ws-cover" loading="lazy" src="https://www.warnerrecords.com/sites/g/files/g2000018231/files/2024-07/DuaLipa.jpg" alt="Dua Lipa — Warner Records artist image">
+          <div class="ws-body"><h3>Dua Lipa • دوا ليبا</h3><p>نجمة البوب البريطانية. معرض صور رسمي ولقطات من Levitating وHoudini وTraining Season ومواد ألبوم Radical Optimism.</p>
+            <div class="ws-photos">
+              <img loading="lazy" src="https://images.universal-music.de/img/assets/433/433345/4/1020/dua-lipa-pressebilder-2017.jpg" alt="Dua Lipa press portrait">
+              <img loading="lazy" src="https://i.ytimg.com/vi/N000qglmmY0/hqdefault.jpg" alt="Levitating official video thumbnail">
+            </div>
+            <iframe class="ws-video" loading="lazy" src="https://www.youtube-nocookie.com/embed/N000qglmmY0" title="Dua Lipa — Levitating official video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            <div class="ws-links"><a href="https://press.warnerrecords.com/dualipa" target="_blank" rel="noopener">صور الصحافة الرسمية</a><a href="https://www.youtube.com/@dualipa" target="_blank" rel="noopener">قناة دوا ليبا</a><a href="https://www.dualipa.com/" target="_blank" rel="noopener">الموقع الرسمي</a></div>
+            <div class="ws-news"><strong>أخبار ومتابعة</strong><a href="https://weverse.io/dualipa/media" target="_blank" rel="noopener">صور وتحديثات الفنانة ومحتوى الجولة</a></div>
+            <p class="ws-ad">إعلان فني: اكتشف أغاني دوا ليبا وكليباتها على MyMusic</p>
+          </div>
+        </article>
+        <article class="ws-card">
+          <img class="ws-cover" loading="lazy" src="https://s1.ticketm.net/dam/a/df8/1e9fafe6-aead-4efb-8275-dab4fe8f5df8_TABLET_LANDSCAPE_LARGE_16_9.jpg" alt="Kesha 2026 tour promotional portrait">
+          <div class="ws-body"><h3>Kesha • كيشا</h3><p>صور من الجولة والعروض، مع أغاني Tik Tok وTimber وأحدث الكليبات.</p>
+            <div class="ws-photos"><img loading="lazy" src="https://i.ytimg.com/vi/HiLT1jzDZb4/hqdefault.jpg" alt="Kesha ORIGAMI official video"><img loading="lazy" src="https://i.ytimg.com/vi/D9NvqJOgjrc/hqdefault.jpg" alt="Kesha BOY CRAZY official video"></div>
+            <iframe class="ws-video" loading="lazy" src="https://www.youtube-nocookie.com/embed/HiLT1jzDZb4" title="Kesha — ORIGAMI official video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            <div class="ws-links"><a href="https://keshaofficial.com/" target="_blank" rel="noopener">الموقع الرسمي</a><a href="https://www.youtube.com/@kesha" target="_blank" rel="noopener">قناة Kesha</a></div>
+            <div class="ws-news"><strong>أخبار فنية</strong><a href="https://people.com/kesha-unveils-backstabber-music-video-after-16-years-12195278" target="_blank" rel="noopener">Backstabber: إطلاق الكليب بعد 16 عاماً من تصويره – 26 أكتوبر 2026</a><a href="https://www.youtube.com/watch?v=HiLT1jzDZb4" target="_blank" rel="noopener">ORIGAMI! – الكليب الرسمي</a></div>
+            <p class="ws-ad">إعلان فني: اكتشف ألبوم . (PERIOD) وأعمال Kesha</p>
+          </div>
+        </article>
+        <article class="ws-card">
+          <img class="ws-cover" loading="lazy" src="https://s1.ticketm.net/dam/a/ee6/62948bd4-1927-43f9-bdc0-6ef1ba716ee6_TABLET_LANDSCAPE_3_2.jpg" alt="Sean Paul 2026 promotional portrait">
+          <div class="ws-body"><h3>Sean Paul • شون بول</h3><p>صور الفنان والحفلات، مع No Lie وTemperature وFace Card وأحدث الإصدارات.</p>
+            <div class="ws-photos"><img loading="lazy" src="https://i.ytimg.com/vi/GzU8KqOY8YA/hqdefault.jpg" alt="Sean Paul and Dua Lipa No Lie video"><img loading="lazy" src="https://i.ytimg.com/vi/dZFT12aV92M/hqdefault.jpg" alt="Sean Paul Face Card video"></div>
+            <iframe class="ws-video" loading="lazy" src="https://www.youtube-nocookie.com/embed/dZFT12aV92M" title="Sean Paul — Face Card official video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            <div class="ws-links"><a href="https://allseanpaul.com/press/" target="_blank" rel="noopener">الأخبار والصور الرسمية</a><a href="https://www.youtube.com/@SeanPaul" target="_blank" rel="noopener">قناة شون بول</a></div>
+            <div class="ws-news"><strong>أخبار موسيقية</strong><a href="https://www.dancehallmag.com/2026/11/11/news/sean-paul-drops-no-one-with-amanda-reifer-tomorrow.html" target="_blank" rel="noopener">No One مع Amanda Reifer – نوفمبر 2026</a><a href="https://allseanpaul.com/press/" target="_blank" rel="noopener">أخبار وجولات وإصدارات 2026</a></div>
+            <p class="ws-ad">إعلان فني: تابع إصدارات وجولات Sean Paul على MyMusic</p>
+          </div>
+        </article>
+        <article class="ws-card ws-memorial">
+          <img class="ws-cover" loading="lazy" src="https://www.reggaeville.com/fileadmin/_processed_/c/0/csm_Ras_Ajai_Artist_01_6d1e7b.jpg" alt="Ras Ajai — reggae artist memorial">
+          <div class="ws-body"><h3>Ras Ajai • راس أجاي</h3><p>صفحة تكريم للفنان الجامايكي والممثل، تحفظ سيرته وأعماله ومساهمته في الريغي والدانسهول.</p>
+            <div class="ws-links"><a href="https://www.reggaeville.com/artist-details/ras-ajai/about/" target="_blank" rel="noopener">السيرة والصور والأعمال</a><a href="https://www.instagram.com/rasajaimusic/" target="_blank" rel="noopener">الحساب الفني</a></div>
+            <div class="ws-news"><strong>ذكرى وأخبار موثقة</strong><a href="https://jamaica-gleaner.com/article/entertainment/20260831/thanksgiving-service-ras-ajai-september-26" target="_blank" rel="noopener">تقرير Jamaica Gleaner عن مراسم التكريم – أغسطس 2026</a><a href="https://www.reggaeville.com/artist-details/ras-ajai/about/" target="_blank" rel="noopener">سيرة Ras Ajai وأعماله</a></div>
+            <p class="ws-ad">مساحة تكريم: أعمال Ras Ajai وذكراه الفنية</p>
+          </div>
+        </article>
+        <article class="ws-card">
+          <img class="ws-cover" loading="lazy" src="https://linkstorage.linkfire.com/medialinks/images/9643cb55-d382-479c-bc71-f9fb115352f1/artwork-440x440.jpg" alt="Tekno promotional portrait">
+          <div class="ws-body"><h3>Tekno • تيكنو</h3><p>صور الفنان وأعمال Afrobeats، مع Pana وBuga وPress Button والإصدارات الجديدة.</p>
+            <div class="ws-photos"><img loading="lazy" src="https://i.ytimg.com/vi/gh1s7uQ7p0A/hqdefault.jpg" alt="Tekno Pana music video thumbnail"><img loading="lazy" src="https://i.ytimg.com/vi/0J2v4s8c5dA/hqdefault.jpg" alt="Tekno Buga music video thumbnail"></div>
+            <div class="ws-links"><a href="https://tekno.lnk.to/Tekno" target="_blank" rel="noopener">استمع إلى Tekno</a><a href="https://music.apple.com/us/artist/tekno/1188068769" target="_blank" rel="noopener">صفحة الفنان والإصدارات</a></div>
+            <div class="ws-news"><strong>أخبار موسيقية</strong><a href="https://qncnews.com/2026/11/20/spotless-and-tekno-reunite-on-new-single-surrender/" target="_blank" rel="noopener">Surrender مع Spotless – 13 نوفمبر 2026</a><a href="https://tribuneonlineng.com/tekno-releases-new-eight-track-album/" target="_blank" rel="noopener">ألبوم Where Did Love Go? – يوليو 2026</a></div>
+            <p class="ws-ad">إعلان فني: اكتشف موسيقى Tekno على MyMusic</p>
+          </div>
+        </article>
+        <article class="ws-card">
+          <img class="ws-cover" loading="lazy" src="https://i1.sndcdn.com/avatars-000041789243-yhfuzg-t1080x1080.jpg" alt="Mark Morrison artist portrait">
+          <div class="ws-body"><h3>Mark Morrison • مارك موريسون</h3><p>صور الفنان وأعمال R&amp;B، مع الأغنية الأشهر Return of the Mack.</p>
+            <div class="ws-photos"><img loading="lazy" src="https://i.ytimg.com/vi/uB1D9wWxd2w/hqdefault.jpg" alt="Return of the Mack official video"><img loading="lazy" src="https://i1.sndcdn.com/avatars-000041789243-yhfuzg-t1080x1080.jpg" alt="Mark Morrison portrait"></div>
+            <iframe class="ws-video" loading="lazy" src="https://www.youtube-nocookie.com/embed/uB1D9wWxd2w" title="Mark Morrison — Return of the Mack" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            <div class="ws-links"><a href="https://soundcloud.com/markmorrisonofficial" target="_blank" rel="noopener">الحساب الرسمي</a><a href="https://music.apple.com/us/artist/mark-morrison/81902584" target="_blank" rel="noopener">الأغاني والإصدارات</a></div>
+            <div class="ws-news"><strong>أخبار وإصدارات</strong><a href="https://music.apple.com/us/artist/mark-morrison/81902584" target="_blank" rel="noopener">Innocent Man (Deluxe Edition) – 27 نوفمبر 2026</a></div>
+            <p class="ws-ad">إعلان فني: عُد إلى أغاني Mark Morrison الكلاسيكية</p>
+          </div>
+        </article>
+        <article class="ws-card">
+          <img class="ws-cover" loading="lazy" src="https://www.nme.com/wp-content/uploads/2025/10/katy_perry_2025.jpg" alt="Katy Perry approved artist portrait">
+          <div class="ws-body"><h3>Katy Perry • كاتي بيري</h3><p>صور الفنانة المعتمدة، وأغاني Firework وRoar وDark Horse وأحدث أعمالها.</p>
+            <div class="ws-photos"><img loading="lazy" src="https://i.ytimg.com/vi/QGJuMBcdfas/hqdefault.jpg" alt="Katy Perry Firework official video"><img loading="lazy" src="https://i.ytimg.com/vi/CevxTCx7zvA/hqdefault.jpg" alt="Katy Perry Roar official video"></div>
+            <iframe class="ws-video" loading="lazy" src="https://www.youtube-nocookie.com/embed/QGJuMBcdfas" title="Katy Perry — Firework official video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            <div class="ws-links"><a href="https://www.katyperry.com/" target="_blank" rel="noopener">الموقع الرسمي</a><a href="https://www.youtube.com/@KatyPerry" target="_blank" rel="noopener">قناة كاتي بيري</a></div>
+            <div class="ws-news"><strong>أخبار موسيقية</strong><a href="https://www.universalmusic.ca/2026/06/25/give-her-the-gasoline-katy-perry-releases-watch-it-burn/" target="_blank" rel="noopener">إصدار Watch It Burn والكليب الرسمي – يونيو 2026</a><a href="https://www.nme.com/artists/katy-perry" target="_blank" rel="noopener">أخبار الجولة والفيلم الموسيقي</a></div>
+            <p class="ws-ad">إعلان فني: اكتشف كليبات Katy Perry وأغانيها على MyMusic</p>
+          </div>
+        </article>
+      </div>
+      <p class="ws-note">تنبيه حقوقي: الصور المعروضة مرتبطة بمصادر الفنانين وشركات الإنتاج ومنصات الصحافة، وروابط الكليبات تفتح المحتوى الرسمي عبر YouTube. قبل استخدام أي صورة في حملة إعلانية مدفوعة أو إعادة استضافتها، يجب التأكد من ترخيص الاستخدام التجاري ونسب الصورة إلى صاحبها. الأخبار روابط لمصادرها وليست محتوى منسوخاً.</p>
+    </section>
 
     <section id="mmEditorialMagazine" class="mm-editorial-magazine" aria-labelledby="mmMagazineTitle">
       <div class="mm-magazine-kicker">MYMUSIC JOURNAL · CULTURE · SOUND · IDEAS</div>
