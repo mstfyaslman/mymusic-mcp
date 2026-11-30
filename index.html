@@ -3946,5 +3946,23 @@ a,.info-box h4,.workshop-tile strong,.workshop-chip,.status-msg{color:#fff!impor
   }
 </style>
 
+
+<!-- MyMusic final recovery: restore app library and launcher; keep browser closed until requested. -->
+<style id="mymusic-final-app-library-recovery">
+  #myToolsFab{display:grid!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;z-index:10030!important}
+  #myToolsPanel{z-index:10020!important}
+  #myToolsPanel:not(.open){display:none!important;visibility:hidden!important;pointer-events:none!important}
+  #myToolsPanel.open{display:flex!important;visibility:visible!important;pointer-events:auto!important}
+  #myToolsPanel .tools-layout{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(105px,30%) minmax(0,1fr)!important;min-height:0!important}
+  #myToolsPanel .tools-list{display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;min-height:0!important;max-height:100%!important;overflow:auto!important}
+  #myToolsPanel .tools-list #myToolsItems{display:block!important;visibility:visible!important}
+  #myToolsPanel .tool-group{display:block!important;visibility:visible!important}
+  #myToolsPanel .tool-items{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #myToolsPanel .tool-view{min-height:0!important}
+  @media(max-width:760px){
+    #myToolsPanel{inset:auto 8px 66px 8px!important;width:auto!important;height:min(72dvh,620px)!important;max-height:calc(100dvh - 86px)!important;min-height:260px!important}
+    #myToolsPanel .tools-layout{grid-template-rows:minmax(115px,34%) minmax(0,1fr)!important}
+  }
+</style>
 </body>
   </html>
