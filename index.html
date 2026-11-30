@@ -889,6 +889,7 @@ a,.status-msg{color:#ddd}
             </div>
             <div class="mm-care-actions">
               <button type="button" class="mc-action" id="mmCareAnalyze">حلّل الجهاز وجهّز خطوات العمل</button>
+              <button type="button" class="mc-action" id="mmCareCheckApi">اختبار اتصال ChatGPT</button>
               <button type="button" class="mc-action" id="mmCareSupportSearch">بحث الدعم الرسمي</button>
               <button type="button" class="mc-action" id="mmCarePaymentSearch">بحث موقع الدفع الرسمي</button>
             </div>
@@ -3770,6 +3771,14 @@ a,.info-box h4,.workshop-tile strong,.workshop-chip,.status-msg{color:#fff!impor
  function v(id){return (document.getElementById(id).value||'').trim()}
  function data(){return {type:v('mmCareType'),brand:v('mmCareBrand'),model:v('mmCareModel'),version:v('mmCareVersion'),task:v('mmCareTask'),details:v('mmCareDetails')}}
  function openSearch(q){window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank','noopener,noreferrer')}
+ document.getElementById('mmCareCheckApi').addEventListener('click',async function(){
+   var status=document.getElementById('mmCareStatus'),btn=this;btn.disabled=true;status.textContent='جارٍ فحص إعداد خدمة ChatGPT...';
+   try{var r=await fetch('/api/openai',{method:'GET',cache:'no-store'});var x=await r.json();
+     if(!r.ok||!x.configured){status.textContent='ChatGPT API غير مفعّل: أضف OPENAI_API_KEY في Cloudflare Pages > Settings > Variables and Secrets ثم أعد النشر.';return}
+     status.textContent='خدمة ChatGPT API مُعدّة على الخادم ('+x.model+'). هذا لا يعني أن الريسيفر متصل؛ يلزم MyMusic Bridge.';
+   }catch(e){status.textContent='تعذر فحص خدمة ChatGPT: '+e.message}
+   finally{btn.disabled=false}
+ });
  document.getElementById('mmCareSupportSearch').addEventListener('click',function(){
    var d=data();if(!d.brand||!d.model){document.getElementById('mmCareStatus').textContent='اكتب الشركة والموديل أولاً.';return}
    openSearch(d.brand+' '+d.model+' official support firmware manual');
