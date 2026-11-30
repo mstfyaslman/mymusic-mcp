@@ -76,6 +76,7 @@ export async function onRequest({ request, env }) {
   if (!ALLOWED_HOSTS.has(url.hostname)) return json({ error: "هذا النطاق غير مسموح لتسجيل الدخول." }, 400);
 
   if (action === "start") {
+    if (url.hostname !== "mymusic-3k6.pages.dev") return redirect("https://mymusic-3k6.pages.dev/api/auth?provider=" + provider + "&action=start");
     const state = b64url(crypto.getRandomValues(new Uint8Array(32)));
     const callback = callbackUrl(url, provider);
     const destination = provider === "github"
