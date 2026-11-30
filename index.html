@@ -4243,124 +4243,178 @@ a,.info-box h4,.workshop-tile strong,.workshop-chip,.status-msg{color:#fff!impor
 <script src="receiver-bridge.js"></script>
 <script src="/mm-visual-directory.js" defer></script>
 
-<!-- MyMusic smart scroll video playback -->
+<!-- MyMusic smart scroll video playback v2: one active player, explicit YouTube API setup -->
 <script id="mymusic-smart-scroll-video-playback">
 (function(){
   'use strict';
   if (!('IntersectionObserver' in window)) return;
 
-  const candidates = new Set();
+  const players = new Set();
+  const ratios = new Map();
   let active = null;
+  let switching = false;
 
   function isYouTubeFrame(el) {
     if (!(el instanceof HTMLIFrameElement)) return false;
     try {
       const host = new URL(el.src, location.href).hostname.toLowerCase();
-      return host === 'youtu.be' || host.endsWith('youtube.com') ||
-             host.endsWith('youtube-nocookie.com') || host.endsWith('vevo.com');
+      return host === 'youtu.be' || host === 'www.youtube.com' ||
+        host === 'youtube.com' || host.endsWith('.youtube.com') ||
+        host === 'youtube-nocookie.com' || host.endsWith('.youtube-nocookie.com');
     } catch (_) { return false; }
   }
 
-  function isManaged(el) {
-    if (el instanceof HTMLVideoElement) return true;
-    if (!isYouTubeFrame(el)) return false;
-    return !!(el.closest('.ws-card, .vevo-result, .social-embed-stage, #playerSection, .artist-card, .artist-video, .mm-artist-card') ||
-              el.matches('.ws-video, [data-autoplay-scroll]'));
+  function isPlayer(el) {
+    return el instanceof HTMLVideoElement || isYouTubeFrame(el);
   }
 
-  function sendYouTubeCommand(frame, command) {
+  function sendYT(frame, func) {
+    if (!frame || !frame.contentWindow || !frame.dataset.mmApiReady) return;
     try {
       frame.contentWindow.postMessage(JSON.stringify({
-        event: 'command', func: command, args: []
-      }), '*');
+        event: 'command', func: func, args: []
+      }), 'https://www.youtube-nocookie.com');
+      frame.contentWindow.postMessage(JSON.stringify({
+        event: 'command', func: func, args: []
+      }), 'https://www.youtube.com');
     } catch (_) {}
   }
 
-  function pause(el) {
+  function prepareFrame(frame) {
+    if (frame.dataset.mmApiPrepared === '1') return;
+    try {
+      const u = new URL(frame.src, location.href);
+      u.searchParams.set('enablejsapi', '1');
+      u.searchParams.set('autoplay', '0');
+      u.searchParams.set('mute', '1');
+      u.searchParams.set('playsinline', '1');
+      u.searchParams.set('origin', location.origin);
+      frame.dataset.mmApiPrepared = '1';
+      frame.dataset.mmApiReady = '';
+      frame.addEventListener('load', function(){
+        frame.dataset.mmApiReady = '1';
+        if (active === frame) {
+          sendYT(frame, 'mute');
+          sendYT(frame, 'playVideo');
+        } else {
+          sendYT(frame, 'pauseVideo');
+        }
+      });
+      frame.src = u.toString();
+    } catch (_) {}
+  }
+
+  function pauseOne(el) {
+    if (el instanceof HTMLVideoElement) {
+      try { el.pause(); } catch (_) {}
+    } else if (isYouTubeFrame(el)) {
+      sendYT(el, 'pauseVideo');
+    }
+  }
+
+  function pauseAllExcept(keep) {
+    players.forEach(function(el) {
+      if (el !== keep) pauseOne(el);
+    });
+  }
+
+  function playOne(el) {
     if (!el) return;
     if (el instanceof HTMLVideoElement) {
-      el.pause();
-      return;
-    }
-    if (isYouTubeFrame(el)) sendYouTubeCommand(el, 'pauseVideo');
-  }
-
-  function play(el) {
-    if (el instanceof HTMLVideoElement) {
       el.muted = true;
+      el.defaultMuted = true;
       el.playsInline = true;
+      el.setAttribute('muted', '');
       el.setAttribute('playsinline', '');
-      el.setAttribute('autoplay', '');
-      const result = el.play();
-      if (result && typeof result.catch === 'function') result.catch(function(){});
+      const p = el.play();
+      if (p && typeof p.catch === 'function') p.catch(function(){});
+    } else if (isYouTubeFrame(el)) {
+      if (el.dataset.mmApiPrepared !== '1') {
+        prepareFrame(el);
+      } else if (el.dataset.mmApiReady === '1') {
+        sendYT(el, 'mute');
+        sendYT(el, 'playVideo');
+      }
+    }
+  }
+
+  function chooseActive() {
+    let best = null, bestRatio = 0;
+    ratios.forEach(function(ratio, el) {
+      if (!el.isConnected) {
+        ratios.delete(el);
+        players.delete(el);
+        return;
+      }
+      if (ratio > bestRatio) {
+        best = el;
+        bestRatio = ratio;
+      }
+    });
+    return bestRatio >= 0.30 ? best : null;
+  }
+
+  function switchTo(next) {
+    if (switching) return;
+    if (next === active) {
+      pauseAllExcept(active);
       return;
     }
-    if (!isYouTubeFrame(el)) return;
-    if (el.dataset.mmScrollApiReady !== '1') {
-      try {
-        const url = new URL(el.src, location.href);
-        url.searchParams.set('enablejsapi', '1');
-        url.searchParams.set('autoplay', '1');
-        url.searchParams.set('mute', '1');
-        url.searchParams.set('playsinline', '1');
-        url.searchParams.set('origin', location.origin);
-        el.dataset.mmScrollApiReady = '1';
-        el.src = url.toString();
-      } catch (_) {}
-    } else {
-      sendYouTubeCommand(el, 'mute');
-      sendYouTubeCommand(el, 'playVideo');
-    }
-  }
-
-  function setActive(next) {
-    if (active === next) return;
-    if (active) pause(active);
+    switching = true;
+    const previous = active;
+    active = null;
+    if (previous) pauseOne(previous);
+    pauseAllExcept(null);
     active = next || null;
-    if (active) play(active);
+    if (active) playOne(active);
+    switching = false;
   }
 
-  const visibility = new Map();
-  const observer = new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){
-      visibility.set(entry.target, entry.isIntersecting ? entry.intersectionRatio : 0);
+  const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      ratios.set(entry.target, entry.isIntersecting ? entry.intersectionRatio : 0);
     });
-    let best = null, bestRatio = 0;
-    visibility.forEach(function(ratio, el){
-      if (!el.isConnected) { visibility.delete(el); return; }
-      if (ratio > bestRatio) { bestRatio = ratio; best = el; }
-    });
-    setActive(bestRatio >= 0.62 ? best : null);
-  }, { threshold: [0, 0.25, 0.45, 0.62, 0.8, 1] });
+    switchTo(chooseActive());
+  }, { threshold: [0, 0.1, 0.2, 0.3, 0.45, 0.6, 0.8, 1] });
+
+  function register(el) {
+    if (!isPlayer(el) || players.has(el)) return;
+    players.add(el);
+    if (el instanceof HTMLVideoElement) {
+      el.autoplay = false;
+      el.removeAttribute('autoplay');
+      el.pause();
+      el.addEventListener('play', function() {
+        if (active !== el) el.pause();
+        pauseAllExcept(active);
+      });
+    } else {
+      prepareFrame(el);
+    }
+    observer.observe(el);
+  }
 
   function scan(root) {
     if (!root || !root.querySelectorAll) return;
-    const nodes = [];
-    if (root.matches && isManaged(root)) nodes.push(root);
-    root.querySelectorAll('video, iframe').forEach(function(el){
-      if (isManaged(el)) nodes.push(el);
-    });
-    nodes.forEach(function(el){
-      if (candidates.has(el)) return;
-      candidates.add(el);
-      observer.observe(el);
-    });
+    if (root.matches && isPlayer(root)) register(root);
+    root.querySelectorAll('video, iframe').forEach(register);
   }
 
   scan(document);
-  const mutationObserver = new MutationObserver(function(records){
-    records.forEach(function(record){
-      record.addedNodes.forEach(function(node){
+  const mutations = new MutationObserver(function(records) {
+    records.forEach(function(record) {
+      record.addedNodes.forEach(function(node) {
         if (node.nodeType === 1) scan(node);
       });
     });
   });
-  mutationObserver.observe(document.documentElement, {childList:true,subtree:true});
+  mutations.observe(document.documentElement, { childList: true, subtree: true });
 
-  document.addEventListener('visibilitychange', function(){
-    if (document.hidden) setActive(null);
+  document.addEventListener('visibilitychange', function() {
+    if (document.hidden) switchTo(null);
+    else switchTo(chooseActive());
   });
-  window.addEventListener('pagehide', function(){ setActive(null); });
+  window.addEventListener('pagehide', function() { switchTo(null); });
 })();
 </script>
 
