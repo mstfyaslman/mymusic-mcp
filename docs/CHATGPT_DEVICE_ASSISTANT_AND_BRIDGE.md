@@ -5,7 +5,7 @@ The receiver/phone care panel calls \`POST /api/openai\`, implemented in \`funct
 
 Configure these Cloudflare Pages Production secrets/variables:
 - \`OPENAI_API_KEY\` — required Secret created in the OpenAI API platform.
-- \`OPENAI_MODEL\` — optional model override; default is \`gpt-5.5\`.
+- \`OPENAI_MODEL\` — optional model override; default is \`gpt-6.2-astra\`.
 
 The ChatGPT consumer subscription is separate from API billing and credentials. To add it: open Cloudflare Dashboard → Workers & Pages → mymusic-3k6 Pages project → Settings → Variables and Secrets → Add → Secret; name it exactly `OPENAI_API_KEY`, paste the API key there, save, then trigger a new deployment/redeploy so the Pages Function receives the secret. Set optional `OPENAI_MODEL` as a plain-text variable only if you need to override the default. The key is created in the OpenAI API platform; ChatGPT consumer subscription does not include API credits. Adding this secret is a separate owner/admin action; never paste the key into the website UI, source files, GitHub issues, or this chat. The endpoint is text-only and does not itself control hardware or execute tools.
 
