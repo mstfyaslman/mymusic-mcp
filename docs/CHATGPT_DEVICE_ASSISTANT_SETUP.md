@@ -15,7 +15,7 @@ In the Cloudflare Pages project for `mymusic-3k6.pages.dev`:
 
 1. Open **Settings → Variables and Secrets**.
 2. Add `OPENAI_API_KEY` as an encrypted **Secret** using an OpenAI API key created for the project.
-3. Optionally add `OPENAI_MODEL` as a plain variable. The default is `gpt-5.5`; choose a model enabled for the API project.
+3. Optionally add `OPENAI_MODEL` as a plain variable. The default is `gpt-6.2-astra`; choose a model enabled for the API project.
 4. Save and redeploy the Pages project so the function receives the secret.
 5. Open `https://mymusic-3k6.pages.dev/api/openai`. It should return JSON with `configured: true` (never a key).
 6. In the site, use **اختبار اتصال ChatGPT** and then ask the assistant for a device-care plan.
