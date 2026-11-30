@@ -501,14 +501,14 @@
     /* On-screen subtitle controls for Social World */
     .social-embed-stage{position:relative;display:block}
     .social-subtitle-overlay{position:absolute;z-index:20;left:5%;right:5%;bottom:18px;text-align:center;pointer-events:none;display:none}
-    .social-subtitle-overlay span{display:inline-block;max-width:95%;padding:7px 16px;border-radius:7px;color:#fff;background:rgba(0,0,0,.82);font-size:22px;line-height:1.45;font-weight:700;text-shadow:0 1px 3px #000;white-space:pre-wrap;overflow-wrap:anywhere}
+    .social-subtitle-overlay span{display:inline-block;max-width:95%;padding:5px 11px;border-radius:6px;color:#fff;background:rgba(0,0,0,.72);font-size:16px;line-height:1.4;font-weight:600;text-shadow:0 1px 2px #000;white-space:pre-wrap;overflow-wrap:anywhere}
     .social-subtitle-settings{margin-top:12px;padding:12px;border:1px solid #65172b;border-radius:10px;background:#0b1830}
     .social-setting-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
     .social-setting-grid label{display:grid;gap:5px;color:#fff;font-size:.85rem}
     .social-setting-grid input,.social-setting-grid select{max-width:100%}
     .social-sync-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
     .social-sync-row button{font:inherit}
-    @media(max-width:600px){.social-subtitle-overlay span{font-size:17px;padding:5px 9px}.social-setting-grid{grid-template-columns:1fr}}
+    @media(max-width:600px){.social-subtitle-overlay span{font-size:15px;padding:4px 8px}.social-setting-grid{grid-template-columns:1fr}}
 
   
 /* MyMusic tools hub + learning studio additions; preserve the existing black/navy/burgundy/white palette */
@@ -919,7 +919,7 @@ a,.status-msg{color:#ddd}
           <div id="socialEmbedStage" class="social-embed-stage"><span class="social-small">سيظهر المحتوى هنا داخل الموقع بعد إدخال رابطه.</span></div>
           <div class="social-subtitle-settings" id="socialLiveAudioPanel" style="margin-top:12px">
             <strong>🎧 مساعد الاستماع والترجمة المباشرة — Google Gemini</strong>
-            <p class="social-note">اضغط استقبال الصوت، ثم اختر تبويب Facebook نفسه وفعّل مشاركة صوت التبويب من نافذة المتصفح. سيستقبل المساعد مقاطع صوت قصيرة، ويتعرف على الكلام ويترجمه إلى اللغة المختارة ويعرضه فوق مساحة الفيديو. لا يبدأ التسجيل إلا بموافقتك ويمكنك إيقافه في أي وقت.</p>
+            <p class="social-note">ترجمة صوتية متدفقة بالذكاء الاصطناعي: تُعالج المقاطع بالتتابع في الخلفية وتُعرض الترجمة فوق الفيديو مع توقيت التقاط الصوت. اضغط استقبال الصوت وامنح إذن مشاركة صوت التبويب؛ لا يبدأ الالتقاط إلا بموافقتك ويمكنك إيقافه في أي وقت. زمن الظهور يتأثر بسرعة الشبكة ومعالجة Gemini.</p>
             <div class="social-sync-row">
               <button type="button" class="btn" id="socialLiveAudioStart">🎙 استقبال صوت تبويب Facebook</button>
               <button type="button" class="btn btn-secondary" id="socialLiveMicStart">استخدام ميكروفون الهاتف</button>
@@ -945,7 +945,7 @@ a,.status-msg{color:#ddd}
             <textarea id="socialSrtText" rows="4" placeholder="الصق محتوى ملف SRT هنا مع التوقيتات..."></textarea>
             <div class="input-row"><button type="button" class="btn" id="socialTranslateSrtBtn">ترجمة ملف التوقيتات مع الحفاظ على المزامنة</button><button type="button" class="btn btn-secondary" id="socialApplySrtBtn">عرض الترجمة على الشاشة</button></div>
             <div class="social-setting-grid">
-              <label>حجم الخط <input id="socialSubtitleSize" type="range" min="14" max="36" value="22"></label>
+              <label>حجم الخط <input id="socialSubtitleSize" type="range" min="12" max="30" value="16"></label>
               <label>موضع الترجمة <select id="socialSubtitlePosition"><option value="bottom">أسفل الشاشة</option><option value="middle">منتصف الشاشة</option><option value="top">أعلى الشاشة</option></select></label>
               <label>لون النص <select id="socialSubtitleColor"><option value="#ffffff">أبيض</option><option value="#ffdf70">ذهبي فاتح</option><option value="#ff7777">أحمر فاتح</option></select></label>
               <label>شفافية الخلفية <input id="socialSubtitleOpacity" type="range" min="0" max="100" value="82"></label>
