@@ -50,7 +50,7 @@ export async function onRequest(context) {
     searchWrap.innerHTML =
       '<div class="mm-search-inner">' +
         '<span aria-hidden="true">🔍</span>' +
-        '<input id="mm-service-search-input" type="search" autocomplete="off" aria-label="ابحث عن خدمة" placeholder="ابحث عن خدمة: يوتيوب، فيسبوك، بي إن، شحن...">' +
+        '<input id="mm-service-search-input" type="search" autocomplete="off" aria-label="ابحث عن خدمة" placeholder="ابحث عن خدمة: جوجل، فيسبوك، بي إن، شحن...">' +
         '<button type="button" id="mm-service-search-clear">مسح</button>' +
       '</div>';
     var searchStyle = document.createElement("style");
