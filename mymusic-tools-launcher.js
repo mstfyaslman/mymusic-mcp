@@ -101,11 +101,11 @@
     var form=el("form",{class:"mm-care-chat-form"});
     var type=el("select",{"aria-label":"نوع الجهاز"});
     [["ريسيفر","ريسيفر"],["هاتف","هاتف"],["كمبيوتر","كمبيوتر"],["جهاز آخر","جهاز آخر"]].forEach(function(x){type.appendChild(el("option",{value:x[1]},x[0]));});
-    var brand=el("input",{placeholder:"الشركة المصنعة (مثال: Samsung / Starsat)",required:"required",maxlength:"100"});
-    var model=el("input",{placeholder:"الموديل أو رقم الطراز",required:"required",maxlength:"120"});
+    var brand=el("input",{placeholder:"الشركة المصنعة (مثال: Senator / Samsung / Starsat)",required:"required",maxlength:"100",value:"Senator"});
+    var model=el("input",{placeholder:"الموديل أو رقم الطراز",required:"required",maxlength:"160",value:"Digital Satellite Receiver Mini HD RX50 - Black"});
     var version=el("input",{placeholder:"إصدار السوفت أو النظام (اختياري)",maxlength:"120"});
     var task=el("select",{"aria-label":"نوع المهمة"});
-    [["تشخيص عطل","تشخيص عطل"],["إصلاح هاردوير","إصلاح هاردوير"],["سوفت وير وتحديث رسمي","سوفت وير وتحديث رسمي"],["نسخ احتياطي واستعادة","نسخ احتياطي واستعادة"],["إعداد الشبكة والربط","إعداد الشبكة والربط"],["السمات والواجهات","السمات والواجهات"]].forEach(function(x){task.appendChild(el("option",{value:x[1]},x[0]));});
+    [["تشخيص عطل","تشخيص عطل"],["إصلاح هاردوير","إصلاح هاردوير"],["سوفت وير وتحديث رسمي","سوفت وير وتحديث رسمي"],["تحديث YouTube وإضافة البحث داخله","تحديث YouTube وإضافة البحث داخله"],["فحص توافق YouTube مع الرسيفر","فحص توافق YouTube مع الرسيفر"],["إعداد الشبكة والربط","إعداد الشبكة والربط"],["اشتراك سيرفر قانوني للقنوات المتاحة","اشتراك سيرفر قانوني للقنوات المتاحة"],["نسخ احتياطي واستعادة","نسخ احتياطي واستعادة"],["السمات والواجهات","السمات والواجهات"]].forEach(function(x){task.appendChild(el("option",{value:x[1]},x[0]));});
     var question=el("textarea",{placeholder:"اشرح العطل أو اكتب سؤالك بالتفصيل...",required:"required",rows:"4",maxlength:"5000"});
     var send=el("button",{type:"submit"},"إرسال إلى ChatGPT");
     var status=el("div",{class:"mm-care-chat-status",role:"status","aria-live":"polite"},"جاهز لاستقبال بيانات الجهاز.");
@@ -116,7 +116,7 @@
       ev.preventDefault();
       if(!brand.value.trim()||!model.value.trim()||!question.value.trim())return;
       send.disabled=true;status.textContent="جارٍ الاتصال بمساعد ChatGPT...";answer.textContent="";
-      var prompt="حالة الاتصال الفعلية: "+deviceState+"\\nنوع الجهاز: "+type.value+"\nالشركة: "+brand.value.trim()+"\nالموديل: "+model.value.trim()+"\nإصدار النظام: "+version.value.trim()+"\nالمهمة: "+task.value+"\nوصف المستخدم: "+question.value.trim()+"\n\nقدّم تشخيصاً منظماً وخطوات آمنة بالعربية. اذكر الأدوات المطلوبة ومستوى الخطورة. لا تخترع توافق firmware أو ملفات. لا تعط خطوات تفليش خطرة قبل التحقق من الموديل واللوحة والنسخ الاحتياطي. فرّق بين ما يمكن للمستخدم تنفيذه وما يحتاج فني صيانة. لا تدّع الاتصال بالجهاز أو تنفيذ الإصلاح.";
+      var prompt="حالة الاتصال الفعلية: "+deviceState+"\\nنوع الجهاز: "+type.value+"\nالشركة: "+brand.value.trim()+"\nالموديل: "+model.value.trim()+"\nإصدار النظام: "+version.value.trim()+"\nالمهمة: "+task.value+"\nوصف المستخدم: "+question.value.trim()+"\n\nأنت فني متخصص في صيانة الرسيفرات والهواتف. قدّم تشخيصاً منظماً وخطوات آمنة بالعربية. ابدأ بالتحقق من الموديل واللوحة وإصدار السوفت. إذا كان الجهاز Senator Digital Satellite Receiver Mini HD RX50 - Black فاعتبر المواصفات المنشورة المبدئية: GX S60605 وFlash 8MB وRAM 512MB ومنفذا USB وDVB-S2؛ لكن اطلب صورة ملصق الجهاز/قائمة معلومات النظام ورقم إصدار اللوحة قبل اقتراح أي ملف. لا تفترض أن USB في الهاتف يدعم برمجة الرسيفر؛ اتصال WebUSB الظاهر هنا هو اكتشاف اتصال فقط وليس أداة تفليش أو قراءة/كتابة ذاكرة. بالنسبة إلى YouTube: افحص إصدار السوفت، توافق التطبيق مع المعالج والذاكرة، دعم TLS والشهادات وواجهات YouTube الحالية، وإمكانية البحث من الريموت؛ لا تعد بإضافة YouTube أو البحث إلا إذا ثبت وجود تحديث متوافق رسمي. اقترح بدائل آمنة إذا كان العتاد أو السوفت لا يدعم الخدمة. اذكر الأدوات المطلوبة ومستوى الخطورة، واطلب النسخ الاحتياطي والتحقق من checksum ومصدر الملف قبل أي تحديث. لا تخترع روابط أو ملفات Firmware ولا تستخدم ملفات موديل قريب. لا تساعد على فك تشفير قنوات مدفوعة أو تجاوز أنظمة الاشتراك أو توفير سيرفرات مقرصنة؛ يمكنك فقط شرح الاشتراكات القانونية المعتمدة من مزود الخدمة. فرّق بين ما يمكن للمستخدم تنفيذه وما يحتاج فني صيانة، ولا تدّع تنفيذ أي عملية بنفسك.";
       try{
         var res=await fetch("/api/openai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:prompt,maxOutputTokens:1800})});
         var data=await res.json().catch(function(){return{};});
