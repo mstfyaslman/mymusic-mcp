@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+Version: v4.0.0 - Meta Global Wallet - Build 2026-11-30 11:42 Africa/Cairo
+- محفظة ميتا الإلكترونية
+- 4 فروع (المنيا، القاهرة، الإسكندرية، Online)
+- 6 توكيلات (Meta, Paymob, Fawry, Stripe...)
+- قنوات مشفرة beIN / OSN / Shahid
+- اشتراكات YouTube Premium / Music / Family
+- اشتراكات Facebook/Instagram Meta Verified / Ads
+- شراء أفلام Google Play / Apple TV
+- شحن أرصدة Google Play / iTunes / PlayStation / Xbox / Steam / PUBG
