@@ -19,8 +19,8 @@ root.appendChild(node("h2","mmvd-heading","التطبيقات والمواقع �
 root.appendChild(node("p","mmvd-intro","صورة أسفل كل عنوان، ومفتاح مستقل لفتح تفاصيل الخدمة داخل MyMusic."));
 var grid=node("div","mmvd-grid");
 items.forEach(function(it){
-var card=node("article","mmvd-card");var im=node("img");im.src=it.img;im.alt=it.title;im.loading="lazy";card.appendChild(im);
-var body=node("div","mmvd-body");body.appendChild(node("h3","",it.title));body.appendChild(node("p","",it.desc));
+var card=node("article","mmvd-card");var im=node("img");im.src=it.img;im.alt=it.title;im.loading="lazy";
+var body=node("div","mmvd-body");body.appendChild(node("h3","",it.title));body.appendChild(im);body.appendChild(node("p","",it.desc));
 var b=node("button","",it.kind);b.type="button";b.addEventListener("click",function(){show(it)});body.appendChild(b);
 body.appendChild(node("div","mmvd-ad","مساحة إعلان مجاني — تُعرض إعلانات فعلية بعد إضافة جهة معلنة أو ربط شبكة إعلانية معتمدة."));
 card.appendChild(body);grid.appendChild(card);
