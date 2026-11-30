@@ -22,7 +22,7 @@ export async function onRequest(context) {
     return new Response(JSON.stringify({
       service: "MyMusic ChatGPT device assistant",
       configured,
-      model: env.OPENAI_MODEL || "gpt-5.5",
+      model: env.OPENAI_MODEL || "gpt-6.2-astra",
       message: configured ? "OpenAI API key is configured on the server." : "OPENAI_API_KEY is missing from server secrets."
     }), { status: 200, headers: JSON_HEADERS });
   }
