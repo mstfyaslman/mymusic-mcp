@@ -39,7 +39,7 @@ root.appendChild(node("p","mmvd-intro","دليل عالمي مصور: شركات
 var grid=node("div","mmvd-grid");
 items.forEach(function(it){
 var card=node("article","mmvd-card");var im=node("img");im.src=it.img;im.alt=it.title;im.loading="lazy";
-var body=node("div","mmvd-body");body.appendChild(node("h3","",it.title));body.appendChild(im);body.appendChild(node("p","",it.desc));var mini=node("div","mmvd-mini-gallery");it.gallery.slice(1,3).forEach(function(src){var thumb=node("img");thumb.src=src;thumb.alt=it.title;thumb.loading="lazy";mini.appendChild(thumb)});body.appendChild(mini);
+var body=node("div","mmvd-body");body.appendChild(node("h3","",it.title));var logo=node("img","mmvd-logo");logo.alt=it.title+" logo";logo.loading="lazy";logo.referrerPolicy="no-referrer";logo.src="https://www.google.com/s2/favicons?domain_url="+encodeURIComponent(it.url)+"&sz=128";logo.onerror=function(){logo.hidden=true};body.appendChild(logo);body.appendChild(im);body.appendChild(node("p","",it.desc));var mini=node("div","mmvd-mini-gallery");it.gallery.slice(1,3).forEach(function(src){var thumb=node("img");thumb.src=src;thumb.alt=it.title;thumb.loading="lazy";mini.appendChild(thumb)});body.appendChild(mini);
 var b=node("button","",it.kind);b.type="button";b.addEventListener("click",function(){show(it)});body.appendChild(b);
 body.appendChild(node("div","mmvd-ad","بطاقة تعريف ترويجية من MyMusic — ليست إعلاناً مدفوعاً ولا تعني وجود شراكة أو اعتماد رسمي."));
 card.appendChild(body);grid.appendChild(card);
