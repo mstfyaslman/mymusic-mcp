@@ -4557,5 +4557,61 @@ a,.info-box h4,.workshop-tile strong,.workshop-chip,.status-msg{color:#fff!impor
 })();
 </script>
 
+
+<!-- MyMusic Meta Center: visible entry point to existing Meta tools and official services. -->
+<style id="mmMetaCenterStyles">
+  #mmMetaCenterLauncher{position:fixed;right:14px;bottom:76px;z-index:10061;border:1px solid #6e91bd;border-radius:999px;background:#102b52;color:#fff;padding:11px 18px;font:800 14px Cairo,Arial,sans-serif;box-shadow:0 8px 24px #0008;cursor:pointer}
+  #mmMetaCenter{position:fixed;inset:0;z-index:10080;display:none;overflow:auto;background:linear-gradient(145deg,#071426,#0d2545 58%,#071426);color:#fff;padding:clamp(16px,4vw,36px);font-family:Cairo,Arial,sans-serif}
+  #mmMetaCenter.mm-meta-open{display:block}
+  #mmMetaCenter .mm-meta-wrap{max-width:1050px;margin:0 auto}
+  #mmMetaCenter .mm-meta-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+  #mmMetaCenter .mm-meta-head h2{margin:0 auto 0 0;font-size:clamp(22px,4vw,34px)}
+  #mmMetaCenter .mm-meta-close,#mmMetaCenter .mm-meta-card button,#mmMetaCenter .mm-meta-card a{border:1px solid #5478a8;border-radius:10px;background:#102b52;color:#fff;padding:10px 14px;font:700 14px Cairo,Arial,sans-serif;text-decoration:none;cursor:pointer;display:inline-block}
+  #mmMetaCenter .mm-meta-intro{color:#d2e0f3;line-height:1.8}
+  #mmMetaCenter .mm-meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:20px}
+  #mmMetaCenter .mm-meta-card{background:#0b1b32;border:1px solid #29496f;border-radius:16px;padding:18px;box-shadow:0 8px 24px #0003}
+  #mmMetaCenter .mm-meta-card h3{margin:0 0 8px;font-size:18px}
+  #mmMetaCenter .mm-meta-card p{color:#c7d6e9;line-height:1.7;min-height:58px}
+  #mmMetaCenter .mm-meta-note{margin-top:20px;padding:14px;border:1px solid #355579;border-radius:12px;color:#d2e0f3;line-height:1.8}
+  @media(max-width:600px){#mmMetaCenterLauncher{right:10px;bottom:66px;padding:9px 13px}}
+</style>
+<button id="mmMetaCenterLauncher" type="button" aria-haspopup="dialog" aria-controls="mmMetaCenter">META · مركز ميتا</button>
+<section id="mmMetaCenter" role="dialog" aria-modal="true" aria-label="مركز Meta في MyMusic">
+  <div class="mm-meta-wrap">
+    <div class="mm-meta-head"><h2>مركز Meta في MyMusic</h2><button class="mm-meta-close" id="mmMetaCenterClose" type="button">إغلاق ✕</button></div>
+    <p class="mm-meta-intro">بوابة واحدة لأدوات Meta الموجودة في MyMusic وروابط خدمات Meta الرسمية. تبقى وظائف الموقع الحالية كما هي، وأي ربط لحساباتك يتطلب تسجيل الدخول والصلاحيات الرسمية.</p>
+    <div class="mm-meta-grid">
+      <article class="mm-meta-card"><h3>Meta AI</h3><p>افتح خدمة Meta AI الرسمية في نافذة مستقلة.</p><a href="https://www.meta.ai/" target="_blank" rel="noopener noreferrer">فتح Meta AI</a></article>
+      <article class="mm-meta-card"><h3>Facebook وInstagram</h3><p>الوصول إلى أداة ربط الحسابات الحالية ومحتوى الحسابات المصرح بها.</p><button type="button" data-mm-meta-target="socialConnectBtn">فتح ربط الحساب</button></article>
+      <article class="mm-meta-card"><h3>WhatsApp Business</h3><p>إعداد تكامل WhatsApp Business الموجود داخل مركز التكاملات.</p><button type="button" data-mm-meta-target="mmIntegrationsHub">فتح إعدادات الربط</button></article>
+      <article class="mm-meta-card"><h3>مركز المطورين</h3><p>إدارة تطبيقات Meta وواجهات Graph API والصلاحيات الرسمية.</p><a href="https://developers.facebook.com/" target="_blank" rel="noopener noreferrer">Meta for Developers</a></article>
+      <article class="mm-meta-card"><h3>Meta Quest</h3><p>استكشف أجهزة وتجارب الواقع الافتراضي من Meta.</p><a href="https://www.meta.com/quest/" target="_blank" rel="noopener noreferrer">فتح Meta Quest</a></article>
+      <article class="mm-meta-card"><h3>نمو الصفحات والشراكات</h3><p>الوصول إلى مركز متابعة Facebook وInstagram والشراكات الموجود بالموقع.</p><button type="button" data-mm-meta-target="socialGrowthHub">فتح مركز النمو</button></article>
+    </div>
+    <p class="mm-meta-note">تنبيه: ظهور أدوات الربط لا يعني أن الحساب متصل بالفعل. التفعيل الفعلي يحتاج إعداد تطبيق Meta ومفاتيح OAuth والصلاحيات المطلوبة على الخادم. لا توجد شراكة رسمية مع Meta بمجرد عرض هذه الروابط.</p>
+  </div>
+</section>
+<script id="mmMetaCenterController">
+(function(){
+  const panel=document.getElementById('mmMetaCenter');
+  const launch=document.getElementById('mmMetaCenterLauncher');
+  const close=document.getElementById('mmMetaCenterClose');
+  if(!panel||!launch||!close||panel.dataset.ready==='1')return;
+  panel.dataset.ready='1';
+  function hide(){panel.classList.remove('mm-meta-open');launch.focus();}
+  launch.addEventListener('click',function(){panel.classList.add('mm-meta-open');close.focus();});
+  close.addEventListener('click',hide);
+  panel.addEventListener('click',function(e){if(e.target===panel)hide();});
+  panel.addEventListener('click',function(e){
+    const button=e.target.closest('[data-mm-meta-target]');
+    if(!button)return;
+    const target=document.getElementById(button.getAttribute('data-mm-meta-target'));
+    hide();
+    if(target){target.scrollIntoView({behavior:'smooth',block:'center'});target.classList.add('mm-meta-highlight');setTimeout(()=>target.classList.remove('mm-meta-highlight'),1800);}
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel.classList.contains('mm-meta-open'))hide();});
+})();
+</script>
+
 </body>
   </html>
