@@ -34,10 +34,16 @@ function cookieHeader(name, value, maxAge) {
   return `${name}=${encodeURIComponent(value)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
 }
 function redirect(url, headers = {}) {
-  return new Response(null, { status: 302, headers: { Location: url, "Cache-Control": "no-store", ...headers } });
+  const out = new Headers({ Location: url, "Cache-Control": "no-store" });
+  for (const [key, value] of Object.entries(headers)) {
+    if (Array.isArray(value)) value.forEach(item => out.append(key, item));
+    else out.set(key, value);
+  }
+  return new Response(null, { status: 302, headers: out });
 }
 function callbackUrl(url, provider) {
-  return `${url.origin}/api/auth?provider=${provider}&action=callback`;
+  // Use one canonical callback URL because GitHub OAuth Apps accept only one callback URL.
+  return `https://mymusic-3k6.pages.dev/api/auth?provider=${provider}&action=callback`;
 }
 async function tokenRequest(url, body, headers = {}) {
   const response = await fetch(url, { method: "POST", headers: { "content-type": "application/json", accept: "application/json", ...headers }, body: JSON.stringify(body) });
