@@ -4577,20 +4577,98 @@ a,.info-box h4,.workshop-tile strong,.workshop-chip,.status-msg{color:#fff!impor
 </style>
 <button id="mmMetaCenterLauncher" type="button" aria-haspopup="dialog" aria-controls="mmMetaCenter">META · مركز ميتا</button>
 <section id="mmMetaCenter" role="dialog" aria-modal="true" aria-label="مركز Meta في MyMusic">
-  <div class="mm-meta-wrap">
-    <div class="mm-meta-head"><h2>مركز Meta في MyMusic</h2><button class="mm-meta-close" id="mmMetaCenterClose" type="button">إغلاق ✕</button></div>
-    <p class="mm-meta-intro">بوابة واحدة لأدوات Meta الموجودة في MyMusic وروابط خدمات Meta الرسمية. تبقى وظائف الموقع الحالية كما هي، وأي ربط لحساباتك يتطلب تسجيل الدخول والصلاحيات الرسمية.</p>
-    <div class="mm-meta-grid">
-      <article class="mm-meta-card"><h3>Meta AI</h3><p>افتح خدمة Meta AI الرسمية في نافذة مستقلة.</p><a href="https://www.meta.ai/" target="_blank" rel="noopener noreferrer">فتح Meta AI</a></article>
-      <article class="mm-meta-card"><h3>Facebook وInstagram</h3><p>الوصول إلى أداة ربط الحسابات الحالية ومحتوى الحسابات المصرح بها.</p><button type="button" data-mm-meta-target="socialConnectBtn">فتح ربط الحساب</button></article>
-      <article class="mm-meta-card"><h3>WhatsApp Business</h3><p>إعداد تكامل WhatsApp Business الموجود داخل مركز التكاملات.</p><button type="button" data-mm-meta-target="mmIntegrationsHub">فتح إعدادات الربط</button></article>
-      <article class="mm-meta-card"><h3>مركز المطورين</h3><p>إدارة تطبيقات Meta وواجهات Graph API والصلاحيات الرسمية.</p><a href="https://developers.facebook.com/" target="_blank" rel="noopener noreferrer">Meta for Developers</a></article>
-      <article class="mm-meta-card"><h3>Meta Quest</h3><p>استكشف أجهزة وتجارب الواقع الافتراضي من Meta.</p><a href="https://www.meta.com/quest/" target="_blank" rel="noopener noreferrer">فتح Meta Quest</a></article>
-      <article class="mm-meta-card"><h3>نمو الصفحات والشراكات</h3><p>الوصول إلى مركز متابعة Facebook وInstagram والشراكات الموجود بالموقع.</p><button type="button" data-mm-meta-target="socialGrowthHub">فتح مركز النمو</button></article>
+  <div class="mm-meta-wrap mm-pay-portal">
+    <div class="mm-meta-head"><div><span class="mm-pay-kicker">MYMUSIC · DIGITAL SERVICES</span><h2>منصة الدفع الإلكتروني والخدمات والتسويق</h2></div><button class="mm-meta-close" id="mmMetaCenterClose" type="button">إغلاق ✕</button></div>
+    <p class="mm-meta-intro">بوابة خدمات رقمية داخل MyMusic لطلبات شحن Bigo Live، والخدمات التعليمية، والتوجيه للبوابات الحكومية، والتسويق الرقمي. اختر الخدمة وأرسل ملخص طلبك للمراجعة.</p>
+    <div class="mm-pay-warning"><strong>تنويه:</strong> هذه منصة MyMusic مستقلة وليست موقع Meta الرسمي، ولا تدّعي اعتماداً أو شراكة أو صفة وكيل. خيارات Meta Pay وWhatsApp Pay وواجهات الدفع ليست مفعّلة هنا؛ لن يتم تحصيل أموال أو بيانات بطاقات من هذه الصفحة قبل ربط مزود دفع مرخص وآمن.</div>
+    <div class="mm-pay-tabs" role="tablist" aria-label="أقسام منصة الخدمات">
+      <button type="button" class="mm-pay-tab active" data-pay-tab="bigo">💎 Bigo Live</button>
+      <button type="button" class="mm-pay-tab" data-pay-tab="edu">🎓 تعليمي</button>
+      <button type="button" class="mm-pay-tab" data-pay-tab="gov">🏛️ حكومي</button>
+      <button type="button" class="mm-pay-tab" data-pay-tab="marketing">📣 التسويق</button>
+      <button type="button" class="mm-pay-tab" data-pay-tab="meta-tools">Ⓜ أدوات Meta</button>
     </div>
-    <p class="mm-meta-note">تنبيه: ظهور أدوات الربط لا يعني أن الحساب متصل بالفعل. التفعيل الفعلي يحتاج إعداد تطبيق Meta ومفاتيح OAuth والصلاحيات المطلوبة على الخادم. لا توجد شراكة رسمية مع Meta بمجرد عرض هذه الروابط.</p>
+    <section class="mm-pay-panel active" data-pay-panel="bigo">
+      <div class="mm-pay-layout">
+        <article class="mm-pay-card"><h3>💎 باقات Bigo Live</h3><p>حدد الباقة وأدخل Bigo ID. السعر النهائي وتوفر الشحن يتم تأكيدهما قبل أي عملية دفع.</p>
+          <div class="mm-pay-packages">
+            <button type="button" data-diamonds="50">50 💎</button><button type="button" data-diamonds="100">100 💎</button><button type="button" class="selected" data-diamonds="500">500 💎</button><button type="button" data-diamonds="1000">1,000 💎</button><button type="button" data-diamonds="5000">5,000 💎</button><button type="button" data-diamonds="10000">10,000 💎</button>
+          </div>
+          <label for="mmPayBigoId">معرّف Bigo Live</label><input id="mmPayBigoId" class="mm-pay-input" maxlength="40" inputmode="numeric" placeholder="أدخل Bigo ID">
+          <label for="mmPayBigoContact">وسيلة التواصل (اختياري)</label><input id="mmPayBigoContact" class="mm-pay-input" maxlength="100" placeholder="رقم واتساب أو بريد إلكتروني">
+          <button type="button" class="mm-pay-action" id="mmPayBigoSubmit">تجهيز ملخص طلب الشحن</button><p class="mm-pay-status" id="mmPayBigoStatus" role="status" aria-live="polite"></p>
+        </article>
+        <aside class="mm-pay-card"><h3>طرق الدفع المستهدفة</h3><p>تُعرض كخيارات مستقبلية فقط، ولا تعني تفعيلها حالياً.</p><div class="mm-pay-chips"><span>بطاقات بنكية</span><span>ميزة</span><span>InstaPay</span><span>محافظ إلكترونية</span><span>تحويل بنكي</span><span>دفع دولي</span></div><ul><li>لا ترسل كلمة مرور حسابك.</li><li>لا تدخل بيانات البطاقة أو الرقم السري هنا.</li><li>تأكد من السعر والجهة المنفذة قبل الدفع.</li></ul></aside>
+      </div>
+    </section>
+    <section class="mm-pay-panel" data-pay-panel="edu"><h3>🎓 المنصات والخدمات التعليمية</h3><div class="mm-pay-grid">
+      <article class="mm-pay-card"><h4>بنك المعرفة المصري</h4><p>LMS ومصادر التعلم وحصص مصر.</p></article><article class="mm-pay-card"><h4>مدرستي – السعودية</h4><p>إرشاد المستخدم إلى المنصات والقنوات الرسمية.</p></article><article class="mm-pay-card"><h4>الجامعات وMoodle</h4><p>مساعدة معلوماتية للبوابات الجامعية.</p></article><article class="mm-pay-card"><h4>Coursera / Udemy</h4><p>استفسارات الكورسات والاشتراكات عبر المواقع الرسمية.</p></article>
+      </div><div class="mm-pay-card mm-pay-form"><label for="mmPayEduType">نوع الطلب</label><select id="mmPayEduType" class="mm-pay-input"><option>استفسار عن منصة تعليمية</option><option>مساعدة في الاشتراك</option><option>استفسار عن رسوم دورة</option><option>خدمة أخرى</option></select><label for="mmPayEduDetails">تفاصيل الطلب (دون بيانات سرية)</label><textarea id="mmPayEduDetails" class="mm-pay-input" rows="3" maxlength="700" placeholder="اسم المنصة ووصف الاستفسار"></textarea><button type="button" class="mm-pay-action" id="mmPayEduSubmit">تجهيز ملخص الطلب</button><p class="mm-pay-status" id="mmPayEduStatus" role="status" aria-live="polite"></p></div>
+    </section>
+    <section class="mm-pay-panel" data-pay-panel="gov"><h3>🏛️ الخدمات الحكومية الرسمية</h3><p>هذه روابط توجيهية فقط؛ MyMusic ليست جهة حكومية ولا تستقبل رسوم المعاملات الحكومية.</p><div class="mm-pay-grid">
+      <article class="mm-pay-card"><h4>🇪🇬 مصر الرقمية</h4><p>الوصول إلى البوابة الحكومية الرسمية.</p><a href="https://digital.gov.eg/" target="_blank" rel="noopener noreferrer">فتح مصر الرقمية ↗</a></article>
+      <article class="mm-pay-card"><h4>🇸🇦 أبشر</h4><p>الوصول إلى منصة وزارة الداخلية السعودية الرسمية.</p><a href="https://www.absher.sa/" target="_blank" rel="noopener noreferrer">فتح أبشر ↗</a></article>
+      <article class="mm-pay-card"><h4>الخدمات الحكومية الدولية</h4><p>اختر البوابة الحكومية الرسمية في بلدك وتحقق من الرسوم مباشرة.</p></article>
+      </div><div class="mm-pay-warning">لا تدخل الرقم القومي أو رقم الهوية أو كلمات المرور في MyMusic، ولا تحول رسوماً حكومية إلى حسابات أفراد.</div>
+    </section>
+    <section class="mm-pay-panel" data-pay-panel="marketing"><h3>📣 التسويق الرقمي والإعلانات</h3><div class="mm-pay-grid">
+      <article class="mm-pay-card"><h4>Meta Ads</h4><p>استشارات إعداد حملات Facebook وInstagram وفق السياسات الرسمية.</p></article><article class="mm-pay-card"><h4>Meta Pixel وConversions API</h4><p>تجهيز تقني بعد إضافة معرّفات صحيحة وإعداد خادم آمن وموافقة الخصوصية.</p></article><article class="mm-pay-card"><h4>WhatsApp Business</h4><p>تصميم سير خدمة العملاء بعد تفعيل حساب وواجهة API رسمية.</p></article><article class="mm-pay-card"><h4>تحليل الأداء</h4><p>تقارير الحملات ومؤشرات الأداء وإعادة الاستهداف.</p></article>
+      </div><div class="mm-pay-card mm-pay-form"><label for="mmPayMarketingType">نوع الخدمة</label><select id="mmPayMarketingType" class="mm-pay-input"><option>استشارة حملة إعلانية</option><option>إدارة صفحة أو حساب</option><option>تحليل أداء وقياس</option><option>إعداد WhatsApp Business</option><option>رعاية أو شراكة تجارية</option></select><label for="mmPayMarketingDetails">تفاصيل الطلب</label><textarea id="mmPayMarketingDetails" class="mm-pay-input" rows="3" maxlength="700" placeholder="الهدف والبلد والميزانية التقريبية إن وجدت"></textarea><button type="button" class="mm-pay-action" id="mmPayMarketingSubmit">تجهيز ملخص الطلب</button><p class="mm-pay-status" id="mmPayMarketingStatus" role="status" aria-live="polite"></p></div>
+    </section>
+    <section class="mm-pay-panel" data-pay-panel="meta-tools"><h3>Ⓜ أدوات وروابط Meta الرسمية</h3><div class="mm-pay-grid">
+      <article class="mm-pay-card"><h4>Meta AI</h4><p>الخدمة الرسمية للذكاء الاصطناعي.</p><a href="https://www.meta.ai/" target="_blank" rel="noopener noreferrer">فتح Meta AI ↗</a></article>
+      <article class="mm-pay-card"><h4>Facebook وInstagram</h4><p>الوصول إلى أدوات الحسابات والربط المتاحة داخل MyMusic.</p><button type="button" data-mm-meta-target="socialConnectBtn">فتح ربط الحساب</button></article>
+      <article class="mm-pay-card"><h4>WhatsApp Business</h4><p>إعداد تكامل WhatsApp من مركز التكاملات.</p><button type="button" data-mm-meta-target="mmIntegrationsHub">فتح إعدادات الربط</button></article>
+      <article class="mm-pay-card"><h4>Meta for Developers</h4><p>إدارة التطبيقات والواجهات والصلاحيات الرسمية.</p><a href="https://developers.facebook.com/" target="_blank" rel="noopener noreferrer">فتح مركز المطورين ↗</a></article>
+      <article class="mm-pay-card"><h4>Meta Quest</h4><p>أجهزة وتجارب الواقع الافتراضي.</p><a href="https://www.meta.com/quest/" target="_blank" rel="noopener noreferrer">فتح Meta Quest ↗</a></article>
+      <article class="mm-pay-card"><h4>مركز نمو الصفحات</h4><p>الوصول إلى أدوات النمو والشراكات الموجودة بالموقع.</p><button type="button" data-mm-meta-target="socialGrowthHub">فتح مركز النمو</button></article>
+    </div></section>
+    <p class="mm-meta-note">الطلبات هنا تُجهّز كملخص محلي فقط ولا تُرسل تلقائياً إلى Meta أو أي بنك. تفعيل الدفع الإلكتروني يتطلب مزود دفع معتمداً، وخادماً آمناً، وسياسة خصوصية وشروط استخدام واضحة. لا تستخدم REPLACE_PIXEL_ID؛ أضف Pixel ID الحقيقي فقط بعد موافقة المستخدم وإعداد الخصوصية.</p>
   </div>
+  <style id="mmPayPortalStyles">
+    #mmMetaCenter .mm-pay-portal{max-width:1120px}
+    #mmMetaCenter .mm-pay-kicker{font-size:11px;letter-spacing:1px;color:#e05672;font-weight:800}
+    #mmMetaCenter .mm-meta-head h2{margin-top:4px}
+    #mmMetaCenter .mm-pay-warning{margin:14px 0;padding:13px 15px;border:1px solid #743344;border-radius:13px;background:#21131b;color:#f1dbe1;line-height:1.8;font-size:13px}
+    #mmMetaCenter .mm-pay-tabs{display:flex;gap:8px;overflow:auto;margin:20px 0 0;border-bottom:1px solid #512238}
+    #mmMetaCenter .mm-pay-tab{white-space:nowrap;border:1px solid #34435c;border-bottom:0;border-radius:11px 11px 0 0;background:#101b32;color:#eaf0fa;padding:10px 14px;font:700 13px Cairo;cursor:pointer}
+    #mmMetaCenter .mm-pay-tab.active{background:#65172b;border-color:#e05672;color:#fff}
+    #mmMetaCenter .mm-pay-panel{display:none;padding:17px 0}
+    #mmMetaCenter .mm-pay-panel.active{display:block}
+    #mmMetaCenter .mm-pay-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,.8fr);gap:14px}
+    #mmMetaCenter .mm-pay-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+    #mmMetaCenter .mm-pay-card{background:#0b1224;border:1px solid #512238;border-radius:15px;padding:16px;margin-bottom:12px}
+    #mmMetaCenter .mm-pay-card h3,#mmMetaCenter .mm-pay-card h4{margin:0 0 8px;color:#fff}
+    #mmMetaCenter .mm-pay-card p,#mmMetaCenter .mm-pay-card li{color:#c5cee0;font-size:13px;line-height:1.8}
+    #mmMetaCenter .mm-pay-packages{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+    #mmMetaCenter .mm-pay-packages button{background:#101b32;border:1px solid #512238;color:#fff;border-radius:11px;padding:12px 5px;font:800 14px Cairo;cursor:pointer}
+    #mmMetaCenter .mm-pay-packages button.selected{background:#321722;border-color:#e05672;box-shadow:0 0 0 1px #e0567255}
+    #mmMetaCenter .mm-pay-portal label{display:block;color:#dce3ef;font-size:13px;margin:8px 0 3px}
+    #mmMetaCenter .mm-pay-input{display:block;width:100%;margin:5px 0 12px;background:#080d17;border:1px solid #35445e;border-radius:10px;padding:11px;color:#fff;font:14px Cairo}
+    #mmMetaCenter .mm-pay-action{width:100%;background:#65172b;border:1px solid #e05672;border-radius:11px;padding:12px;color:#fff;font:800 14px Cairo;cursor:pointer}
+    #mmMetaCenter .mm-pay-status{min-height:22px;color:#b8e5c8;font-size:12px}
+    #mmMetaCenter .mm-pay-chips{display:flex;flex-wrap:wrap;gap:7px}
+    #mmMetaCenter .mm-pay-chips span{background:#101b32;border:1px solid #34435c;border-radius:30px;padding:5px 10px;color:#e4ebf7;font-size:12px}
+    #mmMetaCenter .mm-pay-card a{margin-top:5px}
+    @media(max-width:700px){#mmMetaCenter .mm-pay-layout{grid-template-columns:1fr}#mmMetaCenter .mm-pay-packages{grid-template-columns:repeat(2,1fr)}#mmMetaCenter .mm-meta-head h2{font-size:22px}}
+  </style>
 </section>
+<script id="mmPayPortalController">
+(function(){
+ const root=document.getElementById('mmMetaCenter'); if(!root||root.dataset.payReady==='1')return; root.dataset.payReady='1';
+ const tabs=[...root.querySelectorAll('[data-pay-tab]')],panels=[...root.querySelectorAll('[data-pay-panel]')];
+ tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.classList.toggle('active',x===t));panels.forEach(p=>p.classList.toggle('active',p.dataset.payPanel===t.dataset.payTab));}));
+ let diamonds='500';
+ root.querySelectorAll('[data-diamonds]').forEach(b=>b.addEventListener('click',()=>{diamonds=b.dataset.diamonds;root.querySelectorAll('[data-diamonds]').forEach(x=>x.classList.toggle('selected',x===b));}));
+ function show(id,msg){const el=root.querySelector('#'+id);if(el)el.textContent=msg;}
+ function safe(v){return String(v||'').trim();}
+ function prepareBigo(){const id=safe(root.querySelector('#mmPayBigoId').value),contact=safe(root.querySelector('#mmPayBigoContact').value);if(!id){show('mmPayBigoStatus','أدخل Bigo ID أولاً.');return;}const summary='طلب شحن Bigo Live\\nالباقة: '+diamonds+' ماسة\\nBigo ID: '+id+'\\nالتواصل: '+(contact||'غير محدد')+'\\nيرجى تأكيد السعر والتوفر قبل الدفع.';show('mmPayBigoStatus',summary);if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(summary).then(()=>show('mmPayBigoStatus',summary+'\\nتم نسخ الملخص.')).catch(()=>{});}
+ function prepareForm(typeId,detailsId,statusId){const type=safe(root.querySelector('#'+typeId).value),details=safe(root.querySelector('#'+detailsId).value);if(!details){show(statusId,'اكتب تفاصيل الطلب أولاً.');return;}const summary='طلب MyMusic - '+type+'\\n'+details;show(statusId,summary);if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(summary).then(()=>show(statusId,summary+'\\nتم نسخ الملخص.')).catch(()=>{});}
+ root.querySelector('#mmPayBigoSubmit')?.addEventListener('click',prepareBigo);
+ root.querySelector('#mmPayEduSubmit')?.addEventListener('click',()=>prepareForm('mmPayEduType','mmPayEduDetails','mmPayEduStatus'));
+ root.querySelector('#mmPayMarketingSubmit')?.addEventListener('click',()=>prepareForm('mmPayMarketingType','mmPayMarketingDetails','mmPayMarketingStatus'));
+})();
+</script>
 <script id="mmMetaCenterController">
 (function(){
   const panel=document.getElementById('mmMetaCenter');
