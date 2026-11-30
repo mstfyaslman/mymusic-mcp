@@ -3878,5 +3878,49 @@ a,.info-box h4,.workshop-tile strong,.workshop-chip,.status-msg{color:#fff!impor
   }
 </style>
 
+
+<!-- MyMusic browser workspace: non-blocking floating window; closing only minimizes it -->
+<style id="mymusic-nonblocking-browser-workspace">
+  #myToolsPanel{
+    position:fixed!important;
+    inset:auto 12px 76px auto!important;
+    width:min(460px,calc(100vw - 24px))!important;
+    height:min(72dvh,680px)!important;
+    max-height:calc(100dvh - 100px)!important;
+    z-index:9990!important;
+    border:1px solid #65172b!important;
+    border-radius:14px!important;
+    box-shadow:0 12px 36px rgba(0,0,0,.55)!important;
+    overflow:hidden!important;
+  }
+  #myToolsPanel:not(.open){
+    display:none!important;
+    pointer-events:none!important;
+  }
+  #myToolsPanel.open{
+    display:flex!important;
+    pointer-events:auto!important;
+  }
+  #myToolsPanel .tools-layout,
+  #myToolsPanel .tool-view,
+  #myToolsPanel .tools-frames{
+    min-height:0!important;
+  }
+  #myToolsPanel .tools-frames iframe{
+    width:100%!important;
+    height:100%!important;
+  }
+  #myToolsPanel #myToolsClose{white-space:nowrap}
+  @media(max-width:600px){
+    #myToolsPanel{
+      inset:auto 8px 66px 8px!important;
+      width:auto!important;
+      height:min(68dvh,620px)!important;
+      max-height:calc(100dvh - 86px)!important;
+      border-radius:12px!important;
+    }
+  }
+</style>
+
 </body>
   </html>
