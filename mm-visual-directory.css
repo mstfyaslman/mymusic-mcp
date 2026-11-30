@@ -23,3 +23,28 @@
 #mmvdModal .mmvd-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 #mmvdModal .mmvd-note{font-size:.85rem;opacity:.85;line-height:1.7}
 @media(max-width:600px){#mmVisualDirectory{padding:11px}#mmVisualDirectory .mmvd-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#mmVisualDirectory .mmvd-body{padding:9px}#mmVisualDirectory .mmvd-body p{min-height:64px;font-size:.78rem}#mmvdModal .mmvd-window{height:92dvh}}
+
+/* compact headings, larger image presence, more visible quick actions */
+#mmVisualDirectory .mmvd-heading{font-size:.82rem!important;font-weight:600;letter-spacing:0;margin-bottom:4px}
+#mmVisualDirectory .mmvd-intro{font-size:.72rem;line-height:1.45}
+#mmVisualDirectory .mmvd-body h3{font-size:.70rem!important;font-weight:600;line-height:1.35;margin:0 0 7px}
+#mmVisualDirectory .mmvd-card img{aspect-ratio:16/10}
+#mmVisualDirectory .mmvd-body>img{margin-bottom:7px}
+#mmVisualDirectory .mmvd-mini-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:7px 0}
+#mmVisualDirectory .mmvd-mini-gallery img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:7px}
+#mmVisualDirectory .mmvd-body p{font-size:.75rem;line-height:1.55;min-height:0;margin:5px 0 8px}
+#mmVisualDirectory button,#mmvdModal button{font-size:.72rem;padding:7px 9px}
+#mmVisualDirectory .mmvd-ad{font-size:.69rem;line-height:1.5;padding:8px;margin-top:8px;background:#071225}
+#mmvdModal .mmvd-head h2{font-size:.78rem!important;font-weight:600}
+#mmvdModal .mmvd-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+#mmvdModal .mmvd-gallery img{aspect-ratio:16/9}
+#mmvdModal .mmvd-note{font-size:.76rem}
+#mmvdModal .mmvd-ad{font-size:.73rem;line-height:1.6}
+@media(max-width:600px){
+#mmVisualDirectory .mmvd-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#mmVisualDirectory .mmvd-body{padding:7px}
+#mmVisualDirectory .mmvd-body h3{font-size:.66rem!important}
+#mmVisualDirectory .mmvd-body p{font-size:.68rem}
+#mmVisualDirectory button,#mmvdModal button{font-size:.67rem;padding:6px 7px}
+#mmVisualDirectory .mmvd-card img{aspect-ratio:4/3}
+}
