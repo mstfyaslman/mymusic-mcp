@@ -77,6 +77,27 @@
     var wrap=el("section",{class:"mm-chatgpt-care",dir:"rtl"});
     var title=el("h3",{},"🤖 ChatGPT — فني الهاردوير والسوفت وير");
     var intro=el("p",{},"تشخيص أعطال الرسيفرات والهواتف، إرشادات الهاردوير، تحديثات السوفت الرسمية، النسخ الاحتياطي والربط. المساعد لا يدّعي الاتصال بالجهاز أو تنفيذ التفليش تلقائياً.");
+    var connectBox=el("section",{class:"mm-device-connect",dir:"rtl"});
+    connectBox.appendChild(el("strong",{},"ربط الجهاز بمساعد الصيانة"));
+    connectBox.appendChild(el("p",{},"وصّل الرسيفر بكابل USB أو فعّل Bluetooth ثم اختر طريقة الاتصال. سيظهر الإشعار بعد نجاح الاتصال الفعلي وبموافقتك."));
+    var connectActions=el("div",{class:"mm-device-connect-actions"});
+    var usbButton=el("button",{type:"button"},"اتصال الرسيفر عبر USB");
+    var btButton=el("button",{type:"button"},"اتصال عبر Bluetooth");
+    var deviceStatus=el("div",{class:"mm-device-connect-status",role:"status","aria-live":"polite"},"الحالة: لا يوجد جهاز متصل.");
+    var deviceState="لا يوجد جهاز متصل";
+    var usbDevice=null, bluetoothDevice=null;
+    function setDeviceState(message){deviceState=message;deviceStatus.textContent="حالة الاتصال: "+message;}
+    usbButton.addEventListener("click",async function(){
+      if(!navigator.usb){setDeviceState("متصفحك لا يدعم USB WebUSB. جرّب Chrome على كمبيوتر أو استخدم برنامج الشركة المصنّعة.");return;}
+      try{setDeviceState("اختر جهاز USB من نافذة المتصفح...");var d=await navigator.usb.requestDevice({filters:[]});await d.open();usbDevice=d;d.addEventListener("disconnect",function(){if(usbDevice===d){usbDevice=null;setDeviceState("تم فصل جهاز USB.");}});setDeviceState("الريسيفر/جهاز USB متصل: "+(d.productName||"جهاز USB")+". لم يتم إرسال أو تعديل أي بيانات.");}
+      catch(e){setDeviceState(e.name==="NotFoundError"?"لم يتم اختيار جهاز.": "تعذر اتصال USB: "+e.message);}
+    });
+    btButton.addEventListener("click",async function(){
+      if(!navigator.bluetooth){setDeviceState("متصفحك لا يدعم Web Bluetooth. استخدم Chrome على Android أو جهازاً مدعوماً.");return;}
+      try{setDeviceState("اختر الجهاز من نافذة Bluetooth...");var d=await navigator.bluetooth.requestDevice({acceptAllDevices:true});bluetoothDevice=d;d.addEventListener("gattserverdisconnected",function(){if(bluetoothDevice===d){bluetoothDevice=null;setDeviceState("تم فصل جهاز Bluetooth.");}});if(!d.gatt)throw new Error("الجهاز لا يدعم اتصال GATT من المتصفح.");await d.gatt.connect();setDeviceState("متصل عبر Bluetooth: "+(d.name||"جهاز Bluetooth")+". الوصول لوظائف الصيانة يتطلب بروتوكولاً مدعوماً من الشركة.");}
+      catch(e){setDeviceState(e.name==="NotFoundError"?"لم يتم اختيار جهاز.":"تعذر اتصال Bluetooth: "+e.message);}
+    });
+    connectActions.appendChild(usbButton);connectActions.appendChild(btButton);connectBox.appendChild(connectActions);connectBox.appendChild(deviceStatus);
     var form=el("form",{class:"mm-care-chat-form"});
     var type=el("select",{"aria-label":"نوع الجهاز"});
     [["ريسيفر","ريسيفر"],["هاتف","هاتف"],["كمبيوتر","كمبيوتر"],["جهاز آخر","جهاز آخر"]].forEach(function(x){type.appendChild(el("option",{value:x[1]},x[0]));});
@@ -95,7 +116,7 @@
       ev.preventDefault();
       if(!brand.value.trim()||!model.value.trim()||!question.value.trim())return;
       send.disabled=true;status.textContent="جارٍ الاتصال بمساعد ChatGPT...";answer.textContent="";
-      var prompt="نوع الجهاز: "+type.value+"\nالشركة: "+brand.value.trim()+"\nالموديل: "+model.value.trim()+"\nإصدار النظام: "+version.value.trim()+"\nالمهمة: "+task.value+"\nوصف المستخدم: "+question.value.trim()+"\n\nقدّم تشخيصاً منظماً وخطوات آمنة بالعربية. اذكر الأدوات المطلوبة ومستوى الخطورة. لا تخترع توافق firmware أو ملفات. لا تعط خطوات تفليش خطرة قبل التحقق من الموديل واللوحة والنسخ الاحتياطي. فرّق بين ما يمكن للمستخدم تنفيذه وما يحتاج فني صيانة. لا تدّع الاتصال بالجهاز أو تنفيذ الإصلاح.";
+      var prompt="حالة الاتصال الفعلية: "+deviceState+"\\nنوع الجهاز: "+type.value+"\nالشركة: "+brand.value.trim()+"\nالموديل: "+model.value.trim()+"\nإصدار النظام: "+version.value.trim()+"\nالمهمة: "+task.value+"\nوصف المستخدم: "+question.value.trim()+"\n\nقدّم تشخيصاً منظماً وخطوات آمنة بالعربية. اذكر الأدوات المطلوبة ومستوى الخطورة. لا تخترع توافق firmware أو ملفات. لا تعط خطوات تفليش خطرة قبل التحقق من الموديل واللوحة والنسخ الاحتياطي. فرّق بين ما يمكن للمستخدم تنفيذه وما يحتاج فني صيانة. لا تدّع الاتصال بالجهاز أو تنفيذ الإصلاح.";
       try{
         var res=await fetch("/api/openai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:prompt,maxOutputTokens:1800})});
         var data=await res.json().catch(function(){return{};});
@@ -105,7 +126,7 @@
       }catch(err){status.textContent=err.message+" إذا لم تكن الخدمة مفعّلة، أضف OPENAI_API_KEY في Cloudflare Pages > Settings > Variables and Secrets ثم أعد النشر.";}
       finally{send.disabled=false;}
     });
-    wrap.appendChild(title);wrap.appendChild(intro);wrap.appendChild(form);frames.appendChild(wrap);
+    wrap.appendChild(title);wrap.appendChild(intro);wrap.appendChild(connectBox);wrap.appendChild(form);frames.appendChild(wrap);
     renderTab(activeName);
   }
   function renderCatalog(filter) {
