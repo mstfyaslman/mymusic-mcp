@@ -41,6 +41,45 @@ export async function onRequest(context) {
     '</section>';
   document.body.appendChild(backdrop);
 
+  // Add a live service search without replacing or removing any existing cards.
+  var paySection = document.querySelector("#pay");
+  if (paySection) {
+    var searchWrap = document.createElement("div");
+    searchWrap.id = "mm-service-search";
+    searchWrap.dir = "rtl";
+    searchWrap.innerHTML =
+      '<div class="mm-search-inner">' +
+        '<span aria-hidden="true">🔍</span>' +
+        '<input id="mm-service-search-input" type="search" autocomplete="off" aria-label="ابحث عن خدمة" placeholder="ابحث عن خدمة: يوتيوب، فيسبوك، بي إن، شحن...">' +
+        '<button type="button" id="mm-service-search-clear">مسح</button>' +
+      '</div>';
+    var searchStyle = document.createElement("style");
+    searchStyle.textContent =
+      "#mm-service-search{width:min(1280px,94%);margin:18px auto 10px}" +
+      "#mm-service-search .mm-search-inner{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#0f1a33;border:1px solid #24365f;border-radius:14px;color:#9fb0d0}" +
+      "#mm-service-search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#e8eefc;font:inherit;font-size:13px}" +
+      "#mm-service-search input::placeholder{color:#9fb0d0}" +
+      "#mm-service-search button{border:1px solid #34507d;border-radius:999px;background:#172747;color:#e8eefc;padding:6px 13px;font:inherit;font-size:12px;cursor:pointer}" +
+      "#mm-service-search button:focus-visible,#mm-service-search input:focus-visible{outline:2px solid #1877F2;outline-offset:3px}";
+    document.head.appendChild(searchStyle);
+    paySection.parentNode.insertBefore(searchWrap, paySection);
+    var searchInput = searchWrap.querySelector("#mm-service-search-input");
+    var clearSearch = searchWrap.querySelector("#mm-service-search-clear");
+    function filterServices() {
+      var term = searchInput.value.trim().toLocaleLowerCase();
+      document.querySelectorAll("#pay .card, #channels .card").forEach(function (card) {
+        var content = card.textContent.toLocaleLowerCase();
+        card.hidden = term !== "" && !content.includes(term);
+      });
+    }
+    searchInput.addEventListener("input", filterServices);
+    clearSearch.addEventListener("click", function () {
+      searchInput.value = "";
+      filterServices();
+      searchInput.focus();
+    });
+  }
+
   var title = backdrop.querySelector("#mm-wallet-service-title");
   var closeButton = backdrop.querySelector("#mm-wallet-service-close");
 
