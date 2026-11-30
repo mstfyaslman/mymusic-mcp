@@ -46,7 +46,7 @@ export async function onRequest(context) {
   const maxOutputTokens = Number.isInteger(requested)
     ? Math.min(3500, Math.max(300, requested)) : 1800;
   const model = typeof env.OPENAI_MODEL === "string" && /^[a-zA-Z0-9._-]{2,80}$/.test(env.OPENAI_MODEL)
-    ? env.OPENAI_MODEL : "gpt-5.5";
+    ? env.OPENAI_MODEL : "gpt-6.2-astra";
 
   try {
     const upstream = await fetch("https://api.openai.com/v1/responses", {
