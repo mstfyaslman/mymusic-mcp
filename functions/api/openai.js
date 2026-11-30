@@ -1,0 +1,96 @@
+const JSON_HEADERS = {
+  "Content-Type": "application/json; charset=utf-8",
+  "Cache-Control": "no-store"
+};
+
+const INSTRUCTIONS = [
+  "أنت مساعد صيانة الأجهزة MyMusic، تعمل عبر OpenAI API داخل الموقع.",
+  "أجب بالعربية الواضحة وبشكل عملي.",
+  "لا تدّع أنك متصل فعلياً بجهاز أو نفذت تحديثاً أو حمّلت Firmware.",
+  "فرّق دائماً بين اكتشاف الجهاز والاتصال الحقيقي ببروتوكول صيانة معروف.",
+  "لا تخترع روابط أو ملفات أو توافقاً لموديل غير مؤكد. اطلب رقم الموديل ورقم اللوحة عند الحاجة.",
+  "لا توجه إلى سيرفرات مشاركة غير مرخصة أو مفاتيح فك تشفير أو تجاوز اشتراكات القنوات؛ وجّه إلى مزود مرخص وموقع دفع رسمي فقط.",
+  "لا تطلب كلمات مرور أو بيانات بطاقات أو رموز اشتراك أو مفاتيح API.",
+  "قبل أي تحديث Firmware اشترط ملفاً رسمياً مطابقاً تماماً للموديل واللوحة، والتحقق من التوقيع أو checksum، ووجود طريقة recovery وموافقة المستخدم.",
+  "لا تقدم أوامر كتابة أو تفليش عشوائية. ابدأ بالتشخيص والنسخ الاحتياطي والإجراءات القابلة للعكس."
+].join(" ");
+
+export async function onRequest(context) {
+  const { request, env } = context;
+  if (request.method !== "POST") {
+    return new Response(JSON.stringify({ error: "Method not allowed" }), {
+      status: 405, headers: { ...JSON_HEADERS, "Allow": "POST" }
+    });
+  }
+  if (!env.OPENAI_API_KEY) {
+    return new Response(JSON.stringify({
+      error: "مساعد ChatGPT API غير مفعّل بعد. أضف OPENAI_API_KEY كـ Secret في إعدادات Cloudflare Pages؛ لا تضع المفتاح في الموقع أو المحادثة.",
+      code: "OPENAI_NOT_CONFIGURED"
+    }), { status: 503, headers: JSON_HEADERS });
+  }
+
+  let body;
+  try { body = await request.json(); }
+  catch {
+    return new Response(JSON.stringify({ error: "صيغة الطلب غير صحيحة." }), {
+      status: 400, headers: JSON_HEADERS
+    });
+  }
+  const prompt = typeof body?.prompt === "string" ? body.prompt.trim() : "";
+  if (!prompt || prompt.length > 7000) {
+    return new Response(JSON.stringify({ error: "اكتب طلباً لا يتجاوز 7000 حرف." }), {
+      status: 400, headers: JSON_HEADERS
+    });
+  }
+  const requested = Number(body?.maxOutputTokens);
+  const maxOutputTokens = Number.isInteger(requested)
+    ? Math.min(3500, Math.max(300, requested)) : 1800;
+  const model = typeof env.OPENAI_MODEL === "string" && /^[a-zA-Z0-9._-]{2,80}$/.test(env.OPENAI_MODEL)
+    ? env.OPENAI_MODEL : "gpt-5.5";
+
+  try {
+    const upstream = await fetch("https://api.openai.com/v1/responses", {
+      method: "POST",
+      headers: {
+        "Authorization": "Bearer " + env.OPENAI_API_KEY,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        model,
+        instructions: INSTRUCTIONS,
+        input: prompt,
+        max_output_tokens: maxOutputTokens
+      })
+    });
+    const data = await upstream.json().catch(() => ({}));
+    if (!upstream.ok) {
+      const status = upstream.status === 429 ? 429 : upstream.status === 401 || upstream.status === 403 ? 503 : 502;
+      const message = upstream.status === 401 || upstream.status === 403
+        ? "رفضت OpenAI مفتاح API أو صلاحيات المشروع. راجع إعدادات منصة API ومفتاح الخادم."
+        : upstream.status === 429
+          ? "تم تجاوز حد الاستخدام أو الرصيد المتاح في OpenAI API. راجع حدود الاستخدام والفوترة."
+          : "تعذر على OpenAI معالجة الطلب حالياً. حاول مرة أخرى.";
+      return new Response(JSON.stringify({ error: message, code: "OPENAI_UPSTREAM_ERROR" }), {
+        status, headers: JSON_HEADERS
+      });
+    }
+    const text = (data.output || [])
+      .filter(item => item.type === "message")
+      .flatMap(item => item.content || [])
+      .filter(item => item.type === "output_text")
+      .map(item => item.text || "")
+      .join("\n").trim();
+    if (!text) {
+      return new Response(JSON.stringify({ error: "لم تُرجع خدمة OpenAI إجابة نصية." }), {
+        status: 502, headers: JSON_HEADERS
+      });
+    }
+    return new Response(JSON.stringify({ text, model }), {
+      status: 200, headers: JSON_HEADERS
+    });
+  } catch {
+    return new Response(JSON.stringify({ error: "تعذر الاتصال بخدمة OpenAI من الخادم." }), {
+      status: 502, headers: JSON_HEADERS
+    });
+  }
+}
