@@ -3922,5 +3922,29 @@ a,.info-box h4,.workshop-tile strong,.workshop-chip,.status-msg{color:#fff!impor
   }
 </style>
 
+
+<!-- MyMusic mobile browser overlay fix v2: compact panel; hide/minimize only the panel, never its tabs or page content. -->
+<style id="mymusic-browser-overlay-fix-v2">
+  #myToolsPanel{
+    position:fixed!important;
+    inset:auto 10px 72px auto!important;
+    width:min(420px,calc(100vw - 20px))!important;
+    height:min(48dvh,520px)!important;
+    max-height:calc(100dvh - 110px)!important;
+    min-height:240px!important;
+    z-index:9990!important;
+    border:1px solid #65172b!important;
+    border-radius:14px!important;
+    overflow:hidden!important;
+    box-shadow:0 12px 36px rgba(0,0,0,.58)!important;
+  }
+  #myToolsPanel:not(.open){display:none!important;visibility:hidden!important;pointer-events:none!important}
+  #myToolsPanel.open{display:flex!important;visibility:visible!important;pointer-events:auto!important}
+  #myToolsFab{z-index:9998!important}
+  @media(max-width:760px){
+    #myToolsPanel{inset:auto 8px 66px 8px!important;width:auto!important;height:min(44dvh,480px)!important;max-height:calc(100dvh - 100px)!important;min-height:220px!important;border-radius:12px!important}
+  }
+</style>
+
 </body>
   </html>
