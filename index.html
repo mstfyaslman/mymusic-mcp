@@ -568,6 +568,12 @@
 #mmSocialTranslateMenu .mm-translate-status{font-size:11px;line-height:1.4;opacity:.85}
 #mmSocialAutoTextResult{position:fixed;right:9px;bottom:174px;z-index:10000;max-width:min(280px,calc(100vw - 30px));max-height:22vh;overflow:auto;padding:7px 10px;border-radius:8px;background:rgba(0,0,0,.78);color:#fff;font-size:13px;line-height:1.45;pointer-events:none;display:none;white-space:pre-wrap}
 
+
+.mm-device-panel{margin-top:18px;padding:16px;border:1px solid var(--border);border-radius:14px;background:rgba(11,18,36,.72)}
+.mm-device-panel h5{font-size:1rem;margin-bottom:8px}
+.mm-device-panel .mm-ih-grid{margin:14px 0}
+.mm-device-actions{margin:10px 0}
+.mm-device-panel .mc-action:disabled{opacity:.45;cursor:not-allowed}
 </style>
 
 <style id="mymusic-global-dark-refresh">
@@ -850,6 +856,18 @@ a,.status-msg{color:#ddd}
               <div id="mmWorkflowStatus" class="mc-muted" role="status" aria-live="polite"></div>
               <pre id="mmWorkflowPlan" class="mm-ih-plan" aria-live="polite">ستظهر هنا خطة الذكاء الاصطناعي والخدمات المطلوبة. لن يتم إرسال أو نشر أي شيء تلقائياً.</pre>
             </div>
+          </section>
+          <section class="mm-device-panel" id="mmDeviceBridge">
+            <h5>ربط الهاتف والريسيفر والأجهزة</h5>
+            <p class="mc-muted">جرّب الاتصال المباشر من المتصفح. سيظهر نوع الاتصال وحالة الاكتشاف بوضوح؛ اكتشاف الجهاز لا يعني أن بروتوكول تحديثه مدعوم.</p>
+            <div class="mm-ih-grid">
+              <article class="mm-ih-card"><strong>USB / OTG</strong><p>وصل الهاتف أو الريسيفر بكابل USB ثم اختر الجهاز من نافذة المتصفح.</p><button type="button" class="mc-action" id="mmUsbConnect">فحص USB</button></article>
+              <article class="mm-ih-card"><strong>Bluetooth</strong><p>اكتشاف جهاز قريب والاقتران بعد اختيارك وموافقتك، إذا كان يدعم Bluetooth GATT.</p><button type="button" class="mc-action" id="mmBtConnect">بحث Bluetooth</button></article>
+              <article class="mm-ih-card"><strong>منفذ تسلسلي</strong><p>لبعض كابلات الصيانة ومحولات USB-to-Serial على المتصفحات الداعمة.</p><button type="button" class="mc-action" id="mmSerialConnect">اختيار منفذ</button></article>
+            </div>
+            <div id="mmDeviceStatus" class="mm-ih-state" role="status" aria-live="polite">لا يوجد جهاز متصل حالياً.</div>
+            <div class="mm-device-actions"><button type="button" class="mc-action" id="mmDeviceDisconnect" disabled>إلغاء اختيار / فصل</button></div>
+            <p class="mc-muted">رقم الهاتف وحده لا ينشئ اتصالاً بالجهاز. الاتصال عبر الشبكة يحتاج تطبيق MyMusic Bridge مثبتاً وموافقاً عليه. تحديث Firmware يتطلب موديل الجهاز وبروتوكول الشركة وملفاً موثوقاً متوافقاً؛ لن نرسل ملفاً عشوائياً أو نبدأ تفليشاً تلقائياً.</p>
           </section>
           <div id="mmIhNotice" class="mc-muted" role="status" aria-live="polite"></div>
         </div>
@@ -3708,6 +3726,48 @@ a,.info-box h4,.workshop-tile strong,.workshop-chip,.status-msg{color:#fff!impor
  root.querySelectorAll('[data-ih-connect]').forEach(function(btn){btn.addEventListener('click',function(){var p=btn.dataset.ihConnect;if(p==='github'||p==='gitlab'){location.href='/api/auth?provider='+p+'&action=start';return}if(p==='meta'){location.href='/api/meta-connect';return}})});
  root.querySelectorAll('[data-ih-config]').forEach(function(btn){btn.addEventListener('click',function(){var p=btn.dataset.ihConfig,urls={cloudflare:'https://dash.cloudflare.com/profile/api-tokens',telegram:'https://t.me/BotFather',youtube:'https://console.cloud.google.com/apis/credentials',drive:'https://console.cloud.google.com/apis/credentials'};var labels={cloudflare:'أنشئ API Token بصلاحيات محدودة، ثم احفظه في Cloudflare Pages كمتغير سري باسم CLOUDFLARE_API_TOKEN. لا تلصق الرمز هنا.',telegram:'أنشئ بوت عبر BotFather، ثم احفظ Bot Token كمتغير سري TELEGRAM_BOT_TOKEN في Cloudflare. لا تضعه في المتصفح.',youtube:'أنشئ OAuth Client في Google Cloud وفعّل YouTube Data API. يلزم تنفيذ نقطة OAuth آمنة قبل اعتبار الحساب متصلاً.',drive:'أنشئ OAuth Client في Google Cloud وفعّل Google Drive API. يلزم تنفيذ نقطة OAuth آمنة قبل اعتبار الحساب متصلاً.'};document.getElementById('mmIhNotice').textContent=labels[p];if(urls[p])window.open(urls[p],'_blank','noopener,noreferrer')})});
  document.getElementById('mmBuildWorkflow').addEventListener('click',async function(){var prompt=document.getElementById('mmWorkflowPrompt').value.trim(),status=document.getElementById('mmWorkflowStatus'),out=document.getElementById('mmWorkflowPlan'),btn=this;if(!prompt){status.textContent='اكتب وصف المهمة أولاً.';return}btn.disabled=true;status.textContent='الذكاء الاصطناعي يحلل طلبك ويجهز خطوات التنفيذ...';out.textContent='';try{var instruction='أنت مخطط تنفيذ داخل منصة MyMusic AI. حوّل طلب المستخدم إلى خطة عملية منظمة. حدد الخدمات والتوصيلات المطلوبة، الملفات أو التصاميم اللازمة، الصلاحيات والموافقات، والخطوات التي يمكن تنفيذها الآن مقابل ما يحتاج ربطاً رسمياً. لا تدّع تنفيذ أي إجراء خارجي ولا تخترع صلاحيات أو اتصالات. أظهر بوضوح أن الإرسال والنشر وتعديل الإنتاج يتطلب موافقة المستخدم.\n\nطلب المستخدم:\n'+prompt+'\n\nحالة الربط: GitHub وGitLab عبر OAuth في الموقع؛ Meta يتطلب إعداد تطبيق Meta وKV؛ Cloudflare وTelegram وGoogle يحتاجون إعداد أسرار خادم وتكامل OAuth/API منفصل.';var r=await fetch('/api/gemini',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:instruction,maxOutputTokens:1800})});var d=await r.json().catch(function(){return{}});if(!r.ok||!d.text)throw new Error(d.error||'تعذر الوصول إلى خدمة الذكاء الاصطناعي.');out.textContent=d.text;status.textContent='اكتملت الخطة. هذه خطة مقترحة وليست تنفيذاً أو نشراً فعلياً.'}catch(e){status.textContent='تعذر إعداد الخطة: '+e.message}finally{btn.disabled=false}});
+})();
+</script>
+<script>
+(function(){
+  var status=document.getElementById('mmDeviceStatus');
+  if(!status)return;
+  var current=null,kind='';
+  var disconnect=document.getElementById('mmDeviceDisconnect');
+  function report(message,connected){status.textContent=message;disconnect.disabled=!connected}
+  function forget(){
+    if(current&&kind==='bluetooth'&&current.gatt&&current.gatt.connected){try{current.gatt.disconnect()}catch(e){}}
+    current=null;kind='';report('الجهاز غير متصل.',false);
+  }
+  document.getElementById('mmUsbConnect').addEventListener('click',async function(){
+    if(!navigator.usb){report('هذا المتصفح لا يدعم WebUSB. جرّب متصفحاً مدعوماً أو تطبيق MyMusic Bridge.',false);return}
+    try{
+      var d=await navigator.usb.requestDevice({filters:[]});current=d;kind='usb';
+      report('تم اكتشاف واختيار '+(d.productName||'جهاز USB')+' عبر USB. الشركة المصنّعة: '+(d.manufacturerName||'غير معروفة')+'، Vendor ID: '+d.vendorId+'، Product ID: '+d.productId+'. هذا اكتشاف فقط؛ لم يتم فتح الجهاز أو تحميل Firmware.',true);
+      d.addEventListener('disconnect',forget,{once:true});
+    }catch(e){if(e.name==='NotFoundError')report('لم يتم اختيار جهاز USB.',false);else report('تعذر الوصول إلى USB: '+e.message,false)}
+  });
+  document.getElementById('mmBtConnect').addEventListener('click',async function(){
+    if(!navigator.bluetooth){report('هذا المتصفح لا يدعم Web Bluetooth. جرّب Chrome على Android أو تطبيق MyMusic Bridge.',false);return}
+    try{
+      var d=await navigator.bluetooth.requestDevice({acceptAllDevices:true});current=d;kind='bluetooth';
+      d.addEventListener('gattserverdisconnected',function(){report('انقطع اتصال Bluetooth مع '+(d.name||'الجهاز')+'.',false);current=null;kind=''});
+      if(!d.gatt){report('تم اكتشاف '+(d.name||'جهاز Bluetooth')+'، لكنه لا يوفّر GATT؛ لم يثبت اتصال تحكم.',false);current=null;kind='';return}
+      await d.gatt.connect();
+      report('متصل عبر Bluetooth مع '+(d.name||'جهاز غير مسمى')+'. تم الاتصال بخدمة GATT فقط؛ لا يوجد بعد بروتوكول خاص بهذا الموديل لتحديثه.',true);
+    }catch(e){if(e.name==='NotFoundError')report('لم يتم اختيار جهاز Bluetooth.',false);else report('تعذر اتصال Bluetooth: '+e.message,false)}
+  });
+  document.getElementById('mmSerialConnect').addEventListener('click',async function(){
+    if(!navigator.serial){report('هذا المتصفح لا يدعم Web Serial. جرّب Chrome على الكمبيوتر أو تطبيق MyMusic Bridge.',false);return}
+    try{
+      var p=await navigator.serial.requestPort();var info=p.getInfo?p.getInfo():{};current=p;kind='serial';
+      report('تم اختيار منفذ USB-Serial'+(info.usbVendorId?'، Vendor ID: '+info.usbVendorId:'')+(info.usbProductId?'، Product ID: '+info.usbProductId:'')+'. لم يُفتح المنفذ لأن سرعة الاتصال وبروتوكول الريسيفر غير معروفين.',true);
+      p.addEventListener('disconnect',forget,{once:true});
+    }catch(e){if(e.name==='NotFoundError')report('لم يتم اختيار منفذ.',false);else report('تعذر اختيار المنفذ: '+e.message,false)}
+  });
+  disconnect.addEventListener('click',forget);
+  window.addEventListener('beforeunload',function(){if(current&&kind==='bluetooth'&&current.gatt&&current.gatt.connected)current.gatt.disconnect()});
+  if(!window.isSecureContext)report('يلزم فتح MyMusic عبر HTTPS لاستخدام صلاحيات USB وBluetooth وSerial.',false);
 })();
 </script>
 </body>
