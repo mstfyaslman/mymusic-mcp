@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050608">
+<title>MyMusic AI Tech Lab | مختبر التشخيص الذكي</title>
+<meta name="description" content="مختبر MyMusic لتجهيز فحص الهواتف والريسيفرات وتحليل صور اللوحات الإلكترونية وإدارة الاشتراكات الرسمية.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050608;--panel:#0b1830;--panel2:#10213d;--line:#65172b;--accent:#e05672;--text:#f7f8fb;--muted:#c8ced8;--ok:#22c55e;--warn:#f59e0b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#14233d 0,#050608 58%);color:var(--text);font:16px/1.7 Cairo,"Segoe UI",sans-serif}.wrap{width:min(1080px,94%);margin:auto;padding:18px 0}.hero,.card{background:linear-gradient(145deg,var(--panel),#080f1e);border:1px solid var(--line);border-radius:18px;padding:20px;margin:15px 0;box-shadow:0 12px 30px #0006}.hero{background:linear-gradient(130deg,#10213d,#24101d)}h1,h2,h3,p{margin-top:0}.muted,.hint{color:var(--muted)}.eyebrow,.tag{display:inline-block;border:1px solid #8b3850;border-radius:30px;padding:3px 10px;margin:3px;font-size:.8rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}.tile{background:var(--panel2);border:1px solid #29425f;border-radius:13px;padding:14px;min-width:0}.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#65172b;color:white;border:1px solid #b85b74;border-radius:10px;padding:10px 15px;font:700 14px Cairo;cursor:pointer;text-decoration:none}.btn.secondary{background:#14233d;border-color:#34506e}.btn:disabled{opacity:.45;cursor:not-allowed}input,select,textarea{width:100%;background:#07101e;color:white;border:1px solid #34506e;border-radius:9px;padding:11px;font:inherit;margin:5px 0 10px}label{display:block;font-weight:700}.status{background:#07101e;border:1px solid #34506e;border-radius:10px;padding:12px;margin-top:10px;white-space:pre-wrap}.status.ok{border-color:#16834b}.status.warn{border-color:#a66c19}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}.big-icon{font-size:1.8rem}.progress{height:8px;background:#1c2b43;border-radius:20px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}.preview{max-width:100%;max-height:320px;display:none;margin-top:10px;border-radius:12px;border:1px solid #34506e}.steps{padding-right:20px}.steps li{margin:6px 0}.notice{border-right:4px solid var(--warn);background:#241d12;padding:12px;border-radius:9px;color:#f6e6c8}.back{color:#fff;text-decoration:none}.footer{color:var(--muted);text-align:center;padding:20px}
+@media(max-width:600px){.wrap{width:94%;padding:10px 0}.hero,.card{padding:14px}.actions .btn{flex:1}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="hero">
+<a class="back" href="./index.html">← العودة إلى MyMusic</a>
+<p class="eyebrow">MYMUSIC • AI TECH LAB</p>
+<h1>مختبر MyMusic للتشخيص الذكي</h1>
+<p class="muted">واجهة موحدة لمساعدة الفني على بدء فحص الهاتف أو الرسيفر، وتجهيز صور البورد، ومتابعة حالة الاشتراكات الرسمية. الفحص المتقدم يتطلب تطبيقاً مساعداً أو بروتوكولاً معتمداً للجهاز.</p>
+<div class="actions"><a class="btn" href="./repair-center.html">فتح مركز الصيانة الحالي</a><span class="tag">الهواتف والرسيفرات</span><span class="tag">العربية • English</span></div>
+</header>
+
+<section class="card">
+<h2>1. ابدأ الفحص</h2>
+<p class="muted">اختر نوع الجهاز، ثم اضغط زر الفحص. سيعرض المتصفح إمكانات الاتصال المتاحة فقط؛ لا يعني اختيار الجهاز اكتمال التشخيص.</p>
+<div class="grid">
+<div class="tile"><div class="big-icon">📱</div><h3>هاتف ذكي</h3><p class="muted">معلومات النظام والاتصال، مع إمكانية استخدام ADB عبر أداة كمبيوتر مصرح بها.</p><button class="btn" id="phoneCheck">فحص توافق الهاتف</button><div id="phoneStatus" class="status" aria-live="polite">لم يبدأ الفحص.</div></div>
+<div class="tile"><div class="big-icon">📡</div><h3>رسيفر / جهاز استقبال</h3><p class="muted">محاولة التعرف على USB أو منفذ Serial عند دعم المتصفح والجهاز.</p><div class="actions"><button class="btn" id="usbCheck">اختيار USB</button><button class="btn secondary" id="serialCheck">اختيار Serial</button></div><div id="receiverStatus" class="status" aria-live="polite">لم يتم اختيار جهاز.</div></div>
+</div>
+<div class="notice">تنبيه: المتصفح لا يستطيع قراءة كل بيانات الهاتف أو الرسيفر تلقائياً. قد يلزم كمبيوتر، تعريف USB، ADB، كابل خدمة أو برنامج الشركة. لا يتم تنفيذ تفليش أو تغيير إعدادات حساسة تلقائياً.</div>
+</section>
+
+<section class="card">
+<h2>2. تحليل صورة اللوحة الإلكترونية</h2>
+<p class="muted">ارفع صورة واضحة للبورد أو المكوّن. هذه النسخة تجهّز الصورة للمعاينة فقط؛ نتيجة تحليل الذكاء الاصطناعي ستظهر بعد ربط خدمة تحليل فعلية ومراجعة الفني.</p>
+<label for="boardImage">اختيار صورة اللوحة</label><input id="boardImage" type="file" accept="image/*">
+<img id="boardPreview" class="preview" alt="معاينة صورة اللوحة الإلكترونية">
+<div id="imageStatus" class="status" aria-live="polite">لم يتم اختيار صورة.</div>
+</section>
+
+<section class="card">
+<h2>3. قائمة الفحص الأولي</h2>
+<p class="muted">ضع علامة على الاختبارات التي أجراها الفني فعلياً. لا تُحوّل هذه القائمة إلى تشخيص تلقائي غير مؤكد.</p>
+<div class="grid">
+<div class="tile"><label><input type="checkbox" class="test" style="width:auto"> فحص الكابل ومصدر الطاقة</label><label><input type="checkbox" class="test" style="width:auto"> فحص المنافذ والتوصيلات</label><label><input type="checkbox" class="test" style="width:auto"> توثيق موديل الجهاز ورقم اللوحة</label></div>
+<div class="tile"><label><input type="checkbox" class="test" style="width:auto"> مراجعة إصدار النظام الرسمي</label><label><input type="checkbox" class="test" style="width:auto"> قياس الجهد عند الحاجة</label><label><input type="checkbox" class="test" style="width:auto"> حفظ نسخة احتياطية قبل الإصلاح</label></div>
+</div>
+<div class="progress"><span id="progressBar"></span></div><div id="checkStatus" class="status">تم إكمال 0 من 6 اختبارات يدوياً.</div>
+</section>
+
+<section class="card">
+<h2>4. الاشتراكات والخدمات الرسمية</h2>
+<p class="muted">اعرض هنا خدمات القنوات والتطبيقات المتوافقة مع جهازك. الشراء والتفعيل لا يتمان من هذه النسخة؛ يجب ربط مزود مرخّص واتفاقية تفعيل موثقة.</p>
+<div class="grid"><div class="tile"><h3>قنوات وتطبيقات</h3><p>اختر مزود الخدمة الرسمي وتحقق من توافق الجهاز والمنطقة وشروط الاستخدام.</p><a class="btn secondary" href="./repair-center.html#paidServers">إدارة بيانات الاشتراك محلياً</a></div><div class="tile"><h3>حالة الربط</h3><p class="muted">تكامل مزودي الاشتراك والدفع: غير مفعّل في هذه النسخة.</p><span class="tag">يتطلب اتفاق مزود</span></div></div>
+</section>
+
+<section class="card">
+<h2>5. MyMusic Smart Pay</h2>
+<p class="muted">التهيئة المستقبلية للدفع بالمحافظ الإلكترونية وفوري والبطاقات، وفق مزود الدفع وأهلية حساب التاجر.</p>
+<div class="grid"><div class="tile"><strong>المحافظ الإلكترونية</strong><p class="muted">تتطلب ربطاً مع مزود معتمد والتحقق الخادمي من الدفع.</p></div><div class="tile"><strong>فوري والبطاقات</strong><p class="muted">تتطلب حساب تاجر ومفاتيح سرية محفوظة على الخادم وWebhook موثق.</p></div></div>
+<div class="status warn">الدفع غير متاح حالياً. لا تدخل بيانات بطاقة أو رقم PIN هنا، ولا تعتبر صورة إيصال تأكيداً للدفع.</div>
+</section>
+
+<section class="card">
+<h2>6. الخطوات التالية للتشغيل الكامل</h2>
+<ol class="steps"><li>تطبيق MyMusic Device Bridge موقّع للهواتف أو الكمبيوتر.</li><li>بروتوكولات تشخيص قراءة فقط لكل موديل مدعوم، بعد اختبارات فعلية.</li><li>خدمة AI لتحليل الصور مع درجة ثقة ومراجعة فني.</li><li>قاعدة بيانات موديلات وأعطال موثقة ومحدّثة.</li><li>تكامل رسمي مع مزودي الاشتراك والدفع، واختبار Webhooks قبل تفعيل البيع.</li></ol>
+</section>
+<footer class="footer">MyMusic AI Tech Lab • جزء من منصة MyMusic المستقلة</footer>
+</main>
+<script>
+(function(){
+"use strict";
+const phone=document.getElementById("phoneStatus");
+document.getElementById("phoneCheck").addEventListener("click",function(){
+const ua=navigator.userAgent||"غير معروف";
+const secure=window.isSecureContext;
+phone.textContent="تم فحص بيئة المتصفح فقط.\nالمتصفح: "+ua+"\nاتصال HTTPS آمن: "+(secure?"نعم":"لا")+"\nتشخيص الهاردوير والبطارية والتخزين وقراءة Android التفصيلية غير متاحة من صفحة ويب وحدها. استخدم تطبيق Bridge أو ADB الرسمي على كمبيوتر بعد موافقتك.";
+phone.className="status warn";
+});
+const receiver=document.getElementById("receiverStatus");
+document.getElementById("usbCheck").addEventListener("click",async function(){
+if(!("usb" in navigator)){receiver.textContent="WebUSB غير مدعوم في هذا المتصفح أو الجهاز. جرّب Chrome/Edge على كمبيوتر يدعم USB.";receiver.className="status warn";return;}
+try{const d=await navigator.usb.requestDevice({filters:[]});receiver.textContent="تم اختيار جهاز USB: "+(d.productName||"اسم غير متاح")+"\nالشركة: "+(d.manufacturerName||"غير متاحة")+"\nهذا تعريف للجهاز المختار فقط، وليس اتصالاً ببروتوكول الصيانة أو قراءة بياناته.";receiver.className="status ok";}catch(e){receiver.textContent=e.name==="NotFoundError"?"لم يتم اختيار جهاز.":"تعذر اختيار الجهاز: "+e.message;receiver.className="status warn";}
+});
+document.getElementById("serialCheck").addEventListener("click",async function(){
+if(!("serial" in navigator)){receiver.textContent="Web Serial غير مدعوم هنا. استخدم Chrome/Edge على كمبيوتر متوافق.";receiver.className="status warn";return;}
+try{const p=await navigator.serial.requestPort();const i=p.getInfo();receiver.textContent="تم اختيار منفذ Serial.\nVendor ID: "+(i.usbVendorId||"غير متاح")+"\nProduct ID: "+(i.usbProductId||"غير متاح")+"\nلم يتم فتح المنفذ أو إرسال أوامر؛ يلزم بروتوكول موثق للموديل.";receiver.className="status ok";}catch(e){receiver.textContent=e.name==="NotFoundError"?"لم يتم اختيار منفذ.":"تعذر اختيار المنفذ: "+e.message;receiver.className="status warn";}
+});
+document.getElementById("boardImage").addEventListener("change",function(e){
+const f=e.target.files&&e.target.files[0],img=document.getElementById("boardPreview"),out=document.getElementById("imageStatus");
+if(!f){img.style.display="none";out.textContent="لم يتم اختيار صورة.";return;}
+if(!f.type.startsWith("image/")){out.textContent="الملف المختار ليس صورة.";return;}
+if(f.size>12*1024*1024){out.textContent="حجم الصورة أكبر من 12 ميجابايت. اختر صورة أصغر.";return;}
+const u=URL.createObjectURL(f);img.src=u;img.style.display="block";out.textContent="تم تحميل الصورة للمعاينة المحلية: "+f.name+" ("+Math.round(f.size/1024)+" KB). لم تُرسل إلى خادم ولم يُنفذ تحليل AI بعد.";
+});
+const tests=[...document.querySelectorAll(".test")];
+tests.forEach(x=>x.addEventListener("change",function(){const n=tests.filter(t=>t.checked).length;document.getElementById("progressBar").style.width=(n/tests.length*100)+"%";document.getElementById("checkStatus").textContent="تم إكمال "+n+" من "+tests.length+" اختبارات يدوياً.";}));
+})();
+</script>
+</body></html>
