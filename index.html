@@ -813,6 +813,46 @@ a,.status-msg{color:#ddd}
         <p class="mc-muted">يمكنك اختيار لغة الواجهة وترجمة النصوص الظاهرة بمساعدة الذكاء الاصطناعي.</p>
         <button class="mc-action" id="mcCheckServices" type="button">فحص خدمات الموقع</button>
         <div id="mcServicesStatus" class="mc-muted" role="status" aria-live="polite">يمكنك فحص إعدادات Gemini وVEVO وMeta دون عرض أي مفاتيح سرية.</div>
+        <div id="mmIntegrationsHub" class="mm-integrations-hub">
+          <h4>المواقع والربط · مركز تحكم الذكاء الاصطناعي</h4>
+          <p class="mc-muted">اربط خدماتك الرسمية، واجعل الذكاء الاصطناعي يجهز سير العمل والتصميم والنشر. لا تُنفذ عمليات خارجية حساسة إلا بعد موافقتك.</p>
+          <div class="mm-ih-tabs" role="tablist" aria-label="نوع الربط">
+            <button type="button" class="active" data-ih-tab="offline">بدون إنترنت</button>
+            <button type="button" data-ih-tab="online">بالإنترنت</button>
+          </div>
+          <section class="mm-ih-pane active" data-ih-pane="offline">
+            <div class="mm-ih-grid">
+              <article class="mm-ih-card"><strong>ملفات ومشاريع محلية</strong><p>تجهيز أفكار التطبيقات، حفظ وصف المشروع والمهام على هذا الجهاز.</p><span class="mm-ih-state">يعمل محلياً</span></article>
+              <article class="mm-ih-card"><strong>مسودات التصميم</strong><p>كتابة مواصفات الواجهة والمحتوى وخطة التطوير دون اتصال.</p><span class="mm-ih-state">يعمل محلياً</span></article>
+              <article class="mm-ih-card"><strong>قائمة انتظار المهام</strong><p>احفظ أوامر الربط والنشر والتسويق لتجهيزها عند عودة الإنترنت.</p><span class="mm-ih-state">حفظ على الجهاز</span></article>
+            </div>
+            <label for="mmOfflineTask">مهمة تريد تجهيزها دون إنترنت</label>
+            <textarea id="mmOfflineTask" rows="3" placeholder="مثال: جهز حملة إطلاق لموقعي، واربط Telegram وWhatsApp عند الاتصال..."></textarea>
+            <button type="button" class="mc-action" id="mmSaveOfflineTask">حفظ المهمة محلياً</button>
+            <div id="mmOfflineQueue" class="mm-ih-queue" aria-live="polite">لا توجد مهام محفوظة بعد.</div>
+          </section>
+          <section class="mm-ih-pane" data-ih-pane="online">
+            <div class="mm-ih-grid">
+              <article class="mm-ih-card"><strong>GitHub</strong><p>المستودعات، الملفات، الإصدارات ومراجعة التعديلات.</p><button type="button" data-ih-connect="github">ربط GitHub</button><span class="mm-ih-state">تسجيل رسمي OAuth</span></article>
+              <article class="mm-ih-card"><strong>GitLab</strong><p>المشاريع، المستودعات وسير التطوير.</p><button type="button" data-ih-connect="gitlab">ربط GitLab</button><span class="mm-ih-state">تسجيل رسمي OAuth</span></article>
+              <article class="mm-ih-card"><strong>Cloudflare</strong><p>النشر والاستضافة والنطاقات وإعدادات Pages عبر API آمن.</p><button type="button" data-ih-config="cloudflare">إعداد الربط</button><span class="mm-ih-state">يحتاج API Token سرياً على الخادم</span></article>
+              <article class="mm-ih-card"><strong>WhatsApp Business</strong><p>رسائل العملاء والحملات المصرح بها باستخدام WhatsApp Business Platform.</p><button type="button" data-ih-connect="meta">ربط WhatsApp / Meta</button><span class="mm-ih-state">يتطلب تطبيق Meta وموافقة الصلاحيات</span></article>
+              <article class="mm-ih-card"><strong>Telegram</strong><p>قنوات الدعاية وروابط التحميل والرسائل عبر بوت تملكه.</p><button type="button" data-ih-config="telegram">إعداد بوت Telegram</button><span class="mm-ih-state">يتطلب Bot Token محفوظاً كسِر على الخادم</span></article>
+              <article class="mm-ih-card"><strong>Facebook وInstagram</strong><p>إدارة صفحاتك ومحتوى التسويق والنشر وفق صلاحيات Meta.</p><button type="button" data-ih-connect="meta">ربط حساب Meta</button><span class="mm-ih-state">تسجيل رسمي وصلاحيات معتمدة</span></article>
+              <article class="mm-ih-card"><strong>YouTube</strong><p>إدارة القناة ومحتوى الفيديو بعد ربط حساب Google الرسمي.</p><button type="button" data-ih-config="youtube">إعداد الربط</button><span class="mm-ih-state">يحتاج OAuth وصلاحيات القناة</span></article>
+              <article class="mm-ih-card"><strong>Google Drive</strong><p>حفظ ملفات المشاريع والتصاميم والنسخ الاحتياطية.</p><button type="button" data-ih-config="drive">إعداد الربط</button><span class="mm-ih-state">يحتاج Google OAuth</span></article>
+            </div>
+            <div class="mm-ih-consent"><label><input id="mmApprovalRequired" type="checkbox" checked> اطلب موافقتي قبل إرسال رسالة أو نشر إعلان أو تعديل/نشر موقع</label></div>
+            <div class="mm-ih-builder">
+              <h5>اطلب من الذكاء الاصطناعي تنفيذ سير عمل</h5>
+              <textarea id="mmWorkflowPrompt" rows="4" placeholder="مثال: صمم إعلاناً لموقعي، جهز نسخة لفيسبوك وأخرى لتيليجرام، واكتب رسالة واتساب للعملاء..."></textarea>
+              <button type="button" class="mc-action" id="mmBuildWorkflow">حلّل المهمة وجهّز خطة التنفيذ</button>
+              <div id="mmWorkflowStatus" class="mc-muted" role="status" aria-live="polite"></div>
+              <pre id="mmWorkflowPlan" class="mm-ih-plan" aria-live="polite">ستظهر هنا خطة الذكاء الاصطناعي والخدمات المطلوبة. لن يتم إرسال أو نشر أي شيء تلقائياً.</pre>
+            </div>
+          </section>
+          <div id="mmIhNotice" class="mc-muted" role="status" aria-live="polite"></div>
+        </div>
       </section>
       <section class="mc-section" data-mc-section="plan"><h3>خطة الاشتراك</h3>
         <div class="mc-plan"><strong>Free — مجانية</strong><p class="mc-muted">الخطة الحالية. استخدم الميزات المتاحة وفق حدود الموقع.</p></div>
@@ -3636,5 +3676,39 @@ a,.info-box h4,.workshop-tile strong,.workshop-chip,.status-msg{color:#fff!impor
 (function(){const p=document.getElementById('myToolsPanel');if(!p)return;document.querySelectorAll('#myToolsPanel a[target="_blank"]').forEach(a=>{a.removeAttribute('target');});})();
 </script>
   <script src="/auth-ui.js" defer></script>
+<style id="mm-integrations-hub-style">
+.mm-integrations-hub{margin-top:16px;padding:12px;border:1px solid #39475d;border-radius:12px;background:#091426;color:#fff}
+.mm-integrations-hub h4,.mm-integrations-hub h5{margin:4px 0 9px;color:#fff}
+.mm-ih-tabs{display:flex;gap:7px;margin:12px 0}
+.mm-ih-tabs button,.mm-ih-card button{border:1px solid #40516c;background:#14233a;color:#fff;border-radius:8px;padding:8px 11px;cursor:pointer}
+.mm-ih-tabs button.active{background:#263d60;border-color:#9bb9e7}
+.mm-ih-pane{display:none}.mm-ih-pane.active{display:block}
+.mm-ih-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mm-ih-card{border:1px solid #34445c;background:#101e32;border-radius:9px;padding:10px;min-width:0}
+.mm-ih-card strong{display:block}.mm-ih-card p{font-size:.8rem;color:#c3cede;line-height:1.55;min-height:48px}
+.mm-ih-card button{font-size:.78rem;padding:6px 9px}
+.mm-ih-state{display:block;font-size:.7rem;color:#a9bfdc;margin-top:7px}
+.mm-integrations-hub textarea{width:100%;box-sizing:border-box;background:#07101e;color:#fff;border:1px solid #455875;border-radius:8px;padding:9px;margin:7px 0;resize:vertical}
+.mm-ih-queue,.mm-ih-plan{white-space:pre-wrap;overflow-wrap:anywhere;background:#07101e;color:#dbe7f8;border:1px solid #34445c;border-radius:8px;padding:10px;font-size:.8rem;max-height:230px;overflow:auto}
+.mm-ih-consent{margin:12px 0;padding:9px;background:#14233a;border-radius:8px;font-size:.82rem}
+.mm-ih-consent input{width:auto!important}
+.mm-ih-builder{margin-top:14px;padding-top:12px;border-top:1px solid #34445c}
+@media(max-width:520px){.mm-ih-grid{grid-template-columns:1fr}.mm-ih-card p{min-height:0}}
+</style>
+<script id="mm-integrations-hub-runtime">
+(function(){
+ 'use strict';
+ var root=document.getElementById('mmIntegrationsHub');if(!root||root.dataset.ready)return;root.dataset.ready='1';
+ var queueKey='mymusic.integration.offline.queue.v1';
+ function readQueue(){try{return JSON.parse(localStorage.getItem(queueKey)||'[]')}catch(e){return[]}}
+ function renderQueue(){var box=document.getElementById('mmOfflineQueue'),items=readQueue();box.textContent=items.length?items.map(function(x,i){return (i+1)+'. '+x.text+' — '+x.time}).join('\n'):'لا توجد مهام محفوظة بعد.'}
+ root.querySelectorAll('[data-ih-tab]').forEach(function(btn){btn.addEventListener('click',function(){var tab=btn.dataset.ihTab;root.querySelectorAll('[data-ih-tab]').forEach(function(x){x.classList.toggle('active',x===btn)});root.querySelectorAll('[data-ih-pane]').forEach(function(x){x.classList.toggle('active',x.dataset.ihPane===tab)})})});
+ document.getElementById('mmSaveOfflineTask').addEventListener('click',function(){var input=document.getElementById('mmOfflineTask'),text=input.value.trim();if(!text){document.getElementById('mmIhNotice').textContent='اكتب المهمة أولاً.';return}var items=readQueue();items.unshift({text:text,time:new Date().toLocaleString()});try{localStorage.setItem(queueKey,JSON.stringify(items.slice(0,100)));input.value='';renderQueue();document.getElementById('mmIhNotice').textContent='تم حفظ المهمة على هذا الجهاز.'}catch(e){document.getElementById('mmIhNotice').textContent='تعذر الحفظ المحلي؛ مساحة التخزين قد تكون ممتلئة.'}});
+ renderQueue();
+ root.querySelectorAll('[data-ih-connect]').forEach(function(btn){btn.addEventListener('click',function(){var p=btn.dataset.ihConnect;if(p==='github'||p==='gitlab'){location.href='/api/auth?provider='+p+'&action=start';return}if(p==='meta'){location.href='/api/meta-connect';return}})});
+ root.querySelectorAll('[data-ih-config]').forEach(function(btn){btn.addEventListener('click',function(){var p=btn.dataset.ihConfig,urls={cloudflare:'https://dash.cloudflare.com/profile/api-tokens',telegram:'https://t.me/BotFather',youtube:'https://console.cloud.google.com/apis/credentials',drive:'https://console.cloud.google.com/apis/credentials'};var labels={cloudflare:'أنشئ API Token بصلاحيات محدودة، ثم احفظه في Cloudflare Pages كمتغير سري باسم CLOUDFLARE_API_TOKEN. لا تلصق الرمز هنا.',telegram:'أنشئ بوت عبر BotFather، ثم احفظ Bot Token كمتغير سري TELEGRAM_BOT_TOKEN في Cloudflare. لا تضعه في المتصفح.',youtube:'أنشئ OAuth Client في Google Cloud وفعّل YouTube Data API. يلزم تنفيذ نقطة OAuth آمنة قبل اعتبار الحساب متصلاً.',drive:'أنشئ OAuth Client في Google Cloud وفعّل Google Drive API. يلزم تنفيذ نقطة OAuth آمنة قبل اعتبار الحساب متصلاً.'};document.getElementById('mmIhNotice').textContent=labels[p];if(urls[p])window.open(urls[p],'_blank','noopener,noreferrer')})});
+ document.getElementById('mmBuildWorkflow').addEventListener('click',async function(){var prompt=document.getElementById('mmWorkflowPrompt').value.trim(),status=document.getElementById('mmWorkflowStatus'),out=document.getElementById('mmWorkflowPlan'),btn=this;if(!prompt){status.textContent='اكتب وصف المهمة أولاً.';return}btn.disabled=true;status.textContent='الذكاء الاصطناعي يحلل طلبك ويجهز خطوات التنفيذ...';out.textContent='';try{var instruction='أنت مخطط تنفيذ داخل منصة MyMusic AI. حوّل طلب المستخدم إلى خطة عملية منظمة. حدد الخدمات والتوصيلات المطلوبة، الملفات أو التصاميم اللازمة، الصلاحيات والموافقات، والخطوات التي يمكن تنفيذها الآن مقابل ما يحتاج ربطاً رسمياً. لا تدّع تنفيذ أي إجراء خارجي ولا تخترع صلاحيات أو اتصالات. أظهر بوضوح أن الإرسال والنشر وتعديل الإنتاج يتطلب موافقة المستخدم.\n\nطلب المستخدم:\n'+prompt+'\n\nحالة الربط: GitHub وGitLab عبر OAuth في الموقع؛ Meta يتطلب إعداد تطبيق Meta وKV؛ Cloudflare وTelegram وGoogle يحتاجون إعداد أسرار خادم وتكامل OAuth/API منفصل.';var r=await fetch('/api/gemini',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:instruction,maxOutputTokens:1800})});var d=await r.json().catch(function(){return{}});if(!r.ok||!d.text)throw new Error(d.error||'تعذر الوصول إلى خدمة الذكاء الاصطناعي.');out.textContent=d.text;status.textContent='اكتملت الخطة. هذه خطة مقترحة وليست تنفيذاً أو نشراً فعلياً.'}catch(e){status.textContent='تعذر إعداد الخطة: '+e.message}finally{btn.disabled=false}});
+})();
+</script>
 </body>
   </html>
