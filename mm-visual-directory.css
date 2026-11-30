@@ -48,3 +48,6 @@
 #mmVisualDirectory button,#mmvdModal button{font-size:.67rem;padding:6px 7px}
 #mmVisualDirectory .mmvd-card img{aspect-ratio:4/3}
 }
+
+/* Brand marks alongside editorial gallery imagery */
+#mmVisualDirectory .mmvd-card img.mmvd-logo{display:inline-block;width:30px;height:30px;aspect-ratio:1;object-fit:contain;padding:3px;margin:0 0 7px;background:#fff;border:1px solid #65172b;border-radius:7px}
