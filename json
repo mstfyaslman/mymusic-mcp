@@ -1,0 +1,15 @@
+{
+  "id": "paymob",
+  "enabled": true,
+  "countries": ["EG"],
+  "methods": ["card", "wallet", "kiosk"],
+  "mode": "sandbox|live",
+  "webhook": "/api/webhooks/paymob"
+}{
+  "id": "paymob",
+  "enabled": true,
+  "countries": ["EG"],
+  "methods": ["card", "wallet", "kiosk"],
+  "mode": "sandbox|live",
+  "webhook": "/api/webhooks/paymob"
+}
