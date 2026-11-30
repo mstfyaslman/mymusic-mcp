@@ -3350,7 +3350,6 @@ document.getElementById('myLearningCopy').addEventListener('click',async()=>{try
  render();
  if(entries.length){active=(entries.find(x=>!x.closed)||{}).id||null;render();info("تمت استعادة "+entries.length+" موقعاً محفوظاً. قد تحتاج بعض المواقع إلى تسجيل الدخول أو إعادة التحميل.");}
  // PWA shell caching: this does not make third-party websites available offline.
- if("serviceWorker" in navigator && location.protocol==="https:"){navigator.serviceWorker.register("/service-worker.js").catch(()=>{});}
 })();
 </script>
 
