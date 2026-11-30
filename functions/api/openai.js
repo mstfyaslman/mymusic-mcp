@@ -17,9 +17,18 @@ const INSTRUCTIONS = [
 
 export async function onRequest(context) {
   const { request, env } = context;
+  if (request.method === "GET") {
+    const configured = Boolean(env.OPENAI_API_KEY);
+    return new Response(JSON.stringify({
+      service: "MyMusic ChatGPT device assistant",
+      configured,
+      model: env.OPENAI_MODEL || "gpt-6.2-astra",
+      message: configured ? "OpenAI API key is configured on the server." : "OPENAI_API_KEY is missing from server secrets."
+    }), { status: 200, headers: JSON_HEADERS });
+  }
   if (request.method !== "POST") {
     return new Response(JSON.stringify({ error: "Method not allowed" }), {
-      status: 405, headers: { ...JSON_HEADERS, "Allow": "POST" }
+      status: 405, headers: { ...JSON_HEADERS, "Allow": "GET, POST" }
     });
   }
   if (!env.OPENAI_API_KEY) {
