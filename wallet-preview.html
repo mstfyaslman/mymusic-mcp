@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#080a10;--panel:#101522;--panel2:#151d2d;--line:#273149;--text:#f5f6fa;--muted:#a8b0c1;--red:#9e1834;--red2:#d12b4b;--blue:#243e68;--green:#4ac28b;--gold:#e5c36a;--radius:20px}
+:root{--bg:#080a10;--panel:#101522;--panel2:#151d2d;--line:#273149;--text:#f5f6fa;--muted:#a8b0c1;--red:#9e1834;--red2:#d12b4b;--blue:#243e68;--green:#4ac28b;--radius:20px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 82% -10%,#20243a 0,transparent 38%),var(--bg);color:var(--text);font-family:Cairo,system-ui,sans-serif;line-height:1.7}
 button,a{font:inherit}a{color:inherit;text-decoration:none}.shell{width:min(1240px,94%);margin:auto}
 .top{position:sticky;top:0;z-index:10;background:#090c14ed;backdrop-filter:blur(14px);border-bottom:1px solid #252d40}.topin{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px}.mark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#1d3155,#101827);border:1px solid #3b4b6b;color:#fff;font-size:30px;line-height:1}.brand small{display:block;font-size:10px;color:var(--muted);font-weight:500;margin-top:-5px}.links{display:flex;gap:8px;flex-wrap:wrap}.links a{padding:8px 12px;border-radius:12px;color:#c1c8d6;font-size:12px}.links a:hover{background:#20283a;color:white}.user{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;background:#161d2b}
@@ -30,7 +30,7 @@ button,a{font:inherit}a{color:inherit;text-decoration:none}.shell{width:min(1240
 <body>
 <header class="top"><div class="shell topin">
 <a class="brand" href="#home"><span class="mark">∞</span><span>Meta Wallet<small>تصور مقترح لمنظومة دفع وتسوق</small></span></a>
-<nav class="links"><a href="#wallet">المحفظة</a><a href="#shopping">التسوق</a><a href="#marketing">التسويق</a><a href="#security">الثقة والأمان</a></nav>
+<nav class="links"><a href="#wallet">المحفظة</a><a href="#shopping">التسوق</a><a href="#marketing">التسويق</a><a href="#joint-model">الشراكة</a><a href="#journey">طريقة الاستخدام</a><a href="#security">الأمان</a></nav>
 <div class="user" aria-label="حساب تجريبي">👤</div>
 </div></header>
 <main class="shell" id="home">
@@ -80,7 +80,35 @@ button,a{font:inherit}a{color:inherit;text-decoration:none}.shell{width:min(1240
 <div class="panel step"><div class="num">٣</div><b>الشركاء والمنصة</b><p>إيرادات محتملة من خدمات مرخصة ورسوم معلنة وخدمات تجارية وإعلانية بعقود واضحة.</p></div>
 </div>
 </section>
-<section class="section" id="security">
+
+<section class="section" id="joint-model">
+<div class="heading"><div><h2>كيف يعمل نموذج الشراكة المشتركة؟</h2><p>تقسيم واضح للمسؤوليات قبل بدء أي خدمة فعلية</p></div><span class="demo">Joint operating model</span></div>
+<div class="steps">
+<div class="panel step"><div class="num">١</div><b>مالك المنصة</b><p>يدير المنتج الرقمي وتجربة المستخدم والمتجر ولوحة التجار وخدمة العملاء غير المالية، وفق عقد يحدد الملكية والمسؤوليات.</p></div>
+<div class="panel step"><div class="num">٢</div><b>البنك / مقدم الدفع المرخص</b><p>يتولى التحقق المالي، وتنفيذ عمليات الدفع والتسوية والاسترداد والامتثال، ويستضيف صفحة الدفع أو يستخدم ترميزًا آمنًا للبطاقات.</p></div>
+<div class="panel step"><div class="num">٣</div><b>الشريك التقني والتسويقي</b><p>يوفر التكاملات والخدمات الإعلانية المتفق عليها فقط بعد موافقة مكتوبة وتفعيل واجهات الربط الرسمية.</p></div>
+</div>
+<div class="panel" style="margin-top:12px">
+<b>مبدأ أساسي لتجربة الدفع</b>
+<p class="muted" style="font-size:11px;margin-bottom:0">بيانات البطاقة تدخل مباشرة لدى مزود الدفع المرخص أو عبر صفحة دفع مستضافة منه. لا ينبغي أن تمر بيانات البطاقة الخام بخوادم المنصة أو تظهر لمالكها. يحدد التدقيق الأمني والعقد حدود البيانات التي يمكن للمنصة رؤيتها، مثل حالة العملية ورقم مرجعي ورصيد مستحق للتاجر.</p>
+</div>
+</section>
+<section class="section" id="journey">
+<div class="heading"><div><h2>رحلة الاستخدام من الهاتف والكمبيوتر</h2><p>حساب واحد وتجربة متسقة على الويب والهاتف</p></div><span class="demo">Both: Web + Mobile</span></div>
+<div class="marketing">
+<div class="panel"><div class="eyebrow">العميل</div><h3>ابدأ من أي جهاز وأكمل على جهاز آخر</h3><p class="muted" style="font-size:11px">١) إنشاء حساب والتحقق من الهوية حسب متطلبات الشريك المالي.<br>٢) ربط وسيلة دفع أو حساب لدى الشريك.<br>٣) تصفح المتاجر وإضافة المنتجات للسلة.<br>٤) مراجعة السعر والرسوم وسياسة الاسترجاع.<br>٥) الانتقال إلى صفحة الدفع الآمنة لدى المزود.<br>٦) استلام تأكيد الطلب والإيصال ومتابعة الشحنة.</p></div>
+<div class="panel"><div class="eyebrow">التاجر</div><h3>إدارة المتجر والحملات من لوحة واحدة</h3><p class="muted" style="font-size:11px">١) تسجيل النشاط والتحقق من بياناته.<br>٢) إضافة المنتجات والأسعار والمخزون.<br>٣) استقبال الطلبات وتحديث حالتها.<br>٤) اختيار حملة وميزانية ومدة وجمهور وفق سياسات المنصة.<br>٥) مراجعة النتائج والتسويات المالية لدى الشريك المرخص.</p></div>
+</div>
+</section>
+<section class="section" id="checkout">
+<div class="heading"><div><h2>شكل الدفع عند إتمام الشراء</h2><p>خطوات واضحة قبل اعتماد العملية — واجهة توضيحية فقط</p></div></div>
+<div class="steps">
+<div class="panel step"><div class="num">١</div><b>مراجعة الطلب</b><p>قيمة المنتجات، التوصيل، الضرائب والرسوم إن وجدت، واسم التاجر.</p></div>
+<div class="panel step"><div class="num">٢</div><b>الدفع لدى المزود</b><p>تحويل آمن إلى صفحة الشريك المرخص لإدخال بيانات الدفع والتحقق الإضافي عند الحاجة.</p></div>
+<div class="panel step"><div class="num">٣</div><b>تأكيد وتسوية</b><p>تعود للمنصة نتيجة العملية ورقمها المرجعي، ثم تتم التسوية للتاجر حسب اتفاق الشريك.</p></div>
+</div>
+</section>
+\n<section class="section" id="security">
 <div class="heading"><div><h2>الثقة والأمان من البداية</h2><p>التصميم يوضح المبادئ المطلوبة ولا يدّعي اعتمادًا لم يتم الحصول عليه</p></div></div>
 <div class="grid">
 <div class="panel"><b>🏦 جهة دفع مرخصة</b><p class="muted" style="font-size:10px">تنفيذ وحفظ الأموال من خلال بنك أو مقدم خدمة دفع مرخص وبعد الموافقات اللازمة.</p></div>
