@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meta Wallet - محفظة ميتا والت</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+body{background:#020a18;color:#fff;min-height:100vh}
+.top{padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.en{width:44px;height:34px;border-radius:999px;background:#0b1b38;border:1px solid #1b335d;color:#cfe0ff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.search-top{flex:1;max-width:420px;height:36px;border-radius:999px;background:#0b1b38;border:1px solid #1b335d;display:flex;align-items:center;padding:0 16px;color:#5b7ab0;font-size:13px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:24px}
+.logo span:nth-child(1){color:#2b8aff}
+.logo span:nth-child(2){color:#ff3a8c}
+.logo-m{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#2b8aff,#b24cff);display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:20px}
+.hero{padding:18px 22px 0 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.hero-right{text-align:right;flex:1}
+.hero-right h1{font-size:52px;font-weight:900;line-height:1.1}
+.hero-right h1 .w{color:#fff}
+.hero-right h1 .mb{color:#7cc4ff}
+.hero-right h1 .wt{color:#ff3a9e}
+.hero-right h2{font-size:30px;color:#7ec8ff;font-weight:700;margin-top:4px}
+.hero-right p{color:#7f9ac0;font-size:14px;margin-top:8px}
+.btn-blue{margin-top:18px;height:48px;padding:0 6px 0 22px;border-radius:999px;background:linear-gradient(90deg,#0a74ff,#0a84ff);border:none;color:#fff;font-weight:800;font-size:16px;display:inline-flex;align-items:center;gap:12px;cursor:pointer;box-shadow:0 0 24px rgba(10,116,255,.45)}
+.btn-blue i{width:32px;height:32px;border-radius:999px;background:#0b1b38;display:flex;align-items:center;justify-content:center;font-style:normal}
+.wallet-wrap{position:relative;width:380px;height:240px;flex-shrink:0}
+.orbit{position:absolute;left:10px;top:10px;width:340px;height:200px;border-radius:50%;border:1px solid rgba(43,138,255,.35);box-shadow:0 0 60px rgba(43,138,255,.35), inset 0 0 40px rgba(178,76,255,.18)}
+.orbit:after{content:'';position:absolute;right:-10px;top:20px;width:140px;height:140px;border-radius:50%;border:1px solid rgba(255,58,156,.35);filter:blur(.2px)}
+.icon-fb{position:absolute;left:18px;top:0;width:56px;height:56px;border-radius:999px;background:#1877F2;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:34px;box-shadow:0 10px 30px rgba(0,0,0,.5);z-index:3}
+.icon-ig{position:absolute;left:102px;top:14px;width:48px;height:48px;border-radius:14px;background:radial-gradient(circle at 30% 110%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%);display:flex;align-items:center;justify-content:center;z-index:3;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.icon-wa{position:absolute;left:168px;top:6px;width:48px;height:48px;border-radius:999px;background:#25D366;display:flex;align-items:center;justify-content:center;z-index:3;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.wallet-base{position:absolute;left:30px;top:70px;width:300px;height:160px;border-radius:22px;background:#0d2a68;transform:rotate(10deg);opacity:.7}
+.wallet-main{position:absolute;left:18px;top:56px;width:300px;height:160px;border-radius:22px;background:linear-gradient(135deg,#0a3fbf 0%,#1363ff 55%,#0a2a8a 100%);transform:rotate(-6deg);box-shadow:0 20px 60px rgba(19,99,255,.55);display:flex;align-items:center;justify-content:center;z-index:2}
+.wallet-main span{font-size:84px;font-weight:900;color:#cfe0ff;opacity:.95}
+.tabs{padding:20px 22px 0 22px;display:flex;gap:8px;flex-wrap:wrap}
+.tab{height:38px;padding:0 18px;border-radius:999px;background:#0b1b38;border:1px solid #1b335d;color:#8aa3c8;font-size:13px;font-weight:600;cursor:pointer}
+.tab.active{background:linear-gradient(90deg,#0a74ff,#1a8cff);border-color:#1a8cff;color:#fff;font-weight:800;box-shadow:0 0 18px rgba(10,116,255,.5)}
+.row2{padding:12px 22px 0 22px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.curr{height:40px;border-radius:999px;background:#0b1b38;border:1px solid #1b335d;display:flex;align-items:center;padding:3px;gap:3px}
+.curr button{height:32px;padding:0 16px;border-radius:999px;border:none;background:transparent;color:#7f9ac0;font-size:13px;font-weight:700;cursor:pointer}
+.curr button.active{background:#0a74ff;color:#fff}
+.search-big{flex:1;height:42px;border-radius:999px;background:#0b1b38;border:1px solid #1b335d;display:flex;align-items:center;padding:0 16px;gap:10px;color:#5b7ab0}
+.search-big input{flex:1;background:transparent;border:none;outline:none;color:#cfe0ff;font-size:13px}
+.welcome{margin:14px 22px 0 22px;height:48px;border-radius:999px;background:#0b1b38;border:1px solid #1b335d;display:flex;align-items:center;justify-content:center;gap:24px;color:#8aa3c8;font-size:14px}
+.welcome b{color:#7ec8ff;font-weight:700;display:flex;align-items:center;gap:6px}
+.pay-box{margin:14px 22px 0 22px;border-radius:18px;background:#0b1b38;border:1px solid #1b335d;padding:14px}
+.pay-head{display:flex;align-items:center;justify-content:flex-end;gap:8px;font-weight:800;font-size:15px;margin-bottom:12px}
+.pay-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.pay-item{height:48px;border-radius:12px;background:#08132a;border:1px solid #1b335d;display:flex;align-items:center;justify-content:center;font-size:13px;color:#cfe0ff}
+.feat-title{margin:22px 22px 0 22px;display:flex;align-items:center;justify-content:center;gap:16px}
+.feat-title .line{height:2px;flex:1;max-width:200px;background:linear-gradient(90deg,transparent,#0a74ff)}
+.feat-title .line.r{transform:scaleX(-1)}
+.feat-title span{font-weight:800;font-size:16px}
+.feats{margin:14px 22px 0 22px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.feat{border-radius:16px;background:#0b1b38;border:1px solid #1b335d;padding:16px;text-align:center}
+.feat .ic{font-size:28px;color:#2b8aff;margin-bottom:8px}
+.feat b{display:block;font-size:13px}
+.feat small{display:block;color:#6e8ab3;font-size:11px;margin-top:2px}
+.banner{margin:18px 22px 0 22px;border-radius:20px;background:linear-gradient(90deg,#0b1b38,#0e2347);border:1px solid #1b335d;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.banner-left{font-size:56px;position:relative}
+.banner-left .pct{position:absolute;right:-14px;top:-6px;background:#ff3a8c;color:#fff;font-size:12px;font-weight:900;padding:4px 8px;border-radius:8px;transform:rotate(12deg)}
+.banner-right{text-align:right;flex:1}
+.banner-right h3{font-size:26px;font-weight:900}
+.banner-right h3 .pink{color:#d67cff}
+.banner-right p{color:#7f9ac0;font-size:13px;margin-top:4px}
+.banner-right button{margin-top:10px;height:38px;padding:0 18px;border-radius:999px;background:#0a74ff;border:none;color:#fff;font-weight:800;font-size:13px;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.footer{margin-top:18px;border-top:1px solid #0b1b38;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.footer .social{display:flex;gap:8px}
+.soc{width:32px;height:32px;border-radius:999px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:14px}
+@media(max-width:900px){.hero{flex-direction:column-reverse}.wallet-wrap{width:320px}.hero-right h1{font-size:38px}.pay-grid{grid-template-columns:repeat(3,1fr)}.feats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="top">
+<div class="en">EN</div>
+<div class="search-top">ابحث عن خدمة، منتج أو محتوى...</div>
+<div class="logo"><div class="logo-m">M</div><span>Meta</span><span>Wallet</span></div>
+</div>
+
+<div class="hero">
+<div class="wallet-wrap">
+<div class="orbit"></div>
+<div class="icon-fb">f</div>
+<div class="icon-ig"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none"/></svg></div>
+<div class="icon-wa"><svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M19.05 4.94A9.816 9.816 0 0012.04 2C6.58 2 2.15 6.45 2.15 11.94c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.86 9.86 0 004.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.9a9.84 9.84 0 00-2.9-6.99zm-7.01 15.2h-.01a8.17 8.17 0 01-4.16-1.14l-.3-.18-3.12.82.83-3.04-.2-.31a8.16 8.16 0 01-1.26-4.35c0-4.5 3.66-8.16 8.17-8.16 2.18 0 4.23.85 5.77 2.4a8.1 8.1 0 012.39 5.76c0 4.5-3.66 8.16-8.16 8.16zm4.48-6.12c-.24-.12-1.43-.7-1.65-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.92-1.18-.71-.63-1.19-1.41-1.33-1.65-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.41-.54-.42h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.58.18 1.1.16 1.52.1.46-.07 1.43-.58 1.63-1.15.2-.56.2-1.04.14-1.15-.06-.1-.22-.16-.46-.28z"/></svg></div>
+<div class="wallet-base"></div>
+<div class="wallet-main"><span>M</span></div>
+</div>
+<div class="hero-right">
+<h1><span class="w">محفظة</span> <span class="mb">ميتا</span> <span class="wt">والت</span></h1>
+<h2>دفع وتسوق أسهل وأسرع</h2>
+<p>تجربة آمنة • معاملات موثوقة • في كل مكان</p>
+<button class="btn-blue">ابدأ الآن <i>→</i></button>
+</div>
+</div>
+
+<div class="tabs">
+<button class="tab">المحفظة</button>
+<button class="tab active">التسوق والخدمات</button>
+<button class="tab">العروض</button>
+<button class="tab">القنوات</button>
+<button class="tab">المزيد ∨</button>
+</div>
+
+<div class="row2">
+<div class="curr"><button>USD</button><button>SAR</button><button class="active">EGP</button></div>
+<div class="search-big">🔍 <input placeholder="ابحث خدمة، منتج أو متجر..." /></div>
+</div>
+
+<div class="welcome">
+<b>👜 مرحباً بك</b><span style="width:1px;height:20px;background:#1b335d"></span><span>👤 محفظتي</span>
+</div>
+
+<div class="pay-box">
+<div class="pay-head">طرق الدفع المتاحة 💳</div>
+<div class="pay-grid">
+<div class="pay-item">🏦 تحويل بنكي</div>
+<div class="pay-item"><span style="color:#4285F4;font-weight:900">G</span>&nbsp;Pay</div>
+<div class="pay-item"> Pay</div>
+<div class="pay-item" style="color:#009cde;font-weight:800">Pay<span style="color:#fff">Pal</span></div>
+<div class="pay-item"><span style="width:18px;height:18px;border-radius:50%;background:#eb001b;display:inline-block;margin-left:-6px"></span><span style="width:18px;height:18px;border-radius:50%;background:#f79e1b;display:inline-block"></span></div>
+<div class="pay-item" style="font-style:italic;font-weight:900">VISA</div>
+</div>
+</div>
+
+<div class="feat-title"><div class="line"></div><span>مميزاتنا</span><div class="line r"></div></div>
+<div class="feats">
+<div class="feat"><div class="ic">☆</div><b>تجربة سهلة</b><small>ومريحة للجميع</small></div>
+<div class="feat"><div class="ic">🎧</div><b>دعم فني</b><small>على مدار الساعة</small></div>
+<div class="feat"><div class="ic">⚡</div><b>سرعة فائقة</b><small>في إتمام المعاملات</small></div>
+<div class="feat"><div class="ic">🛡️</div><b>أمان عالي</b><small>لحماية بياناتك</small></div>
+</div>
+
+<div class="banner">
+<div class="banner-left">🛒<div class="pct">%</div></div>
+<div style="font-size:36px">🎁 🎁</div>
+<div class="banner-right">
+<h3>تسوق بذكاء .. <span class="pink">واستمتع بالمزيد</span></h3>
+<p>عروض حصرية وخدمات مميزة بانتظارك</p>
+<button>← اكتشف العروض</button>
+</div>
+</div>
+
+<div class="footer">
+<div>مع ميتا والت .. كل احتياجاتك في مكان واحد <span style="color:#ff3a8c">♥</span></div>
+<div style="display:flex;align-items:center;gap:12px">
+<div class="logo"><span>Meta</span><span>Wallet</span></div>
+<div style="width:1px;height:20px;background:#1b335d"></div>
+<div class="social"><div class="soc" style="background:#1877F2">f</div><div class="soc" style="background:linear-gradient(45deg,#feda75,#d62976,#4f5bd5)">📷</div><div class="soc" style="background:#FF0000">▶</div></div>
+</div>
+</div>
+</body>
+</html>
