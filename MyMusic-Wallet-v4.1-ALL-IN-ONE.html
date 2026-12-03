@@ -1,13 +1,39 @@
-<!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MyMusic Wallet v4.1</title>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyMusic Wallet</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#020a18;color:#fff;font-family:Arial,sans-serif}.top{padding:20px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #10264b}.logo{font-size:24px;font-weight:900;color:#fff}.logo span{color:#7cc4ff}.hero{padding:48px 6%;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}.hero h1{font-size:clamp(32px,6vw,56px);margin:0}.hero h2{color:#7ec8ff}.hero p,.muted{color:#91a9ce;line-height:1.8}.wallet-art{width:260px;height:160px;border-radius:22px;background:linear-gradient(135deg,#0a3fbf,#1363ff,#0a2a8a);box-shadow:0 20px 60px #1363ff66;display:grid;place-items:center;font-size:78px;font-weight:900;color:#cfe0ff}.tabs,.grid,.pay{padding:12px 5%;display:grid;gap:12px}.tabs{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}.tab,.item,.panel{background:#0b1b38;border:1px solid #1b335d;border-radius:14px;padding:16px;color:#d7e5ff;text-align:center}.panel{margin:20px 5%;text-align:right}.grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.pay{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:0;border-radius:12px;padding:13px 18px;background:#0a74ff;color:white;font-weight:bold;cursor:pointer}.btn.secondary{background:#17365f}.disclaimer{margin:20px 5%;padding:18px;border-top:1px solid #1b335d;color:#9bb0d1;line-height:1.9;font-size:13px}
-</style></head><body>
-<header class="top"><div class="logo">MyMusic <span>Wallet</span></div><div class="muted">العربية | EGP</div></header>
-<section class="hero"><div><h1>محفظة MyMusic</h1><h2>الدفع والتسوق في واجهة واحدة</h2><p>واجهة مستقلة قابلة للربط بمزودي الدفع بعد استكمال التعاقد والاعتماد.</p><div class="actions"><button class="btn" onclick="document.getElementById('payment').scrollIntoView({behavior:'smooth'})">استكشف طرق الدفع</button><button class="btn secondary" onclick="alert('تسجيل الدخول الاجتماعي يحتاج إعداد تطبيق معتمد ومراجعة من المنصة.')">تسجيل الدخول</button></div></div><div class="wallet-art">M</div></section>
-<nav class="tabs"><div class="tab">المحفظة</div><div class="tab">التسوق والخدمات</div><div class="tab">العروض</div><div class="tab">القنوات</div></nav>
-<section class="panel"><h3>المنصات الاجتماعية</h3><div class="grid"><a class="item" href="https://www.facebook.com/" rel="noopener">Facebook</a><a class="item" href="https://www.instagram.com/" rel="noopener">Instagram</a><a class="item" href="https://www.whatsapp.com/" rel="noopener">WhatsApp</a></div></section>
-<section class="panel" id="payment"><h3>طرق الدفع</h3><p class="muted">خيارات مستقبلية؛ لا تعني أن بوابة الدفع مفعّلة أو أن مزوداً وافق على استقبال المعاملات.</p><div class="pay"><div class="item">بطاقة بنكية</div><div class="item">تحويل بنكي</div><div class="item">فوري</div><div class="item">محافظ إلكترونية</div></div><div class="actions"><button class="btn" onclick="alert('الدفع غير متاح حتى اعتماد مزود دفع مرخّص وإتمام الربط الفني.')">الدفع بالبطاقة</button><button class="btn secondary" onclick="alert('فوري غير مفعّل. يلزم تعاقد رسمي وبيانات API معتمدة.')">الدفع عبر فوري</button></div></section>
-<section class="panel"><h3>مميزات الواجهة</h3><div class="grid"><div class="item">تجربة استخدام واضحة</div><div class="item">تصميم متوافق مع الهاتف</div><div class="item">روابط مباشرة للمنصات</div><div class="item">جاهزة للتكامل بعد الاعتماد</div></div></section>
-<footer class="disclaimer">إخلاء مسؤولية: MyMusic Wallet واجهة مستقلة مملوكة لمشروع MyMusic، وليست محفظة رسمية أو خدمة مالية تابعة لشركة Meta Platforms أو معتمدة منها. أسماء Facebook وInstagram وWhatsApp وعلاماتها التجارية تخص أصحابها، والروابط أعلاه تفتح مواقعها الخارجية. لا يوجد في هذه النسخة ربط دفع حقيقي أو اعتماد معلن من CIB أو فوري أو أي بنك/مزود دفع. لا تُدخل بيانات بطاقتك أو حسابك البنكي في هذه الصفحة.</footer>
-</body></html>
+:root{color-scheme:dark}*{box-sizing:border-box}body{font-family:system-ui,-apple-system,sans-serif;background:#070b14;color:#eef2ff;margin:0;padding:20px}.wallet{max-width:440px;margin:28px auto;border:1px solid #25334d;border-radius:20px;padding:24px;background:#101a2d;box-shadow:0 8px 30px #0006}h3{margin:0 0 8px;font-size:23px}.sub{font-size:13px;color:#b8c4dc;margin-bottom:18px}.status{padding:13px;border:1px solid #6b4c25;background:#2b2114;color:#f5d99c;border-radius:12px;line-height:1.8;font-size:13px;margin:14px 0}.btn{width:100%;padding:14px;margin:8px 0;border:0;border-radius:12px;font-weight:700;cursor:pointer;font-size:14px}.btn:disabled{opacity:.55;cursor:not-allowed}.btn-meta{background:#1877f2;color:white}.btn-wp{background:#176b4a;color:white}.btn-card{background:#263b60;color:white}.btn-fawry{background:#55302f;color:#ffe1df}.note{font-size:11px;color:#aab6ca;margin-top:18px;line-height:1.8;border-top:1px solid #29364d;padding-top:13px}.small{font-size:11px;color:#9eabc1}
+</style></head>
+<body><main class="wallet">
+<h3>MyMusic Wallet</h3><div class="sub">خدمات الدفع الإلكتروني – حالة الربط</div>
+<div class="status" id="payment-status" role="status">الدفع الإلكتروني غير مفعّل حاليًا. يلزم اعتماد حساب التاجر وربط بوابة دفع رسمية قبل استقبال أي مبالغ.</div>
+<button class="btn btn-meta" type="button" onclick="loginWithFacebook()">تسجيل الدخول عبر Facebook</button>
+<button class="btn btn-wp" type="button" onclick="openWhatsApp()">التواصل عبر WhatsApp Business</button>
+<hr style="margin:20px 0;border:0;border-top:1px solid #29364d">
+<button class="btn btn-card" id="card-pay" type="button" disabled>الدفع بالبطاقة – غير متاح حاليًا</button>
+<button class="btn btn-fawry" id="fawry-pay" type="button" disabled>الدفع عبر فوري – غير متاح حاليًا</button>
+<div class="note">لا يتم طلب بيانات البطاقة أو كلمة المرور داخل MyMusic. لا يتم إنشاء أكواد دفع تجريبية على أنها حقيقية، ولا يُضاف رصيد إلا بعد التحقق من إشعار دفع موثّق من مزود الخدمة. MyMusic ليست شريكًا أو جهة معتمدة من Meta أو أي بنك ما لم يصدر تأكيد رسمي بذلك.</div>
+<div class="small">للدعم: استخدم قنوات التواصل الرسمية الظاهرة في حسابك.</div>
+</main>
+<script>
+// لا تضع مفاتيح API السرية في هذا الملف أو في أي JavaScript يصل إلى المتصفح.
+// يتم تفعيل الدفع فقط بعد نشر Worker وربطه بمزود دفع معتمد وإكمال التحقق من Webhook.
+const API_BASE = '/api';
+function loginWithFacebook(){
+  alert('تسجيل الدخول عبر Facebook يحتاج Meta App ID صالحًا وإعداد OAuth ومراجعة الأذونات. هذه الميزة غير مفعّلة حتى إعداد التطبيق.');
+}
+function openWhatsApp(){window.open('https://wa.me/201220882571','_blank','noopener,noreferrer');}
+async function refreshPaymentStatus(){
+  try{
+    const r=await fetch(`${API_BASE}/payment/status`,{headers:{'Accept':'application/json'}});
+    if(!r.ok) throw new Error('not configured');
+    const s=await r.json();
+    const enabled=s&&s.enabled===true&&s.providerApproved===true;
+    document.getElementById('payment-status').textContent=enabled?'بوابة الدفع متصلة. اختر وسيلة الدفع للمتابعة.':'الدفع الإلكتروني غير مفعّل. حساب التاجر أو إعدادات مزود الدفع لم تكتمل.';
+    for(const id of ['card-pay','fawry-pay']) document.getElementById(id).disabled=!enabled;
+  }catch(_){/* fail closed: keep payment disabled */}
+}
+refreshPaymentStatus();
+</script></body></html>
