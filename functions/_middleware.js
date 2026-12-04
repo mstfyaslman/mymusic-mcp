@@ -189,7 +189,7 @@ export async function onRequest(context) {
 })();
 </script>`;
 
-  const updatedHtml = html.replace(/<\\/body\\s*>/i, script + "</body>");
+  const updatedHtml = html.replace("</body>", script + "</body>");
   if (updatedHtml === html) return new Response(html, response);
   const headers = new Headers(response.headers);
   headers.delete("content-length");
