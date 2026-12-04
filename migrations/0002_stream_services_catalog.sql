@@ -26,4 +26,6 @@ VALUES
 ('bank-cards', 'Visa / Mastercard', 'bank_card', 'الدفع عبر صفحة مستضافة لدى بوابة دفع معتمدة.', 1, 'not_configured', 80),
 ('bank-transfer', 'التحويل البنكي', 'bank_transfer', 'تأكيد التحويل بعد التحقق من وصول الأموال.', 1, 'not_configured', 90),
 ('qr-payment', 'الدفع عبر QR', 'qr', 'رمز دفع مرتبط بطلب محدد بعد تفعيل المزود.', 1, 'not_configured', 100),
-('advertising', 'الإعلانات والعروض', 'advertising', 'مساحات إعلانية وعروض تجارية قابلة للإدارة.', 1, 'display_only', 110);
+('advertising', 'الإعلانات والعروض', 'advertising', 'مساحات إعلانية وعروض تجارية قابلة للإدارة.', 1, 'display_only', 110),
+('bigo-live-subscription', 'اشتراكات Bigo Live', 'digital_subscription', 'طلب اشتراك أو عضوية ومزايا Bigo Live عبر القنوات الرسمية أو مورد معتمد.', 1, 'not_configured', 120),
+('bigo-live-advertising', 'إعلانات Bigo Live', 'digital_advertising', 'طلبات الترويج والإعلانات وفق القنوات الرسمية المتاحة وبعد التحقق من المورد.', 1, 'not_configured', 130);
