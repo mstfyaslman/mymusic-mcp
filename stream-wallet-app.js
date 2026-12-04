@@ -67,6 +67,20 @@
     actions.append(save,print,close);panel.append(heading,desc,receipt,note,actions);backdrop.appendChild(panel);backdrop.addEventListener("click",e=>{if(e.target===backdrop)backdrop.remove();});document.body.appendChild(backdrop);return true;
   }
   window.StreamWalletProof=Object.freeze({show:showTransactionProof});
-  window.addEventListener("streamwallet:transaction-confirmed",event=>showTransactionProof(event.detail));
+  const HISTORY_KEY="streamWalletTransactionsV1";
+  function rememberConfirmedTransaction(detail){
+    const t=detail||{};
+    if(t.status!=="succeeded"||!t.reference)return;
+    try{
+      const current=JSON.parse(localStorage.getItem(HISTORY_KEY)||"[]");
+      const record={reference:safeText(t.reference,80),amount:safeText(t.amount,50),currency:safeText(t.currency||"EGP",8),service:safeText(t.service||"—",100),method:safeText(t.method||"—",70),timestamp:safeText(t.timestamp||new Intl.DateTimeFormat("ar-EG",{dateStyle:"medium",timeStyle:"medium",timeZone:"Africa/Cairo"}).format(new Date()),80),status:"succeeded"};
+      const next=[record,...current.filter(x=>x&&x.reference!==record.reference)].slice(0,200);
+      localStorage.setItem(HISTORY_KEY,JSON.stringify(next));
+    }catch(error){console.warn("تعذر حفظ سجل العملية على هذا الجهاز.",error);}
+  }
+  window.addEventListener("streamwallet:transaction-confirmed",event=>{
+    rememberConfirmedTransaction(event.detail);
+    showTransactionProof(event.detail);
+  });
 
 })();
