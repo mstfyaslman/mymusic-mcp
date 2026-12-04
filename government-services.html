@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="دليل محفظة ستريم للوصول إلى بوابات الخدمات الحكومية المصرية الرسمية والبحث عن الخدمة المطلوبة.">
+<meta name="theme-color" content="#071329">
+<title>الخدمات الحكومية | محفظة ستريم</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050a14;--panel:#0e1b35;--panel2:#102344;--line:#263e68;--blue:#1877f2;--txt:#edf3ff;--muted:#a7b8d6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:Cairo,Arial,sans-serif;line-height:1.8}
+header{padding:15px 4%;border-bottom:1px solid var(--line);background:#071124;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+a{color:#9dc5ff}.brand{font-weight:800}.wrap{width:min(1100px,92%);margin:24px auto}
+.hero,.panel,.service{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.hero{background:linear-gradient(140deg,#0b1d3a,#122a53);margin-bottom:18px}.hero h1{margin:0 0 8px;font-size:clamp(24px,5vw,36px)}p{color:var(--muted);margin:6px 0}
+.search{display:flex;gap:8px;margin:16px 0}.search input{min-width:0;flex:1;background:#071329;border:1px solid var(--line);border-radius:12px;color:white;padding:13px;font:inherit}
+.btn{display:inline-block;background:var(--blue);color:white;text-decoration:none;padding:9px 14px;border-radius:10px;font-weight:700;font-size:13px;border:0;cursor:pointer}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.service h3{margin:0 0 5px;font-size:17px}.service .btn{margin-top:10px}
+.note{border-right:3px solid #e4a83c;padding:10px 12px;background:#171d2b;border-radius:10px;color:#e8dfc9;font-size:12px;margin-top:16px}
+small{color:var(--muted)}.empty{display:none;text-align:center;padding:18px;color:var(--muted)}
+footer{text-align:center;padding:20px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);margin-top:30px}
+@media(max-width:560px){.search{flex-direction:column}.search .btn{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="brand">◈ محفظة ستريم | الخدمات الحكومية</div><a href="/">العودة إلى المحفظة</a></header>
+<main class="wrap">
+<section class="hero">
+<h1>دليل الخدمات الحكومية المصرية</h1>
+<p>ابحث عن الجهة أو الخدمة، ثم انتقل إلى بوابتها الحكومية الرسمية لإكمال الطلب والسداد إذا كانت الخدمة تدعم الدفع الإلكتروني.</p>
+<div class="search"><input id="q" type="search" placeholder="ابحث: تموين، مرور، توثيق، ضرائب، تعليم، صحة..." aria-label="البحث في الخدمات الحكومية"><button class="btn" id="clear" type="button">مسح البحث</button></div>
+<div class="quick">
+<div class="service"><h3>🇪🇬 منصة مصر الرقمية</h3><p>بوابة الخدمات الرقمية الحكومية؛ ابحث داخلها عن الخدمات المتاحة للمرور والتموين والتوثيق والعقارات وغيرها.</p><a class="btn" href="https://digital.gov.eg/" target="_blank" rel="noopener noreferrer">فتح مصر الرقمية</a></div>
+<div class="service"><h3>📚 دليل الخدمات العامة</h3><p>دليل حكومي للبحث عن الخدمات حسب اسم الخدمة والمحافظة والمنطقة والجهة المقدمة.</p><a class="btn" href="https://www.psm.gov.eg/" target="_blank" rel="noopener noreferrer">فتح دليل الخدمات</a></div>
+<div class="service"><h3>🏛️ وزارة المالية</h3><p>خدمات الوزارة والمنظومات المالية والضريبية الإلكترونية وروابط الخدمات التابعة لها.</p><a class="btn" href="https://mof.gov.eg/ar/services" target="_blank" rel="noopener noreferrer">فتح خدمات المالية</a></div>
+</div>
+</section>
+<section class="panel">
+<h2 style="margin:0">تصنيفات الجهات والخدمات</h2>
+<p>هذه قائمة إرشادية للوصول إلى الخدمات عبر البوابات الرسمية، وليست ادعاءً بأن كل خدمة لكل وزارة متاحة إلكترونياً.</p>
+<div class="quick" id="catalog">
+<article class="service" data-keys="مرور مخالفات رخص مركبات نيابة المرور"><h3>🚗 المرور والمركبات</h3><p>الاستعلام عن المخالفات والخدمات المرورية المتاحة عبر البوابات الحكومية.</p><a class="btn" href="https://digital.gov.eg/" target="_blank" rel="noopener noreferrer">ابحث في مصر الرقمية</a></article>
+<article class="service" data-keys="تموين بطاقة تموينية دعم سلع"><h3>🛒 التموين والدعم</h3><p>خدمات البطاقات التموينية وما يتاح من طلبات واستعلامات.</p><a class="btn" href="https://digital.gov.eg/" target="_blank" rel="noopener noreferrer">ابحث في مصر الرقمية</a></article>
+<article class="service" data-keys="توثيق شهر عقاري توكيلات محررات"><h3>📄 التوثيق والشهر العقاري</h3><p>خدمات التوثيق والتوكيلات والاستعلامات المتاحة إلكترونياً.</p><a class="btn" href="https://digital.gov.eg/" target="_blank" rel="noopener noreferrer">ابحث في مصر الرقمية</a></article>
+<article class="service" data-keys="ضرائب عقارية ضريبة فاتورة الكترونية إيصال إلكتروني"><h3>💼 الضرائب والخدمات المالية</h3><p>الضرائب العقارية والتصرفات العقارية والفاتورة والإيصال الإلكتروني.</p><a class="btn" href="https://mof.gov.eg/ar/services" target="_blank" rel="noopener noreferrer">بوابة وزارة المالية</a></article>
+<article class="service" data-keys="سجل تجاري شركات استثمار تراخيص"><h3>🏢 السجل التجاري والاستثمار</h3><p>ابحث عن خدمات السجل التجاري والتراخيص والخدمات المرتبطة بالأعمال.</p><a class="btn" href="https://digital.gov.eg/" target="_blank" rel="noopener noreferrer">ابحث في مصر الرقمية</a></article>
+<article class="service" data-keys="إسكان عقارات وحدات دعم سكني"><h3>🏠 الإسكان والعقارات</h3><p>خدمات الإسكان والعقارات والاستعلام عن الطلبات المتاحة.</p><a class="btn" href="https://digital.gov.eg/" target="_blank" rel="noopener noreferrer">ابحث في مصر الرقمية</a></article>
+<article class="service" data-keys="أحوال مدنية ميلاد وفاة زواج بطاقة رقم قومي"><h3>🪪 الأحوال المدنية</h3><p>خدمات الوثائق الشخصية وما يتاح منها إلكترونياً.</p><a class="btn" href="https://digital.gov.eg/" target="_blank" rel="noopener noreferrer">ابحث في مصر الرقمية</a></article>
+<article class="service" data-keys="محاكم نيابة قضايا تقاضي"><h3>⚖️ العدل والمحاكم</h3><p>خدمات المحاكم والنيابات والتوثيق المتاحة عبر المنصات الرسمية.</p><a class="btn" href="https://digital.gov.eg/" target="_blank" rel="noopener noreferrer">ابحث في مصر الرقمية</a></article>
+<article class="service" data-keys="تعليم مدارس امتحانات طلاب وزارة التربية والتعليم"><h3>🎓 التعليم والمدارس</h3><p>معلومات وخدمات وزارة التربية والتعليم والبوابات التعليمية الرسمية.</p><a class="btn" href="https://moe.gov.eg/" target="_blank" rel="noopener noreferrer">موقع وزارة التعليم</a></article>
+<article class="service" data-keys="تعليم عالي جامعات تنسيق طلاب"><h3>🏫 التعليم العالي والجامعات</h3><p>معلومات وخدمات وزارة التعليم العالي والبحث العلمي.</p><a class="btn" href="https://mohesr.gov.eg/" target="_blank" rel="noopener noreferrer">موقع التعليم العالي</a></article>
+<article class="service" data-keys="صحة علاج مستشفيات تأمين صحي"><h3>🩺 الصحة</h3><p>معلومات وخدمات وزارة الصحة والجهات الصحية؛ توافر الدفع يعتمد على الخدمة.</p><a class="btn" href="https://www.mohp.gov.eg/" target="_blank" rel="noopener noreferrer">موقع وزارة الصحة</a></article>
+<article class="service" data-keys="اتصالات تكنولوجيا معلومات رقمية"><h3>📡 الاتصالات والتحول الرقمي</h3><p>معلومات ومبادرات وخدمات وزارة الاتصالات وتكنولوجيا المعلومات.</p><a class="btn" href="https://mcit.gov.eg/" target="_blank" rel="noopener noreferrer">موقع وزارة الاتصالات</a></article>
+<article class="service" data-keys="تضامن اجتماعي معاش تكافل كرامة دعم"><h3>🤝 التضامن الاجتماعي</h3><p>معلومات وخدمات الحماية والرعاية الاجتماعية، وتحقق من قنوات التقديم الرسمية.</p><a class="btn" href="https://www.moss.gov.eg/" target="_blank" rel="noopener noreferrer">موقع التضامن الاجتماعي</a></article>
+<article class="service" data-keys="عمل عمال توظيف تراخيص عمل"><h3>👷 العمل والتوظيف</h3><p>خدمات ومعلومات وزارة العمل والجهات التابعة لها.</p><a class="btn" href="https://www.manpower.gov.eg/" target="_blank" rel="noopener noreferrer">موقع وزارة العمل</a></article>
+</div>
+<div class="empty" id="empty">لا توجد نتائج مطابقة. جرّب كلمة أخرى أو ابحث في دليل الخدمات العامة.</div>
+</section>
+<div class="note"><b>تنبيه مهم بخصوص الدفع:</b> هذه الصفحة دليل وروابط انتقال فقط. عند فتح بوابة حكومية، أكمل الطلب والسداد على الموقع الرسمي نفسه. لا تُدخل الرقم السري أو رمز OTP أو بيانات البطاقة في محفظة ستريم أو في صفحة وسيطة. لا يمكن خصم الرصيد من محفظة ستريم أو تأكيد العملية تلقائياً إلا بعد عقد وتكامل API رسمي مع الجهة الحكومية أو مقدم دفع معتمد، واختبار الإشعارات والتحقق من حالة الدفع.</div>
+</main>
+<footer>© 2026 محفظة ستريم — دليل للوصول إلى المواقع الحكومية الرسمية. لا تمثل المحفظة أي وزارة ولا تدّعي اعتماداً حكومياً.</footer>
+<script>
+(function(){var input=document.getElementById('q'),cards=[].slice.call(document.querySelectorAll('#catalog .service')),empty=document.getElementById('empty');function filter(){var q=input.value.trim().toLowerCase(),n=0;cards.forEach(function(c){var s=(c.innerText+' '+(c.getAttribute('data-keys')||'')).toLowerCase(),ok=!q||s.indexOf(q)>-1;c.style.display=ok?'':'none';if(ok)n++;});empty.style.display=n?'none':'block';}input.addEventListener('input',filter);document.getElementById('clear').addEventListener('click',function(){input.value='';filter();input.focus();});})();
+</script>
+</body></html>
