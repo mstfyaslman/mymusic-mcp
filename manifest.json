@@ -21,5 +21,27 @@
       "type": "image/svg+xml",
       "purpose": "any"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "حساب المحفظة",
+      "short_name": "المحفظة",
+      "url": "/wallet.html"
+    },
+    {
+      "name": "خدمات المحفظة",
+      "short_name": "الخدمات",
+      "url": "/services/"
+    },
+    {
+      "name": "خطط الدفع",
+      "short_name": "الدفع",
+      "url": "/payment-plans.html"
+    }
+  ],
+  "categories": [
+    "finance",
+    "shopping",
+    "utilities"
   ]
 }
