@@ -124,8 +124,16 @@ export async function onRequest(context) {
     if (!card) return;
     event.preventDefault();
     var label = (card.textContent || "").toLowerCase();
-    var key = label.includes("youtube") ? "youtube" :
-      (label.includes("facebook") || label.includes("instagram") || label.includes("meta")) ? "meta" :
+    var key = label.includes("youtube premium") ? "youtube-premium" :
+      label.includes("youtube music") ? "youtube-music" :
+      (label.includes("youtube") && label.includes("ads")) ? "youtube-ads" :
+      label.includes("facebook") ? "facebook-ads" :
+      label.includes("instagram") ? "instagram-ads" :
+      label.includes("meta") ? "meta-business" :
+      (label.includes("google") && label.includes("ads")) ? "google-ads" :
+      label.includes("tiktok") ? "tiktok-ads" :
+      label.includes("snapchat") ? "snapchat-ads" :
+      (label.includes(" x ") || label.includes("إعلانات x")) ? "x-ads" :
       label.includes("spotify") ? "spotify" :
       (label.includes("bein") || label.includes("osn") || label.includes("shahid") || label.includes("tod") || label.includes("netflix")) ? "streaming" :
       (label.includes("google play") || label.includes("pubg") || label.includes("steam") || label.includes("xbox")) ? "gaming" : "mobile";
