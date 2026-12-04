@@ -16,10 +16,10 @@
   "dir": "rtl",
   "icons": [
     {
-      "src": "/icon.svg",
+      "src": "/stream-wallet-icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ],
   "shortcuts": [
