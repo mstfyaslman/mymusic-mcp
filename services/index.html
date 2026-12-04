@@ -21,7 +21,7 @@ h2{font-size:19px;margin:24px 0 12px}.grid{display:grid;grid-template-columns:re
 footer{text-align:center;color:#8398b8;font-size:11px;padding:20px;border-top:1px solid #182b4b}
 a{color:#d9eaff}.back{display:inline-block;margin-top:12px;color:#fff;text-decoration:none;border:1px solid #9bc6ff;border-radius:9px;padding:5px 12px;font-size:12px}
 </style>
-</head>
+<link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#0b1830"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Stream Wallet"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head>
 <body>
 <header><div class="wrap">
 <div class="top"><div class="brand">Stream Wallet | محفظة ستريم</div><div class="clock" id="clock">توقيت مصر</div></div>
@@ -72,4 +72,4 @@ function render(list){for(const [target,cats] of Object.entries(groups)){const r
 function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 fetch('/api/stream-services/catalog').then(r=>r.ok?r.json():Promise.reject()).then(d=>render(d.services||fallback)).catch(()=>render(fallback));
 </script>
-</body></html>
+<script src="/stream-wallet-app.js" defer></script></body></html>
