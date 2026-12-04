@@ -34,6 +34,8 @@ export async function onRequest(context) {
         '<button class="sw-service" type="button" data-service="google-ads">🔎 إعلانات Google<small>حملات البحث والعرض</small></button>' +
         '<button class="sw-service" type="button" data-service="tiktok-ads">🎬 إعلانات TikTok<small>حملات فيديو</small></button>' +
         '<button class="sw-service" type="button" data-service="snapchat-ads">👻 إعلانات Snapchat<small>حملات سناب</small></button>' +
+        '<button class="sw-service" type="button" data-service="bigo-live">📹 اشتراكات Bigo Live<small>عضويات ومزايا حسب البلد</small></button>' +
+        '<button class="sw-service" type="button" data-service="bigo-ads">📣 إعلانات Bigo Live<small>طلبات ترويج وحملات رسمية</small></button>' +
         '<button class="sw-service" type="button" data-service="x-ads">𝕏 إعلانات X<small>حملات ممولة</small></button>' +
         '<button class="sw-service" type="button" data-service="spotify">🎵 Spotify<small>اشتراك رسمي</small></button>' +
         '<button class="sw-service" type="button" data-service="streaming">🎬 Netflix / Shahid / OSN / TOD<small>اشتراكات حسب التوفر</small></button>' +
@@ -73,6 +75,8 @@ export async function onRequest(context) {
     "google-ads": {name:"إعلانات Google", description:"حملات البحث وشبكة العرض وYouTube عبر Google Ads. يحدد العميل رابط الموقع والهدف والميزانية. لا نطلب كلمة مرور الحساب."},
     "tiktok-ads": {name:"إعلانات TikTok", description:"طلب إعداد حملة TikTok Ads وفق سياسات المنصة وتوفر الخدمة في بلد الحساب."},
     "snapchat-ads": {name:"إعلانات Snapchat", description:"طلب إنشاء حملة عبر Snapchat Ads Manager وتحديد الجمهور والهدف والميزانية."},
+    "bigo-live": {name:"اشتراكات Bigo Live", description:"طلب اشتراك أو عضوية ومزايا Bigo Live عبر القنوات الرسمية أو موزع معتمد عند توفره. يحدد العميل البلد ونوع العضوية والمدة. لا تشارك كلمة المرور أو رموز التحقق."},
+    "bigo-ads": {name:"إعلانات Bigo Live", description:"طلب خدمات الترويج والإعلانات أو الحملات التجارية المرتبطة بـ Bigo Live. يتطلب التنفيذ التحقق من نوع الخدمة وتوفر قناة إعلانية رسمية أو شريك معتمد. لا يتم ضمان وصول أو نتائج إعلانية."},
     "x-ads": {name:"إعلانات X", description:"طلب حملة إعلانية عبر منصة X Ads وفق أهلية الحساب وتوفر الخدمة."},
     spotify: {name:"Spotify", description:"الاشتراك عبر Spotify أو موزع معتمد عند توفر اتفاق بيع رسمي. التفعيل على حساب العميل دون مشاركة كلمة المرور."},
     streaming: {name:"Netflix / Shahid / OSN / TOD", description:"الاشتراك من خلال الموقع الرسمي أو موزع معتمد حسب البلد وتوفر الباقة."},
@@ -138,6 +142,8 @@ export async function onRequest(context) {
       (label.includes("google") && label.includes("ads")) ? "google-ads" :
       label.includes("tiktok") ? "tiktok-ads" :
       label.includes("snapchat") ? "snapchat-ads" :
+      (label.includes("bigo") && (label.includes("ads") || label.includes("إعلانات"))) ? "bigo-ads" :
+      label.includes("bigo") || label.includes("بيجو") ? "bigo-live" :
       (label.includes(" x ") || label.includes("إعلانات x")) ? "x-ads" :
       label.includes("spotify") ? "spotify" :
       (label.includes("bein") || label.includes("osn") || label.includes("shahid") || label.includes("tod") || label.includes("netflix")) ? "streaming" :
