@@ -24,8 +24,16 @@ export async function onRequest(context) {
       '<p>اختر الخدمة لعرض تفاصيل الطلب وخطوات تنفيذه.</p>' +
       '<div class="sw-notice">تنبيه: عرض الخدمات وطلبها لا يعني أن التحصيل الإلكتروني مفعل. لن يتم خصم أي مبلغ حتى ربط بوابة دفع معتمدة وتأكيد العملية.</div>' +
       '<div class="sw-grid" id="sw-service-list">' +
-        '<button class="sw-service" type="button" data-service="youtube">▶️ YouTube Premium / Music<small>اشتراك رسمي</small></button>' +
-        '<button class="sw-service" type="button" data-service="meta">📣 إعلانات Facebook / Instagram<small>تمويل وإدارة إعلانات</small></button>' +
+        '<button class="sw-service" type="button" data-service="youtube-premium">▶️ YouTube Premium<small>اشتراك بدون إعلانات</small></button>' +
+        '<button class="sw-service" type="button" data-service="youtube-music">🎵 YouTube Music<small>اشتراك موسيقى</small></button>' +
+        '<button class="sw-service" type="button" data-service="youtube-ads">📺 إعلانات YouTube<small>حملات Google Ads للفيديو</small></button>' +
+        '<button class="sw-service" type="button" data-service="facebook-ads">📘 إعلانات Facebook<small>تمويل الحملات الإعلانية</small></button>' +
+        '<button class="sw-service" type="button" data-service="instagram-ads">📸 إعلانات Instagram<small>ترويج المنشورات والقصص</small></button>' +
+        '<button class="sw-service" type="button" data-service="meta-business">🧩 خدمات Meta للأعمال<small>إعداد وربط وإدارة الأصول</small></button>' +
+        '<button class="sw-service" type="button" data-service="google-ads">🔎 إعلانات Google<small>حملات البحث والعرض</small></button>' +
+        '<button class="sw-service" type="button" data-service="tiktok-ads">🎬 إعلانات TikTok<small>حملات فيديو</small></button>' +
+        '<button class="sw-service" type="button" data-service="snapchat-ads">👻 إعلانات Snapchat<small>حملات سناب</small></button>' +
+        '<button class="sw-service" type="button" data-service="x-ads">𝕏 إعلانات X<small>حملات ممولة</small></button>' +
         '<button class="sw-service" type="button" data-service="spotify">🎵 Spotify<small>اشتراك رسمي</small></button>' +
         '<button class="sw-service" type="button" data-service="streaming">🎬 Netflix / Shahid / OSN / TOD<small>اشتراكات حسب التوفر</small></button>' +
         '<button class="sw-service" type="button" data-service="gaming">🎮 Google Play / ألعاب / بطاقات رقمية<small>شحن وبطاقات</small></button>' +
@@ -34,7 +42,8 @@ export async function onRequest(context) {
       '<div id="sw-service-details" hidden>' +
         '<h3 id="sw-selected-name"></h3><p id="sw-selected-description"></p>' +
         '<label for="sw-customer-account">البريد الإلكتروني أو معرّف الحساب المطلوب للخدمة (لا تكتب كلمة المرور)</label><input id="sw-customer-account" type="text" autocomplete="off" maxlength="120" placeholder="البريد أو معرّف الحساب">' +
-        '<label for="sw-duration">المدة أو نوع الباقة</label><select id="sw-duration"><option value="">اختر المدة أو الباقة</option><option>شهر واحد</option><option>3 أشهر</option><option>12 شهراً</option><option>مبلغ/باقة مخصصة — حسب الخدمة</option></select>' +
+        '<label for="sw-duration">المدة أو نوع الخدمة</label><select id="sw-duration"><option value="">اختر المدة أو نوع الخدمة</option><option>شهر واحد</option><option>3 أشهر</option><option>12 شهراً</option><option>حملة إعلانية / إعداد خدمة</option><option>مبلغ/باقة مخصصة — حسب الخدمة</option></select>' +
+        '<label for="sw-budget">ميزانية الإعلان بالجنيه المصري (للإعلانات فقط)</label><input id="sw-budget" type="number" min="0" max="10000000" step="1" inputmode="numeric" placeholder="اختياري — لا يتم الخصم هنا">' +
         '<label>وسيلة الدفع المطلوبة</label><div class="sw-methods"><div class="sw-method"><b>رصيد محفظة ستريم</b>غير متاح حتى تفعيل دفتر الأرصدة والتحقق من الرصيد</div><div class="sw-method"><b>Visa / Mastercard</b>تتطلب بوابة دفع وتاجر معتمداً</div><div class="sw-method"><b>خصم من الهاتف</b>يتطلب اتفاق فوترة مع شركة الاتصالات</div></div>' +
         '<div class="sw-notice" id="sw-payment-status">لا توجد وسيلة تحصيل مفعّلة حالياً. لا تدخل بيانات بطاقة أو رمز OTP.</div>' +
         '<button class="sw-primary" type="button" id="sw-prepare-request">تجهيز ملخص الطلب</button>' +
@@ -54,10 +63,18 @@ export async function onRequest(context) {
   var preparedText = "";
 
   var catalog = {
-    youtube: {name:"YouTube Premium / Music", description:"يختار العميل الخطة المناسبة، ثم يكمل الاشتراك من خلال Google أو YouTube الرسمي. لا نطلب كلمة مرور Google. لا يُعرض سعر نهائي إلا بعد التحقق من البلد والخطة وموافقة قناة البيع المعتمدة."},
-    meta: {name:"إعلانات Facebook / Instagram", description:"يحدد العميل حسابه الإعلاني أو معرّف النشاط والميزانية المطلوبة. الدفع والإدارة يتمان عبر Meta Ads Manager أو تفويض شريك معلن ومعتمد. لا تطلب ستريم كلمة مرور Meta."},
+    "youtube-premium": {name:"YouTube Premium", description:"طلب اشتراك YouTube Premium عبر Google أو موزع معتمد عند توفره. يحدد العميل البلد والخطة والمدة. لا تطلب ستريم كلمة مرور Google أو رمز التحقق."},
+    "youtube-music": {name:"YouTube Music", description:"طلب اشتراك YouTube Music من خلال قناة Google الرسمية أو موزع معتمد. السعر والتوفر يتوقفان على بلد الحساب والخطة."},
+    "youtube-ads": {name:"إعلانات YouTube", description:"إعداد أو تمويل حملة فيديو من خلال Google Ads. يحدد العميل رابط القناة أو الفيديو والهدف والميزانية. الفوترة الإعلانية تخضع لحساب Google Ads وشروطه."},
+    "facebook-ads": {name:"إعلانات Facebook", description:"طلب حملات Facebook عبر Meta Ads Manager. يلزم معرّف الحساب الإعلاني والصفحة والهدف والميزانية. لا تطلب كلمة مرور أو رمز دخول."},
+    "instagram-ads": {name:"إعلانات Instagram", description:"طلب ترويج منشورات أو قصص أو حملات Instagram من خلال Meta Ads Manager أو التطبيق الرسمي. يلزم الحساب والهدف والميزانية."},
+    "meta-business": {name:"خدمات Meta للأعمال", description:"طلبات إعداد Business Portfolio وربط الصفحة وحساب Instagram والحساب الإعلاني وإدارة الصلاحيات أو المساعدة الفنية. لا يعني ذلك شراكة أو اعتماداً رسمياً من Meta."},
+    "google-ads": {name:"إعلانات Google", description:"حملات البحث وشبكة العرض وYouTube عبر Google Ads. يحدد العميل رابط الموقع والهدف والميزانية. لا نطلب كلمة مرور الحساب."},
+    "tiktok-ads": {name:"إعلانات TikTok", description:"طلب إعداد حملة TikTok Ads وفق سياسات المنصة وتوفر الخدمة في بلد الحساب."},
+    "snapchat-ads": {name:"إعلانات Snapchat", description:"طلب إنشاء حملة عبر Snapchat Ads Manager وتحديد الجمهور والهدف والميزانية."},
+    "x-ads": {name:"إعلانات X", description:"طلب حملة إعلانية عبر منصة X Ads وفق أهلية الحساب وتوفر الخدمة."},
     spotify: {name:"Spotify", description:"الاشتراك عبر Spotify أو موزع معتمد عند توفر اتفاق بيع رسمي. التفعيل على حساب العميل دون مشاركة كلمة المرور."},
-    streaming: {name:"Netflix / Shahid / OSN / TOD", description:"الاشتراك من خلال الموقع الرسمي أو موزع معتمد حسب البلد وتوفر الباقة. لا يوجد تفعيل تلقائي قبل تأكيد المورد."},
+    streaming: {name:"Netflix / Shahid / OSN / TOD", description:"الاشتراك من خلال الموقع الرسمي أو موزع معتمد حسب البلد وتوفر الباقة."},
     gaming: {name:"البطاقات الرقمية وشحن الألعاب", description:"تحدد الخدمة والبلد وفئة البطاقة. لا تصدر أكواد أو أرصدة إلا بعد تأكيد المورد والدفع."},
     mobile: {name:"شحن رصيد وباقات الهاتف", description:"أدخل رقم الهاتف ونوع الشبكة والباقة. التنفيذ يتطلب ربط موزع شحن أو واجهة معتمدة."}
   };
@@ -128,10 +145,12 @@ export async function onRequest(context) {
     }
     var key = active.dataset.service;
     var accountValue = account.value.trim();
-    preparedText = "طلب خدمة — محفظة ستريم\nالخدمة: " + catalog[key].name +
-      "\nالحساب/المعرّف: " + (accountValue || "لم يحدد") +
-      "\nالمدة/الباقة: " + duration.value +
-      "\nحالة الدفع: غير متاح حالياً — لم يتم الخصم أو تنفيذ الاشتراك.";
+    var budgetValue = backdrop.querySelector("#sw-budget").value.trim();
+    preparedText = "طلب خدمة — محفظة ستريم\\nالخدمة: " + catalog[key].name +
+      "\\nالحساب/المعرّف أو رابط الصفحة: " + (accountValue || "لم يحدد") +
+      "\\nالمدة/نوع الخدمة: " + duration.value +
+      "\\nالميزانية الإعلانية: " + (budgetValue || "لم تحدد") +
+      "\\nحالة الدفع: غير متاح حالياً — لم يتم الخصم أو تنفيذ الخدمة.";
     alert("تم تجهيز ملخص الطلب على هذه الصفحة فقط. لم يتم إرسال الطلب أو خصم أي مبلغ. يمكنك نسخ الملخص.");
   });
   backdrop.querySelector("#sw-copy-request").addEventListener("click", async function () {
