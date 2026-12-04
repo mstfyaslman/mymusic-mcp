@@ -33,7 +33,7 @@ body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);line-
 .btn{display:inline-block;padding:7px 12px;border-radius:999px;background:var(--blue);color:#fff;text-decoration:none;font-size:11px;font-weight:700;margin-top:8px}
 .footer{margin-top:30px;padding:18px 0;border-top:1px solid var(--border);background:#060b18;text-align:center;color:var(--muted);font-size:10px}
 </style>
-</head>
+<link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#0b1830"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Stream Wallet"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head>
 <body>
 
 <div class="topbar">
@@ -153,5 +153,5 @@ body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);line-
   window.setInterval(updateEgyptClock,1000);
 })();
 </script>
-</body>
+<script src="/stream-wallet-app.js" defer></script></body>
 </html>
