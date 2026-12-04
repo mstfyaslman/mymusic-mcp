@@ -28,10 +28,12 @@ main{max-width:850px;margin:20px auto}.top{display:flex;align-items:center;justi
 <div class="grid"><div class="tile"><b>عدد العمليات</b><span>غير متاح حتى تفعيل السجل</span></div><div class="tile"><b>عمليات قيد المراجعة</b><span>غير متاح حتى تفعيل السجل</span></div><div class="tile"><b>آخر إشعار</b><span>لا توجد بيانات محفوظة بعد</span></div></div>
 </section>
 <section class="panel screen" id="history" aria-live="polite">
-<h2>سجل العمليات</h2><p class="muted">سيظهر هنا كل طلب يخص حسابك، مع رقم مرجعي وتاريخ ووقت وحالة العملية.</p>
-<div class="empty"><strong>لا يوجد سجل عمليات متاح حتى الآن</strong><p>لم يتم ربط سجل العمليات الدائم بعد. لن نعرض عمليات تجريبية على أنها مدفوعات حقيقية.</p></div>
-<div class="grid"><div class="tile"><b>رقم العملية</b><span>يُنشأ تلقائياً عند تفعيل النظام</span></div><div class="tile"><b>حالات العملية</b><span>قيد الانتظار · ناجحة · مرفوضة · مستردة</span></div><div class="tile"><b>التاريخ والوقت</b><span>توقيت مصر – Africa/Cairo</span></div></div>
+<h2>سجل العمليات</h2><p class="muted">اختر أي عملية محفوظة على هذا الجهاز لعرض إيصالها مرة أخرى أو طباعته أو حفظه كصورة.</p>
+<div id="stream-history-list" class="grid" aria-live="polite"></div>
+<div class="empty" id="stream-history-empty"><strong>لا يوجد سجل عمليات محفوظ على هذا الجهاز</strong><p>ستظهر هنا العمليات التي يصل تأكيد نجاحها إلى المحفظة. لا تُعرض العمليات المعلقة أو غير المؤكدة كمدفوعة.</p></div>
+<div class="note">السجل المعروض هنا محفوظ محليًا على هذا الجهاز/المتصفح. لا يُعد سجلًا مصرفيًا مركزيًا، وقد لا ينتقل تلقائيًا إلى جهاز آخر. احتفظ أيضًا بإيصال البنك أو مزود الدفع الرسمي.</div>
 </section>
+
 <section class="panel screen" id="alerts" aria-live="polite">
 <h2>مركز الإشعارات</h2><p class="muted">ستظهر هنا تحديثات الطلب والدفع والتأكيد أو الرفض والاسترداد.</p>
 <div class="empty"><strong>لا توجد إشعارات محفوظة بعد</strong><p>الإشعارات الفورية والمحفوظة تحتاج ربط قاعدة البيانات وخدمة الإشعارات ومزود الدفع.</p></div>
@@ -45,6 +47,29 @@ document.querySelectorAll('.tab').forEach(button=>button.addEventListener('click
  document.querySelectorAll('.tab').forEach(item=>item.setAttribute('aria-selected',String(item===button)));
  document.querySelectorAll('.screen').forEach(section=>section.classList.toggle('active',section.id===target));
 }));
+(function(){
+ const key="streamWalletTransactionsV1",list=document.getElementById("stream-history-list"),empty=document.getElementById("stream-history-empty");
+ if(!list||!empty)return;
+ function render(){
+  let records=[];try{records=JSON.parse(localStorage.getItem(key)||"[]");if(!Array.isArray(records))records=[];}catch(_){records=[];}
+  list.replaceChildren();empty.hidden=records.length>0;
+  records.forEach(record=>{
+   if(!record||record.status!=="succeeded"||!record.reference)return;
+   const card=document.createElement("article");card.className="tile";
+   const title=document.createElement("b");title.textContent=record.service||"عملية دفع";
+   const details=document.createElement("span");details.textContent="رقم العملية: "+record.reference+" · "+(record.amount||"—")+" "+(record.currency||"EGP")+" · "+(record.timestamp||"");
+   const state=document.createElement("span");state.textContent="الحالة: ناجحة وفق التأكيد المسجل";state.style.display="block";state.style.color="#86efac";
+   const button=document.createElement("button");button.type="button";button.className="tab";button.style.marginTop="10px";button.textContent="عرض الإيصال والطباعة";
+   button.addEventListener("click",()=>{
+    if(window.StreamWalletProof&&typeof window.StreamWalletProof.show==="function"){window.StreamWalletProof.show(record);}
+    else alert("تعذر تحميل أداة الإيصال. أعد تحميل الصفحة وحاول مرة أخرى.");
+   });
+   card.append(title,details,state,button);list.appendChild(card);
+  });
+ }
+ render();
+ window.addEventListener("storage",event=>{if(event.key===key)render();});
+})();
 </script>
 <script src="/stream-wallet-app.js" defer></script>
 </body></html>
