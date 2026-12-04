@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="خدمات شحن الرصيد والباقات وكروت الشحن وطرق الدفع في Stream Wallet.">
+<title>خدمات محفظة ستريم | Stream Wallet</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--blue:#1674e8;--deep:#06285b;--panel:#0b1c38;--line:#24436f;--muted:#a9bddc}
+*{box-sizing:border-box}body{margin:0;background:#030b19;color:#f5f8ff;font-family:Cairo,Arial,sans-serif;line-height:1.8}
+header{background:linear-gradient(120deg,#06449a,#0877ed);padding:22px 16px 30px;border-bottom:1px solid #3b83d7}
+.wrap{width:min(1050px,94%);margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:800;font-size:20px}.clock{font-size:12px;color:#e4efff;text-align:left;direction:ltr}
+h1{font-size:clamp(25px,5vw,36px);margin:20px 0 4px}header p{margin:0;color:#e0edff;font-size:13px}
+main{padding:22px 0 50px}.notice{background:#0a1b36;border:1px solid #27466f;border-radius:14px;padding:13px 15px;color:#c4d5ef;font-size:12px;margin-bottom:18px}
+h2{font-size:19px;margin:24px 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{background:linear-gradient(150deg,#0e2548,#09172e);border:1px solid var(--line);border-radius:16px;padding:16px;min-height:155px;display:flex;flex-direction:column}
+.card h3{margin:0 0 4px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:12px;flex:1}
+.status{display:inline-flex;align-self:flex-start;margin-top:12px;padding:4px 10px;border-radius:999px;background:#27364c;color:#dce8f8;font-size:10px}
+.status.active{background:#104d3c;color:#a8f3d4}.status.display{background:#3e3213;color:#ffe4a3}
+footer{text-align:center;color:#8398b8;font-size:11px;padding:20px;border-top:1px solid #182b4b}
+a{color:#d9eaff}.back{display:inline-block;margin-top:12px;color:#fff;text-decoration:none;border:1px solid #9bc6ff;border-radius:9px;padding:5px 12px;font-size:12px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="top"><div class="brand">Stream Wallet | محفظة ستريم</div><div class="clock" id="clock">توقيت مصر</div></div>
+<h1>خدمات الشحن والدفع</h1><p>اختر الخدمة التي تحتاجها. تظهر حالة التوفر الفعلية بوضوح.</p>
+<a class="back" href="/">العودة إلى الرئيسية</a>
+</div></header>
+<main class="wrap">
+<div class="notice">تنبيه: ظهور الخدمة في القائمة لا يعني تفعيل الخصم أو استقبال الأموال. لا تتم أي عملية مالية إلا بعد ربط مزود معتمد والتحقق من تأكيده. لا تدخل بيانات بطاقتك أو الرقم السري للمحفظة في هذه الصفحة.</div>
+<h2>شحن رصيد الهاتف والباقات</h2><section class="grid" id="mobile"><article class="card"><h3>شحن رصيد Vodafone</h3><p>شحن رصيد الخط بعد تفعيل مورد معتمد.</p><span class="status">التكامل غير مفعّل</span></article><article class="card"><h3>شحن رصيد Orange</h3><p>شحن رصيد الخط بعد تفعيل مورد معتمد.</p><span class="status">التكامل غير مفعّل</span></article><article class="card"><h3>شحن رصيد e&</h3><p>شحن رصيد الخط بعد تفعيل مورد معتمد.</p><span class="status">التكامل غير مفعّل</span></article><article class="card"><h3>شحن رصيد WE</h3><p>شحن رصيد الخط بعد تفعيل مورد معتمد.</p><span class="status">التكامل غير مفعّل</span></article></section>
+<h2>الباقات والكروت</h2><section class="grid" id="bundles"><article class="card"><h3>باقات الإنترنت والمكالمات</h3><p>شراء أو تجديد الباقات عند تفعيل الربط.</p><span class="status">التكامل غير مفعّل</span></article><article class="card"><h3>كروت الشحن</h3><p>كروت إلكترونية من مورد معتمد فقط.</p><span class="status">التكامل غير مفعّل</span></article></section>
+<h2>طرق الدفع</h2><section class="grid" id="payments"><article class="card"><h3>المحافظ الإلكترونية</h3><p>الدفع من محفظة الهاتف عبر مزود متعاقد.</p><span class="status">التكامل غير مفعّل</span></article><article class="card"><h3>Visa / Mastercard</h3><p>الدفع من خلال صفحة آمنة مستضافة لدى بوابة دفع.</p><span class="status">التكامل غير مفعّل</span></article><article class="card"><h3>التحويل البنكي</h3><p>تأكيد العملية بعد التحقق من وصول المبلغ.</p><span class="status">التكامل غير مفعّل</span></article><article class="card"><h3>الدفع عبر QR</h3><p>رمز دفع مرتبط بطلب محدد من مزود الخدمة.</p><span class="status">التكامل غير مفعّل</span></article></section>
+<h2>الإعلانات والعروض</h2><section class="grid" id="ads"><article class="card"><h3>مساحات إعلانية</h3><p>إعلانات وعروض تجارية قابلة للإدارة من لوحة المالك.</p><span class="status display">عرض فقط – لا يوجد دفع</span></article></section>
+</main>
+<footer>© 2026 Stream Wallet — جميع الحقوق محفوظة</footer>
+<script>
+const clock=document.getElementById('clock');
+function tick(){clock.textContent=new Intl.DateTimeFormat('ar-EG',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date())+' · مصر'}
+tick();setInterval(tick,1000);
+const fallback=[
+{id:'mobile-credit-vodafone',name:'شحن رصيد Vodafone',category:'mobile_credit',description:'شحن رصيد الخط بعد تفعيل مورد معتمد.',provider_status:'not_configured'},
+{id:'mobile-credit-orange',name:'شحن رصيد Orange',category:'mobile_credit',description:'شحن رصيد الخط بعد تفعيل مورد معتمد.',provider_status:'not_configured'},
+{id:'mobile-credit-etisalat',name:'شحن رصيد e&',category:'mobile_credit',description:'شحن رصيد الخط بعد تفعيل مورد معتمد.',provider_status:'not_configured'},
+{id:'mobile-credit-we',name:'شحن رصيد WE',category:'mobile_credit',description:'شحن رصيد الخط بعد تفعيل مورد معتمد.',provider_status:'not_configured'},
+{id:'mobile-bundles',name:'باقات الإنترنت والمكالمات',category:'mobile_bundle',description:'شراء وتجديد الباقات بعد تفعيل الربط الرسمي.',provider_status:'not_configured'},
+{id:'topup-cards',name:'كروت الشحن',category:'topup_card',description:'كروت شحن إلكترونية من مورد معتمد.',provider_status:'not_configured'},
+{id:'ewallets',name:'المحافظ الإلكترونية',category:'ewallet',description:'الدفع من محفظة الهاتف عبر مزود متعاقد.',provider_status:'not_configured'},
+{id:'bank-cards',name:'Visa / Mastercard',category:'bank_card',description:'الدفع من خلال صفحة آمنة مستضافة لدى بوابة دفع.',provider_status:'not_configured'},
+{id:'bank-transfer',name:'التحويل البنكي',category:'bank_transfer',description:'تأكيد العملية بعد التحقق من وصول المبلغ.',provider_status:'not_configured'},
+{id:'qr-payment',name:'الدفع عبر QR',category:'qr',description:'رمز دفع مرتبط بطلب محدد من مزود الخدمة.',provider_status:'not_configured'},
+{id:'advertising',name:'مساحات إعلانية',category:'advertising',description:'إعلانات وعروض تجارية قابلة للإدارة من لوحة المالك.',provider_status:'display_only'}
+];
+const groups={mobile:['mobile_credit'],bundles:['mobile_bundle','topup_card'],payments:['ewallet','bank_card','bank_transfer','qr'],ads:['advertising']};
+function render(list){for(const [target,cats] of Object.entries(groups)){const root=document.getElementById(target);const rows=list.filter(x=>cats.includes(x.category));if(!rows.length){root.innerHTML='<p class="notice">لا توجد خدمات معروضة في هذا القسم حالياً.</p>';continue}root.innerHTML=rows.map(x=>{const status=x.provider_status==='active'?'<span class="status active">متاح فعلياً</span>':x.provider_status==='display_only'?'<span class="status display">عرض فقط – لا يوجد دفع</span>':'<span class="status">التكامل غير مفعّل</span>';return '<article class="card"><h3>'+escapeHtml(x.name)+'</h3><p>'+escapeHtml(x.description||'')+'</p>'+status+'</article>'}).join('')}}
+function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+fetch('/api/stream-services/catalog').then(r=>r.ok?r.json():Promise.reject()).then(d=>render(d.services||fallback)).catch(()=>render(fallback));
+</script>
+</body></html>
