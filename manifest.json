@@ -1,13 +1,19 @@
 {
-  "name": "MyMusic AI",
-  "short_name": "MyMusic",
-  "description": "MyMusic AI — منصة المشاهدة والتعلم والترجمة ومساحة تصفح متعددة المواقع. يدعم حفظ واجهة الموقع للعمل دون اتصال.",
+  "name": "محفظة ستريم | Stream Wallet",
+  "short_name": "Stream Wallet",
+  "description": "محفظة ستريم للخدمات الرقمية وطلبات الدفع والاشتراكات.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#0a0a0a",
-  "theme_color": "#0a0a0a",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#050a14",
+  "theme_color": "#0b1830",
   "orientation": "portrait",
+  "lang": "ar",
+  "dir": "rtl",
   "icons": [
     {
       "src": "/icon.svg",
