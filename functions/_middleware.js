@@ -2,125 +2,198 @@ export async function onRequest(context) {
   const response = await context.next();
   const url = new URL(context.request.url);
   const contentType = response.headers.get("content-type") || "";
-
-  // Keep every existing route and API response unchanged; only enhance the home page.
-  if (url.pathname !== "/" || !contentType.includes("text/html")) {
-    return response;
-  }
+  if (url.pathname !== "/" || !contentType.includes("text/html")) return response;
 
   const html = await response.text();
   const script = `
 <script>
 (function () {
   "use strict";
-  if (window.__myMusicWalletActionsReady) return;
-  window.__myMusicWalletActionsReady = true;
+  if (window.__streamWalletServiceUiV2) return;
+  window.__streamWalletServiceUiV2 = true;
 
-  var style = document.createElement("style");
-  style.textContent = [
-    "#mm-wallet-service-backdrop{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:18px}",
-    "#mm-wallet-service-backdrop.mm-open{display:flex}",
-    "#mm-wallet-service-dialog{width:min(460px,100%);background:#0f1a33;color:#e8eefc;border:1px solid #34507d;border-radius:18px;padding:22px;box-shadow:0 20px 70px #000;text-align:right;font-family:Cairo, sans-serif}",
-    "#mm-wallet-service-dialog h2{font-size:20px;margin:0 0 10px}",
-    "#mm-wallet-service-dialog p{font-size:14px;line-height:1.9;color:#c4d0e8;margin:8px 0}",
-    "#mm-wallet-service-dialog .mm-wallet-note{padding:10px;border:1px solid #7b5b22;border-radius:10px;background:#33270f;color:#ffe3a1}",
-    "#mm-wallet-service-dialog button{border:0;border-radius:999px;padding:9px 18px;background:#1877F2;color:#fff;font:inherit;font-weight:700;cursor:pointer;margin-top:12px}"
-  ].join("");
-  document.head.appendChild(style);
+  var css = document.createElement("style");
+  css.textContent = `
+    #sw-services-launch{display:inline-flex;align-items:center;gap:8px;margin:12px 0;padding:12px 18px;border:0;border-radius:12px;background:linear-gradient(110deg,#126de5,#1746a2);color:#fff;font:700 14px Cairo,Arial,sans-serif;cursor:pointer}
+    #sw-service-backdrop{position:fixed;inset:0;z-index:100000;background:rgba(0,4,12,.82);display:none;align-items:center;justify-content:center;padding:12px}
+    #sw-service-backdrop.sw-open{display:flex}
+    #sw-service-dialog{width:min(680px,100%);max-height:92dvh;overflow:auto;background:#0b1830;color:#eef4ff;border:1px solid #294775;border-radius:20px;padding:18px;box-shadow:0 22px 80px #000b;font-family:Cairo,Arial,sans-serif;direction:rtl;text-align:right}
+    #sw-service-dialog *{box-sizing:border-box}
+    #sw-service-dialog .sw-head{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:-18px;background:#0b1830;padding:4px 0 12px;z-index:2}
+    #sw-service-dialog h2{margin:0;font-size:21px}
+    #sw-service-dialog .sw-close{border:1px solid #34527d;background:#12284b;color:#fff;border-radius:10px;padding:7px 12px;font-size:18px;cursor:pointer}
+    #sw-service-dialog p{color:#b9c9e3;line-height:1.8;font-size:13px;margin:8px 0}
+    #sw-service-dialog .sw-notice{padding:12px;border:1px solid #8a6420;background:#30240d;color:#ffe3a5;border-radius:12px;margin:10px 0}
+    #sw-service-dialog .sw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin:14px 0}
+    #sw-service-dialog .sw-service{min-height:86px;text-align:right;border:1px solid #294775;background:#101f3b;color:#f3f7ff;border-radius:13px;padding:12px;cursor:pointer;font:700 13px Cairo,Arial,sans-serif}
+    #sw-service-dialog .sw-service small{display:block;color:#a9bbd8;font-weight:400;margin-top:4px}
+    #sw-service-dialog .sw-service[aria-pressed=true]{border-color:#398cff;background:#142c52;box-shadow:0 0 0 1px #398cff inset}
+    #sw-service-dialog label{display:block;color:#dbe7fb;font-size:12px;margin:10px 0 5px}
+    #sw-service-dialog input,#sw-service-dialog select{width:100%;padding:11px;border:1px solid #2b4a77;border-radius:10px;background:#050e20;color:#fff;font:14px Cairo,Arial,sans-serif}
+    #sw-service-dialog .sw-methods{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
+    #sw-service-dialog .sw-method{border:1px solid #294775;background:#0a1428;padding:10px;border-radius:10px;color:#bdcce4;font-size:12px}
+    #sw-service-dialog .sw-method b{display:block;color:#fff}
+    #sw-service-dialog .sw-primary{width:100%;border:0;border-radius:12px;padding:12px;background:#1877f2;color:#fff;font:700 14px Cairo,Arial,sans-serif;cursor:pointer;margin-top:12px}
+    #sw-service-dialog .sw-secondary{width:100%;border:1px solid #34527d;border-radius:12px;padding:11px;background:#10213d;color:#dce9ff;font:700 13px Cairo,Arial,sans-serif;cursor:pointer;margin-top:8px}
+    #sw-service-dialog .sw-foot{font-size:11px;color:#91a6c8;margin-top:12px}
+    @media(max-width:480px){#sw-service-dialog{padding:14px;border-radius:16px}#sw-service-dialog .sw-head{top:-14px}#sw-service-dialog h2{font-size:18px}}
+  `;
+  document.head.appendChild(css);
 
   var backdrop = document.createElement("div");
-  backdrop.id = "mm-wallet-service-backdrop";
-  backdrop.setAttribute("role", "presentation");
+  backdrop.id = "sw-service-backdrop";
   backdrop.innerHTML =
-    '<section id="mm-wallet-service-dialog" role="dialog" aria-modal="true" aria-labelledby="mm-wallet-service-title" dir="rtl">' +
-      '<h2 id="mm-wallet-service-title"></h2>' +
-      '<p>تم فتح نافذة الخدمة بنجاح.</p>' +
-      '<p class="mm-wallet-note">الدفع الإلكتروني غير مفعّل لهذه الخدمة حتى الآن. لم يتم ربط حساب تاجر وبوابة دفع معتمدة، لذلك لن نطلب منك بيانات بطاقة أو كلمة مرور، ولن يتم خصم أي مبلغ.</p>' +
-      '<p>يمكن تفعيل الدفع بعد إتمام التعاقد وإعداد حساب التاجر ومفاتيح بوابة الدفع الرسمية.</p>' +
-      '<button type="button" id="mm-wallet-service-close">إغلاق</button>' +
+    '<section id="sw-service-dialog" role="dialog" aria-modal="true" aria-labelledby="sw-service-title">' +
+      '<div class="sw-head"><h2 id="sw-service-title">خدمات محفظة ستريم</h2><button type="button" class="sw-close" aria-label="إغلاق">×</button></div>' +
+      '<p>اختر الخدمة لعرض تفاصيل الطلب وخطوات تنفيذه.</p>' +
+      '<div class="sw-notice">تنبيه: عرض الخدمات وطلبها لا يعني أن التحصيل الإلكتروني مفعل. لن يتم خصم أي مبلغ حتى ربط بوابة دفع معتمدة وتأكيد العملية.</div>' +
+      '<div class="sw-grid" id="sw-service-list">' +
+        '<button class="sw-service" type="button" data-service="youtube">▶️ YouTube Premium / Music<small>اشتراك رسمي</small></button>' +
+        '<button class="sw-service" type="button" data-service="meta">📣 إعلانات Facebook / Instagram<small>تمويل وإدارة إعلانات</small></button>' +
+        '<button class="sw-service" type="button" data-service="spotify">🎵 Spotify<small>اشتراك رسمي</small></button>' +
+        '<button class="sw-service" type="button" data-service="streaming">🎬 Netflix / Shahid / OSN / TOD<small>اشتراكات حسب التوفر</small></button>' +
+        '<button class="sw-service" type="button" data-service="gaming">🎮 Google Play / ألعاب / بطاقات رقمية<small>شحن وبطاقات</small></button>' +
+        '<button class="sw-service" type="button" data-service="mobile">📱 رصيد وباقات الهاتف والإنترنت<small>Vodafone / Orange / e& / WE</small></button>' +
+      '</div>' +
+      '<div id="sw-service-details" hidden>' +
+        '<h3 id="sw-selected-name"></h3><p id="sw-selected-description"></p>' +
+        '<label for="sw-customer-account">البريد الإلكتروني أو معرّف الحساب المطلوب للخدمة (لا تكتب كلمة المرور)</label><input id="sw-customer-account" type="text" autocomplete="off" maxlength="120" placeholder="البريد أو معرّف الحساب">' +
+        '<label for="sw-duration">المدة أو نوع الباقة</label><select id="sw-duration"><option value="">اختر المدة أو الباقة</option><option>شهر واحد</option><option>3 أشهر</option><option>12 شهراً</option><option>مبلغ/باقة مخصصة — حسب الخدمة</option></select>' +
+        '<label>وسيلة الدفع المطلوبة</label><div class="sw-methods"><div class="sw-method"><b>رصيد محفظة ستريم</b>غير متاح حتى تفعيل دفتر الأرصدة والتحقق من الرصيد</div><div class="sw-method"><b>Visa / Mastercard</b>تتطلب بوابة دفع وتاجر معتمداً</div><div class="sw-method"><b>خصم من الهاتف</b>يتطلب اتفاق فوترة مع شركة الاتصالات</div></div>' +
+        '<div class="sw-notice" id="sw-payment-status">لا توجد وسيلة تحصيل مفعّلة حالياً. لا تدخل بيانات بطاقة أو رمز OTP.</div>' +
+        '<button class="sw-primary" type="button" id="sw-prepare-request">تجهيز ملخص الطلب</button>' +
+        '<button class="sw-secondary" type="button" id="sw-copy-request">نسخ ملخص الطلب</button>' +
+        '<p class="sw-foot">للاشتراكات والإعلانات، يتم التنفيذ عبر حساب العميل والقنوات الرسمية فقط. لا تطلب ستريم كلمة مرور Google أو Meta أو رموز التحقق.</p>' +
+      '</div>' +
     '</section>';
   document.body.appendChild(backdrop);
 
-  // Add a live service search without replacing or removing any existing cards.
+  var dialog = backdrop.querySelector("#sw-service-dialog");
+  var closeBtn = backdrop.querySelector(".sw-close");
+  var details = backdrop.querySelector("#sw-service-details");
+  var selectedName = backdrop.querySelector("#sw-selected-name");
+  var selectedDescription = backdrop.querySelector("#sw-selected-description");
+  var account = backdrop.querySelector("#sw-customer-account");
+  var duration = backdrop.querySelector("#sw-duration");
+  var preparedText = "";
+
+  var catalog = {
+    youtube: {name:"YouTube Premium / Music", description:"يختار العميل الخطة المناسبة، ثم يكمل الاشتراك من خلال Google أو YouTube الرسمي. لا نطلب كلمة مرور Google. لا يُعرض سعر نهائي إلا بعد التحقق من البلد والخطة وموافقة قناة البيع المعتمدة."},
+    meta: {name:"إعلانات Facebook / Instagram", description:"يحدد العميل حسابه الإعلاني أو معرّف النشاط والميزانية المطلوبة. الدفع والإدارة يتمان عبر Meta Ads Manager أو تفويض شريك معلن ومعتمد. لا تطلب ستريم كلمة مرور Meta."},
+    spotify: {name:"Spotify", description:"الاشتراك عبر Spotify أو موزع معتمد عند توفر اتفاق بيع رسمي. التفعيل على حساب العميل دون مشاركة كلمة المرور."},
+    streaming: {name:"Netflix / Shahid / OSN / TOD", description:"الاشتراك من خلال الموقع الرسمي أو موزع معتمد حسب البلد وتوفر الباقة. لا يوجد تفعيل تلقائي قبل تأكيد المورد."},
+    gaming: {name:"البطاقات الرقمية وشحن الألعاب", description:"تحدد الخدمة والبلد وفئة البطاقة. لا تصدر أكواد أو أرصدة إلا بعد تأكيد المورد والدفع."},
+    mobile: {name:"شحن رصيد وباقات الهاتف", description:"أدخل رقم الهاتف ونوع الشبكة والباقة. التنفيذ يتطلب ربط موزع شحن أو واجهة معتمدة."}
+  };
+
+  function openDialog(serviceKey) {
+    backdrop.classList.add("sw-open");
+    document.body.style.overflow = "hidden";
+    details.hidden = !serviceKey;
+    backdrop.querySelectorAll(".sw-service").forEach(function (button) {
+      button.setAttribute("aria-pressed", String(button.dataset.service === serviceKey));
+    });
+    if (serviceKey && catalog[serviceKey]) {
+      selectedName.textContent = catalog[serviceKey].name;
+      selectedDescription.textContent = catalog[serviceKey].description;
+      preparedText = "";
+    }
+    closeBtn.focus();
+  }
+  function closeDialog() {
+    backdrop.classList.remove("sw-open");
+    document.body.style.overflow = "";
+  }
+  closeBtn.addEventListener("click", closeDialog);
+  backdrop.addEventListener("click", function (event) { if (event.target === backdrop) closeDialog(); });
+  document.addEventListener("keydown", function (event) { if (event.key === "Escape" && backdrop.classList.contains("sw-open")) closeDialog(); });
+
+  backdrop.querySelectorAll(".sw-service").forEach(function (button) {
+    button.addEventListener("click", function () { openDialog(button.dataset.service); });
+  });
+
+  var launch = document.createElement("button");
+  launch.type = "button";
+  launch.id = "sw-services-launch";
+  launch.textContent = "🛍️ عرض خدمات محفظة ستريم";
+  launch.addEventListener("click", function () { openDialog(""); });
   var paySection = document.querySelector("#pay");
   if (paySection) {
-    var searchWrap = document.createElement("div");
-    searchWrap.id = "mm-service-search";
-    searchWrap.dir = "rtl";
-    searchWrap.innerHTML =
-      '<div class="mm-search-inner">' +
-        '<span aria-hidden="true">🔍</span>' +
-        '<input id="mm-service-search-input" type="search" autocomplete="off" aria-label="ابحث عن خدمة" placeholder="ابحث عن خدمة: جوجل، فيسبوك، بي إن، شحن...">' +
-        '<button type="button" id="mm-service-search-clear">مسح</button>' +
-      '</div>';
-    var searchStyle = document.createElement("style");
-    searchStyle.textContent =
-      "#mm-service-search{width:min(1280px,94%);margin:18px auto 10px}" +
-      "#mm-service-search .mm-search-inner{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#0f1a33;border:1px solid #24365f;border-radius:14px;color:#9fb0d0}" +
-      "#mm-service-search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#e8eefc;font:inherit;font-size:13px}" +
-      "#mm-service-search input::placeholder{color:#9fb0d0}" +
-      "#mm-service-search button{border:1px solid #34507d;border-radius:999px;background:#172747;color:#e8eefc;padding:6px 13px;font:inherit;font-size:12px;cursor:pointer}" +
-      "#mm-service-search button:focus-visible,#mm-service-search input:focus-visible{outline:2px solid #1877F2;outline-offset:3px}";
-    document.head.appendChild(searchStyle);
-    paySection.parentNode.insertBefore(searchWrap, paySection);
-    var searchInput = searchWrap.querySelector("#mm-service-search-input");
-    var clearSearch = searchWrap.querySelector("#mm-service-search-clear");
-    function filterServices() {
-      var term = searchInput.value.trim().toLocaleLowerCase();
-      document.querySelectorAll("#pay .card, #channels .card").forEach(function (card) {
-        var content = card.textContent.toLocaleLowerCase();
-        card.hidden = term !== "" && !content.includes(term);
-      });
-    }
-    searchInput.addEventListener("input", filterServices);
-    clearSearch.addEventListener("click", function () {
-      searchInput.value = "";
-      filterServices();
-      searchInput.focus();
-    });
+    var heading = paySection.querySelector("h3");
+    if (heading) heading.insertAdjacentElement("afterend", launch);
+    else paySection.insertBefore(launch, paySection.firstChild);
   }
-
-  var title = backdrop.querySelector("#mm-wallet-service-title");
-  var closeButton = backdrop.querySelector("#mm-wallet-service-close");
-
-  function closeDialog() {
-    backdrop.classList.remove("mm-open");
-  }
-
-  closeButton.addEventListener("click", closeDialog);
-  backdrop.addEventListener("click", function (event) {
-    if (event.target === backdrop) closeDialog();
-  });
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") closeDialog();
-  });
 
   document.addEventListener("click", function (event) {
     var button = event.target.closest("a.btn[href='#']");
     if (!button) return;
-    event.preventDefault();
     var card = button.closest(".card");
-    var service = card && card.querySelector("b");
-    title.textContent = (service ? service.textContent.trim() + " — " : "") + button.textContent.trim();
-    backdrop.classList.add("mm-open");
-    closeButton.focus();
+    if (!card) return;
+    event.preventDefault();
+    var label = (card.textContent || "").toLowerCase();
+    var key = label.includes("youtube") ? "youtube" :
+      (label.includes("facebook") || label.includes("instagram") || label.includes("meta")) ? "meta" :
+      label.includes("spotify") ? "spotify" :
+      (label.includes("bein") || label.includes("osn") || label.includes("shahid") || label.includes("tod") || label.includes("netflix")) ? "streaming" :
+      (label.includes("google play") || label.includes("pubg") || label.includes("steam") || label.includes("xbox")) ? "gaming" : "mobile";
+    openDialog(key);
   });
+
+  backdrop.querySelector("#sw-prepare-request").addEventListener("click", function () {
+    var active = backdrop.querySelector(".sw-service[aria-pressed='true']");
+    if (!active) {
+      alert("اختر الخدمة أولاً.");
+      return;
+    }
+    if (!duration.value) {
+      alert("اختر المدة أو نوع الباقة أولاً.");
+      duration.focus();
+      return;
+    }
+    var key = active.dataset.service;
+    var accountValue = account.value.trim();
+    preparedText = "طلب خدمة — محفظة ستريم\nالخدمة: " + catalog[key].name +
+      "\nالحساب/المعرّف: " + (accountValue || "لم يحدد") +
+      "\nالمدة/الباقة: " + duration.value +
+      "\nحالة الدفع: غير متاح حالياً — لم يتم الخصم أو تنفيذ الاشتراك.";
+    alert("تم تجهيز ملخص الطلب على هذه الصفحة فقط. لم يتم إرسال الطلب أو خصم أي مبلغ. يمكنك نسخ الملخص.");
+  });
+  backdrop.querySelector("#sw-copy-request").addEventListener("click", async function () {
+    if (!preparedText) {
+      alert("اضغط «تجهيز ملخص الطلب» أولاً.");
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(preparedText);
+      alert("تم نسخ ملخص الطلب.");
+    } catch (error) {
+      alert("تعذر النسخ تلقائياً على هذا المتصفح.\n\n" + preparedText);
+    }
+  });
+
+  var paySectionForSearch = document.querySelector("#pay");
+  if (paySectionForSearch) {
+    var searchWrap = document.createElement("div");
+    searchWrap.id = "sw-service-search";
+    searchWrap.style.cssText = "width:min(1280px,94%);margin:10px auto";
+    searchWrap.innerHTML = '<input type="search" id="sw-service-search-input" placeholder="ابحث عن خدمة..." aria-label="ابحث عن خدمة" style="width:100%;padding:12px;border:1px solid #24365f;border-radius:12px;background:#0f1a33;color:#fff;font:14px Cairo,Arial,sans-serif">';
+    paySectionForSearch.insertBefore(searchWrap, paySectionForSearch.querySelector(".grid"));
+    var searchInput = searchWrap.querySelector("input");
+    searchInput.addEventListener("input", function () {
+      var term = searchInput.value.trim().toLocaleLowerCase();
+      document.querySelectorAll("#pay .card, #channels .card").forEach(function (card) {
+        card.hidden = term !== "" && !card.textContent.toLocaleLowerCase().includes(term);
+      });
+    });
+  }
 })();
 </script>`;
 
-  const updatedHtml = html.replace(/<\/body\s*>/i, script + "</body>");
-  if (updatedHtml === html) {
-    return new Response(html, response);
-  }
-
+  const updatedHtml = html.replace(/<\\/body\\s*>/i, script + "</body>");
+  if (updatedHtml === html) return new Response(html, response);
   const headers = new Headers(response.headers);
   headers.delete("content-length");
   headers.delete("content-encoding");
   headers.delete("etag");
-
-  return new Response(updatedHtml, {
-    status: response.status,
-    statusText: response.statusText,
-    headers
-  });
+  return new Response(updatedHtml, { status: response.status, statusText: response.statusText, headers });
 }
