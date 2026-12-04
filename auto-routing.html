@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081a36">
+<title>الاستقبال والتوجيه التلقائي | محفظة ستريم</title>
+<style>
+:root{color-scheme:dark;--bg:#030b19;--panel:#0b1b38;--panel2:#10264b;--line:#24416f;--blue:#1877f2;--text:#eef4ff;--muted:#9bb0d1}
+*{box-sizing:border-box}body{margin:0;padding:16px;background:radial-gradient(ellipse at top,#102b55 0,#030b19 58%);color:var(--text);font-family:Arial,sans-serif;line-height:1.8}
+main{max-width:820px;margin:18px auto}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.brand{font-size:20px;font-weight:800}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:400}.back{color:#d7e7ff;text-decoration:none;border:1px solid var(--line);padding:8px 12px;border-radius:10px}
+.hero,.panel{background:linear-gradient(145deg,#0b1b38,#0d2346);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}.hero h1{font-size:24px;margin:0 0 6px}.muted{color:var(--muted);font-size:13px}.state{display:inline-block;padding:5px 10px;border-radius:20px;background:#392d12;border:1px solid #69552a;color:#ffe3a0;font-size:11px}
+h2{font-size:17px;margin:0 0 8px}.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.choice{display:flex;gap:10px;align-items:flex-start;padding:13px;background:#08162e;border:1px solid var(--line);border-radius:13px;cursor:pointer}.choice input{margin-top:7px;accent-color:#1877f2}.choice b{display:block}.choice small{color:var(--muted);font-size:11px}
+label.field{display:block;margin:12px 0 5px;font-size:12px;font-weight:bold}input[type=tel],select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#061329;color:#fff;font-size:14px;outline:none}input:focus,select:focus{border-color:#3987ff}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hidden{display:none!important}.check{display:flex;gap:9px;align-items:flex-start;margin-top:15px;font-size:12px;color:#d7e7ff}.check input{margin-top:6px;accent-color:#1877f2}.btn{width:100%;border:0;border-radius:12px;padding:13px;margin-top:16px;background:#1877f2;color:white;font-size:14px;font-weight:bold;cursor:pointer}.btn:disabled{opacity:.55;cursor:not-allowed}.notice{margin-top:13px;padding:12px;border-radius:12px;background:#07152b;border:1px dashed #31517e;color:var(--muted);font-size:11px}.result{display:none;margin-top:12px;padding:12px;border:1px solid #31517e;border-radius:12px;background:#07152b;font-size:12px}
+@media(max-width:520px){body{padding:11px}.hero,.panel{padding:14px}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<header class="top"><div class="brand">محفظة ستريم <small>إعدادات استقبال الأموال</small></div><a class="back" href="/account.html">حساب العميل ←</a></header>
+<section class="hero"><h1>الاستقبال والتوجيه التلقائي</h1><p class="muted">اضبط تعليماتك مرة واحدة. عند دعم مزود الدفع لهذه الخدمة، يمكن تنفيذها تلقائياً حتى لو كنت مشغولاً أو غير متصل.</p><span class="state">● إعدادات تجريبية — الحفظ والتنفيذ غير مفعّلين</span></section>
+<section class="panel">
+<h2>1. كيف تريد التعامل مع الأموال الواردة؟</h2>
+<div class="choices">
+<label class="choice"><input type="radio" name="mode" value="hold" checked><span><b>الاحتفاظ لدى مزود الدفع</b><small>تبقى الأموال لدى الجهة المرخّصة وفق شروطها، ولا تنشئ Stream Wallet رصيداً مستقلاً.</small></span></label>
+<label class="choice"><input type="radio" name="mode" value="route"><span><b>التوجيه التلقائي</b><small>توجيه المبلغ إلى وجهة تختارها مسبقاً بعد تأكيد الاستلام.</small></span></label>
+</div>
+<div id="routeFields" class="hidden">
+<h2 style="margin-top:20px">2. حدد الوجهة المسموح بها</h2>
+<label class="field" for="destType">نوع الوجهة</label>
+<select id="destType"><option value="wallet">محفظة إلكترونية خارجية</option><option value="bank">حساب بنكي</option><option value="company">حساب شركة</option><option value="stream">عميل آخر في Stream Wallet</option></select>
+<label class="field" for="destNumber">رقم المحفظة أو الحساب / رقم عميل Stream</label>
+<input id="destNumber" type="tel" inputmode="numeric" autocomplete="off" placeholder="أدخل بيانات الوجهة — لا تستخدم بيانات بطاقة بنكية">
+<label class="field" for="sourceNumber">رقم المحفظة المرسلة (اختياري لتقييد مصدر الاستقبال)</label>
+<input id="sourceNumber" type="tel" inputmode="numeric" autocomplete="off" placeholder="رقم المرسل الذي تسمح باستقبال التحويلات منه">
+<div class="notice">إضافة رقم المرسل هنا لا تثبت وصول الأموال ولا تمنح صلاحية على محفظته. التحقق من ملكية الوجهة ومصدر الأموال يتم عبر مزود الدفع فقط.</div>
+</div>
+<label class="check"><input id="consent" type="checkbox"><span>أفهم أن التوجيه التلقائي يحتاج تفويضاً صريحاً، والتحقق من ملكية الوجهة، وربطاً بمزود دفع مرخّص. لن يتم أي تحويل من هذه الشاشة حالياً.</span></label>
+<button class="btn" id="saveBtn" type="button">مراجعة تعليماتي</button>
+<div class="result" id="result" role="status" aria-live="polite"></div>
+</section>
+<section class="panel"><h2>حماية وتحكم العميل</h2><div class="choices">
+<div class="choice"><span>🔐</span><span><b>تحقق قبل التنفيذ</b><small>تأكيد مزود الدفع الموثوق، ومنع تكرار العملية.</small></span></div>
+<div class="choice"><span>🕒</span><span><b>سجل مؤرخ</b><small>رقم مرجعي وتاريخ ووقت مصر وحالة كل خطوة بعد الربط.</small></span></div>
+<div class="choice"><span>⏸️</span><span><b>إيقاف أو تعديل</b><small>إدارة التعليمات لاحقاً بعد تفعيل حساب العميل الآمن.</small></span></div>
+</div><p class="notice">هذه واجهة إعداد أولية فقط. لا تحفظ بياناتك على الخادم ولا تنفذ استقبالاً أو تحويلاً مالياً الآن؛ ربط الحساب الدائم وقاعدة البيانات ومزود الدفع غير متاحين بعد. لا تدخل أرقام حسابات حقيقية في هذه النسخة التجريبية.</p></section>
+</main>
+<script>
+const routeFields=document.getElementById('routeFields');
+document.querySelectorAll('input[name="mode"]').forEach(el=>el.addEventListener('change',()=>routeFields.classList.toggle('hidden',document.querySelector('input[name="mode"]:checked').value!=='route')));
+document.getElementById('saveBtn').addEventListener('click',()=>{
+ const mode=document.querySelector('input[name="mode"]:checked').value;
+ const consent=document.getElementById('consent').checked;
+ const dest=document.getElementById('destNumber').value.trim();
+ const result=document.getElementById('result');
+ if(!consent){result.style.display='block';result.textContent='يرجى قراءة الإقرار والموافقة عليه لمراجعة التعليمات.';return;}
+ if(mode==='route'&&!dest){result.style.display='block';result.textContent='أدخل الوجهة المطلوبة أولاً. لا تستخدم بيانات حقيقية في هذه النسخة التجريبية.';return;}
+ result.style.display='block';
+ result.textContent=mode==='hold'?'اختيارك المبدئي: الاحتفاظ لدى مزود الدفع المرخّص. لم يتم حفظ الاختيار بعد لأن ربط الحساب غير مفعّل.':'اختيارك المبدئي: توجيه تلقائي إلى '+document.getElementById('destType').selectedOptions[0].text+'. لم يتم حفظ الرقم أو تنفيذ تحويل؛ يلزم تفعيل التحقق والربط الآمن أولاً.';
+});
+</script>
+</body></html>
