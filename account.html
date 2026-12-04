@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081a36"><title>حساب العميل | محفظة ستريم</title>
+<style>
+:root{color-scheme:dark;--bg:#030b19;--panel:#0b1b38;--panel2:#10264b;--line:#24416f;--blue:#1877f2;--text:#eef4ff;--muted:#9bb0d1;--yellow:#f6c453}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#102b55 0,#030b19 55%);color:var(--text);font-family:Arial,sans-serif;line-height:1.7;padding:18px}
+main{max-width:850px;margin:20px auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-size:21px;font-weight:800}.brand small{display:block;font-size:11px;color:var(--muted);font-weight:400}.back{color:#d7e7ff;text-decoration:none;border:1px solid var(--line);padding:8px 12px;border-radius:10px}
+.hero,.panel{background:linear-gradient(145deg,#0b1b38,#0d2346);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:15px}.hero h1{margin:0 0 5px;font-size:24px}.muted{color:var(--muted);font-size:13px}.status{display:inline-flex;align-items:center;gap:7px;border:1px solid #69552a;background:#392d12;color:#ffe3a0;padding:5px 10px;border-radius:999px;font-size:11px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}.tab{border:1px solid var(--line);background:#08152c;color:#c9dcfa;padding:12px 7px;border-radius:12px;font-weight:700;cursor:pointer}.tab[aria-selected=true]{background:#1456b8;border-color:#3987ff;color:white}
+.screen{display:none}.screen.active{display:block}.empty{text-align:center;padding:30px 14px;border:1px dashed #31517e;border-radius:14px;background:#07152b}.empty strong{display:block;font-size:16px;margin-bottom:6px}.empty p{margin:0;color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:12px}.tile{background:#08162e;border:1px solid var(--line);border-radius:13px;padding:13px}.tile b{display:block;font-size:12px}.tile span{font-size:11px;color:var(--muted)}
+.note{font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:18px}
+@media(max-width:480px){body{padding:12px}.hero,.panel{padding:14px}.tab{font-size:11px}}
+</style>
+</head>
+<body><main>
+<header class="top"><div class="brand">محفظة ستريم <small>منطقة حساب العميل</small></div><a class="back" href="/wallet.html">العودة للمحفظة ←</a></header>
+<section class="hero"><h1>حساب العميل</h1><p class="muted">تابع طلباتك وإشعاراتك وسجل عملياتك من مكان واحد.</p><span class="status">● ربط الحساب الدائم قيد الإعداد</span></section>
+<nav class="tabs" aria-label="أقسام الحساب">
+<button class="tab" type="button" data-screen="overview" aria-selected="true">نظرة عامة</button>
+<button class="tab" type="button" data-screen="history" aria-selected="false">سجل العمليات</button>
+<button class="tab" type="button" data-screen="alerts" aria-selected="false">الإشعارات</button>
+</nav>
+<section class="panel screen active" id="overview">
+<h2>ملخص الحساب</h2><p class="muted">ستظهر بيانات حسابك بعد تفعيل تسجيل العملاء وربطه بقاعدة البيانات الآمنة.</p>
+<div class="grid"><div class="tile"><b>عدد العمليات</b><span>غير متاح حتى تفعيل السجل</span></div><div class="tile"><b>عمليات قيد المراجعة</b><span>غير متاح حتى تفعيل السجل</span></div><div class="tile"><b>آخر إشعار</b><span>لا توجد بيانات محفوظة بعد</span></div></div>
+</section>
+<section class="panel screen" id="history" aria-live="polite">
+<h2>سجل العمليات</h2><p class="muted">سيظهر هنا كل طلب يخص حسابك، مع رقم مرجعي وتاريخ ووقت وحالة العملية.</p>
+<div class="empty"><strong>لا يوجد سجل عمليات متاح حتى الآن</strong><p>لم يتم ربط سجل العمليات الدائم بعد. لن نعرض عمليات تجريبية على أنها مدفوعات حقيقية.</p></div>
+<div class="grid"><div class="tile"><b>رقم العملية</b><span>يُنشأ تلقائياً عند تفعيل النظام</span></div><div class="tile"><b>حالات العملية</b><span>قيد الانتظار · ناجحة · مرفوضة · مستردة</span></div><div class="tile"><b>التاريخ والوقت</b><span>توقيت مصر – Africa/Cairo</span></div></div>
+</section>
+<section class="panel screen" id="alerts" aria-live="polite">
+<h2>مركز الإشعارات</h2><p class="muted">ستظهر هنا تحديثات الطلب والدفع والتأكيد أو الرفض والاسترداد.</p>
+<div class="empty"><strong>لا توجد إشعارات محفوظة بعد</strong><p>الإشعارات الفورية والمحفوظة تحتاج ربط قاعدة البيانات وخدمة الإشعارات ومزود الدفع.</p></div>
+<div class="grid"><div class="tile"><b>تأكيد استلام الطلب</b><span>سيظهر عند إنشاء طلب فعلي</span></div><div class="tile"><b>تأكيد الدفع</b><span>بعد تأكيد المزود الرسمي فقط</span></div><div class="tile"><b>تحديث حالة الخدمة</b><span>بعد وصول تحديث موثوق</span></div></div>
+</section>
+<p class="note">حماية العميل: لا تشارك كلمة المرور أو رمز التحقق مع أي شخص. هذه الشاشة واجهة عرض أولية؛ لا تدّعي حالياً حفظ سجل دائم أو إرسال إشعارات فعلية أو تنفيذ مدفوعات.</p>
+</main>
+<script>
+document.querySelectorAll('.tab').forEach(button=>button.addEventListener('click',()=>{
+ const target=button.dataset.screen;
+ document.querySelectorAll('.tab').forEach(item=>item.setAttribute('aria-selected',String(item===button)));
+ document.querySelectorAll('.screen').forEach(section=>section.classList.toggle('active',section.id===target));
+}));
+</script>
+</body></html>
