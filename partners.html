@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="بوابة شركاء ومساهمي ووكلاء محفظة ستريم - طلبات اهتمام غير ملزمة لحين الاعتماد القانوني.">
+<title>شركاء ومساهمو ستريم | Stream Wallet</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050a14;--card:#0f1a33;--line:#24365f;--text:#e8eefc;--muted:#9fb0d0;--blue:#1877f2;--red:#8b2635}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Cairo,sans-serif;line-height:1.8}
+header{padding:16px max(4%,calc((100% - 1100px)/2));background:#080f20;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+a{color:#9fc4ff}.wrap{width:min(1100px,92%);margin:24px auto}.hero,.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:16px}
+h1{font-size:clamp(25px,5vw,38px);line-height:1.3;margin:8px 0}.muted{color:var(--muted);font-size:13px}.tag{display:inline-block;border:1px solid #36558b;background:#10264b;color:#b9d2ff;border-radius:30px;padding:3px 12px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.tile{background:#0a1429;border:1px solid var(--line);border-radius:14px;padding:14px}.tile h3{margin:0 0 4px;font-size:17px}
+label{display:block;font-size:13px;margin:10px 0 4px}input,select,textarea{width:100%;background:#071020;border:1px solid #34476c;border-radius:10px;padding:12px;color:var(--text);font:inherit}button{border:0;border-radius:10px;background:var(--blue);color:white;padding:11px 18px;font:700 14px Cairo;cursor:pointer;margin-top:14px}.notice{border-right:4px solid #c58b32;background:#211b10;padding:12px;border-radius:9px;color:#f3dfb6;font-size:13px}.safe{border-right:4px solid #287d67;background:#0c211e;padding:12px;border-radius:9px;font-size:13px}.result{white-space:pre-wrap;background:#071020;border:1px dashed #52698f;padding:12px;border-radius:10px;margin-top:12px;display:none}.actions{display:flex;gap:8px;flex-wrap:wrap}.secondary{background:#273957}footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+</style></head>
+<body>
+<header><strong>◈ محفظة ستريم | Stream Wallet</strong><a href="/">العودة إلى المحفظة</a></header>
+<main class="wrap">
+<section class="hero"><span class="tag">بوابة الشركاء والأعمال</span><h1>انضم إلى شبكة شركاء محفظة ستريم</h1><p class="muted">بوابة لاستقبال طلبات الاهتمام من الأفراد والشركات والتجار والوكلاء. الطلب لا ينشئ ملكية أو وكالة أو حساب دفع ولا يمثل قبولاً أو ترخيصاً.</p></section>
+<div class="notice"><strong>تنبيه تنظيمي مهم:</strong> لا تُعرض أسهم للبيع ولا تُجمع أموال استثمارية من خلال هذه الصفحة. أي طرح أوراق مالية أو جمع أموال للاستثمار يتطلب استيفاء موافقات الجهات المختصة. كما أن خدمات الدفع لا تُفعّل إلا بعد الترخيص أو العمل من خلال بنك/مقدم خدمة مرخص وبموافقاته. لا توجد شراكة أو ضمان معلن من البنك المركزي المصري بمجرد تقديم الطلب.</div>
+<section class="panel"><h2>مسارات المشاركة</h2><div class="grid">
+<div class="tile"><h3>مساهم / مستثمر محتمل</h3><p class="muted">تسجيل اهتمام أولي بمناقشة هيكل ملكية قانوني، دون عرض أسهم أو تحصيل أموال.</p></div>
+<div class="tile"><h3>شركة / شريك أعمال</h3><p class="muted">طلب تعاون تجاري أو تقني أو توريد خدمات وفق اتفاق مكتوب.</p></div>
+<div class="tile"><h3>تاجر / نقطة قبول</h3><p class="muted">طلب الانضمام كنقطة بيع أو قبول مدفوعات من خلال مزود معتمد وبعد الموافقات.</p></div>
+<div class="tile"><h3>وكيل / موزع</h3><p class="muted">طلب دراسة نطاق العمل والعمولات والتسوية والضوابط التشغيلية.</p></div>
+</div></section>
+<section class="panel"><h2>تسجيل اهتمام أولي</h2><p class="muted">لا تدخل رقم بطاقة أو كلمة مرور أو رقم حساب بنكي أو صورة هوية أو بيانات مالية في هذه الصفحة.</p>
+<form id="interestForm">
+<label for="kind">نوع الطلب</label><select id="kind" required><option value="">اختر</option><option>مساهم محتمل - استفسار فقط</option><option>شركة / شريك أعمال</option><option>تاجر / نقطة قبول</option><option>وكيل / موزع</option></select>
+<label for="person">الاسم أو اسم الشركة</label><input id="person" maxlength="100" required autocomplete="organization">
+<label for="contact">وسيلة تواصل (بريد أو هاتف عمل)</label><input id="contact" maxlength="120" required autocomplete="email">
+<label for="region">المحافظة / نطاق العمل</label><input id="region" maxlength="80" placeholder="مثال: المنيا">
+<label for="details">ملخص النشاط أو الاستفسار</label><textarea id="details" rows="3" maxlength="700" placeholder="لا تكتب بيانات مالية أو سرية"></textarea>
+<label><input id="agree" type="checkbox" required style="width:auto"> أقر أن هذا طلب اهتمام غير ملزم، ولا يمثل شراء أسهم أو إيداع أموال أو تعاقداً أو تفويضاً لمحفظة ستريم.</label>
+<button type="submit">إنشاء ملخص الطلب على جهازي</button>
+</form><div id="result" class="result" aria-live="polite"></div><div class="actions"><button id="copy" class="secondary" type="button" style="display:none">نسخ الملخص</button><button id="download" class="secondary" type="button" style="display:none">حفظ الملخص كملف</button></div>
+</section>
+<section class="panel"><h2>الحوكمة والرقابة المطلوبة قبل التشغيل</h2><div class="grid">
+<div class="tile"><h3>التحقق والامتثال</h3><p class="muted">إجراءات KYC/KYB ومكافحة غسل الأموال والعقوبات والتحقق من المستفيد الحقيقي وفق متطلبات الجهة المرخصة.</p></div>
+<div class="tile"><h3>حماية البيانات</h3><p class="muted">تشفير أثناء النقل والتخزين، إدارة مفاتيح آمنة، أقل صلاحية، وسجلات وصول ومراجعة. لا تُخزن أسرار العملاء في المتصفح.</p></div>
+<div class="tile"><h3>حسابات وتسويات</h3><p class="muted">حسابات التسوية وأموال العملاء لدى البنك/مقدم الخدمة المعتمد، مع فصل السجلات ومطابقة يومية وإجراءات استرداد.</p></div>
+<div class="tile"><h3>مراقبة العمليات</h3><p class="muted">معرّف فريد لكل عملية، طابع زمني، سجل تدقيق، مراقبة الاحتيال، وتسوية وتقارير قابلة للمراجعة.</p></div>
+</div></section>
+<section class="panel"><h2>المراجع الرسمية</h2><ul><li><a href="https://www.cbe.org.eg/ar/payment-systems-and-services/payment-systems-and-services-oversight/psos-and-psps-licensing-rules" target="_blank" rel="noopener">قواعد ترخيص وتسجيل مشغلي نظم الدفع ومقدمي خدمات الدفع – البنك المركزي المصري</a></li><li><a href="https://fra.gov.eg/" target="_blank" rel="noopener">الهيئة العامة للرقابة المالية – قواعد الأوراق المالية والأنشطة المالية غير المصرفية</a></li></ul><p class="muted">طلب الاهتمام الحالي يُنشأ محلياً على جهازك فقط. لا يتم إرساله إلى خادم ولا فتح حساب ولا حفظ بيانات على منصة ستريم في هذه المرحلة.</p></section>
+</main><footer>Stream Wallet · بوابة اهتمام أولي · لا تمثل عرضاً استثمارياً أو خدمة دفع مفعلة</footer>
+<script>
+(()=>{let summary='';const form=document.getElementById('interestForm'),out=document.getElementById('result'),copy=document.getElementById('copy'),download=document.getElementById('download');
+form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const ref='SWP-'+new Date().toISOString().replace(/[-:TZ.]/g,'').slice(0,14)+'-'+Math.random().toString(36).slice(2,7).toUpperCase();summary=['طلب اهتمام أولي - محفظة ستريم','رقم مرجعي محلي: '+ref,'النوع: '+document.getElementById('kind').value,'الاسم/الشركة: '+document.getElementById('person').value,'التواصل: '+document.getElementById('contact').value,'النطاق: '+document.getElementById('region').value,'التفاصيل: '+document.getElementById('details').value,'الحالة: مسودة محلية غير مرسلة وغير تعاقدية','التاريخ: '+new Date().toLocaleString('ar-EG',{timeZone:'Africa/Cairo'})].join('\n');out.textContent=summary;out.style.display='block';copy.style.display=download.style.display='inline-block';});
+copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(summary);copy.textContent='تم النسخ';}catch(e){copy.textContent='تعذر النسخ؛ حدد النص يدوياً';}});
+download.addEventListener('click',()=>{const blob=new Blob([summary],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='stream-wallet-interest.txt';a.click();URL.revokeObjectURL(url);});
+})();
+</script></body></html>
