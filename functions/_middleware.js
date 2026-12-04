@@ -2,7 +2,7 @@ export async function onRequest(context) {
   const response = await context.next();
   const url = new URL(context.request.url);
   const contentType = response.headers.get("content-type") || "";
-  if (url.pathname !== "/" || !contentType.includes("text/html")) return response;
+  if ((url.pathname !== "/" && url.pathname !== "/services/" && url.pathname !== "/services") || !contentType.includes("text/html")) return response;
 
   const html = await response.text();
   const script = `
@@ -116,6 +116,10 @@ export async function onRequest(context) {
     var heading = paySection.querySelector("h3");
     if (heading) heading.insertAdjacentElement("afterend", launch);
     else paySection.insertBefore(launch, paySection.firstChild);
+  } else {
+    var servicesHeading = document.querySelector("main h1, header h1");
+    if (servicesHeading) servicesHeading.insertAdjacentElement("afterend", launch);
+    else document.body.insertBefore(launch, document.body.firstChild);
   }
 
   document.addEventListener("click", function (event) {
