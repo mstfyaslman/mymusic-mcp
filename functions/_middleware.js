@@ -43,7 +43,7 @@ export async function onRequest(context) {
         '<button class="sw-service" type="button" data-service="mobile">📱 رصيد وباقات الهاتف والإنترنت<small>Vodafone / Orange / e& / WE</small></button>' +
       '</div>' +
       '<div id="sw-service-details" hidden>' +
-        '<h3 id="sw-selected-name"></h3><p id="sw-selected-description"></p>' +
+        '<h3 id="sw-selected-name"></h3><p id="sw-selected-description"></p><p id="sw-official-resource-wrap" hidden><a id="sw-official-resource" href="#" target="_blank" rel="noopener noreferrer">فتح الموقع الرسمي</a></p>' +
         '<label for="sw-customer-account">البريد الإلكتروني أو معرّف الحساب المطلوب للخدمة (لا تكتب كلمة المرور)</label><input id="sw-customer-account" type="text" autocomplete="off" maxlength="120" placeholder="البريد أو معرّف الحساب">' +
         '<label for="sw-duration">المدة أو نوع الخدمة</label><select id="sw-duration"><option value="">اختر المدة أو نوع الخدمة</option><option>شهر واحد</option><option>3 أشهر</option><option>12 شهراً</option><option>حملة إعلانية / إعداد خدمة</option><option>مبلغ/باقة مخصصة — حسب الخدمة</option></select>' +
         '<label for="sw-budget">ميزانية الإعلان بالجنيه المصري (للإعلانات فقط)</label><input id="sw-budget" type="number" min="0" max="10000000" step="1" inputmode="numeric" placeholder="اختياري — لا يتم الخصم هنا">' +
@@ -75,8 +75,8 @@ export async function onRequest(context) {
     "google-ads": {name:"إعلانات Google", description:"حملات البحث وشبكة العرض وYouTube عبر Google Ads. يحدد العميل رابط الموقع والهدف والميزانية. لا نطلب كلمة مرور الحساب."},
     "tiktok-ads": {name:"إعلانات TikTok", description:"طلب إعداد حملة TikTok Ads وفق سياسات المنصة وتوفر الخدمة في بلد الحساب."},
     "snapchat-ads": {name:"إعلانات Snapchat", description:"طلب إنشاء حملة عبر Snapchat Ads Manager وتحديد الجمهور والهدف والميزانية."},
-    "bigo-live": {name:"اشتراكات Bigo Live", description:"طلب اشتراك أو عضوية ومزايا Bigo Live عبر القنوات الرسمية أو موزع معتمد عند توفره. يحدد العميل البلد ونوع العضوية والمدة. لا تشارك كلمة المرور أو رموز التحقق."},
-    "bigo-ads": {name:"إعلانات Bigo Live", description:"طلب خدمات الترويج والإعلانات أو الحملات التجارية المرتبطة بـ Bigo Live. يتطلب التنفيذ التحقق من نوع الخدمة وتوفر قناة إعلانية رسمية أو شريك معتمد. لا يتم ضمان وصول أو نتائج إعلانية."},
+    "bigo-live": {name:"اشتراكات وشحن Bigo Live", description:"يمكنك فتح قناة الشحن الرسمية لـ BIGO LIVE وإتمام الشحن بنفسك بعد التأكد من BIGO ID والمبلغ. لا تشارك كلمة المرور أو رمز التحقق. ظهور الرابط لا يعني أن محفظة ستريم أصبحت موزعاً معتمداً.", officialUrl:"https://mobile.bigo.tv/", officialLabel:"فتح الشحن الرسمي لـ BIGO LIVE"},
+    "bigo-ads": {name:"إعلانات Bigo Live", description:"لإنشاء حملات أو طلب شراء إعلاني، انتقل إلى بوابة BIGO Ads الرسمية أو أرسل استفساراً إلى فريق المبيعات. أي تنفيذ أو تحصيل من خلال ستريم يتطلب اتفاقاً واعتماداً منفصلاً.", officialUrl:"https://bigoads.com/solutions/user-acquisition", officialLabel:"فتح بوابة BIGO Ads الرسمية", contactUrl:"https://bigoads.com/about/contact-us"},
     "x-ads": {name:"إعلانات X", description:"طلب حملة إعلانية عبر منصة X Ads وفق أهلية الحساب وتوفر الخدمة."},
     spotify: {name:"Spotify", description:"الاشتراك عبر Spotify أو موزع معتمد عند توفر اتفاق بيع رسمي. التفعيل على حساب العميل دون مشاركة كلمة المرور."},
     streaming: {name:"Netflix / Shahid / OSN / TOD", description:"الاشتراك من خلال الموقع الرسمي أو موزع معتمد حسب البلد وتوفر الباقة."},
@@ -94,6 +94,16 @@ export async function onRequest(context) {
     if (serviceKey && catalog[serviceKey]) {
       selectedName.textContent = catalog[serviceKey].name;
       selectedDescription.textContent = catalog[serviceKey].description;
+      var officialWrap = backdrop.querySelector("#sw-official-resource-wrap");
+      var officialLink = backdrop.querySelector("#sw-official-resource");
+      if (catalog[serviceKey].officialUrl) {
+        officialLink.href = catalog[serviceKey].officialUrl;
+        officialLink.textContent = catalog[serviceKey].officialLabel || "فتح الموقع الرسمي";
+        officialWrap.hidden = false;
+      } else {
+        officialLink.removeAttribute("href");
+        officialWrap.hidden = true;
+      }
       preparedText = "";
     }
     closeBtn.focus();
