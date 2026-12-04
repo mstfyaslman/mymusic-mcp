@@ -29,6 +29,16 @@ label.field{display:block;margin:12px 0 5px;font-size:12px;font-weight:bold}inpu
 <select id="destType"><option value="wallet">محفظة إلكترونية خارجية</option><option value="bank">حساب بنكي</option><option value="company">حساب شركة</option><option value="stream">عميل آخر في Stream Wallet</option></select>
 <label class="field" for="destNumber">رقم المحفظة أو الحساب / رقم عميل Stream</label>
 <input id="destNumber" type="tel" inputmode="numeric" autocomplete="off" placeholder="أدخل بيانات الوجهة — لا تستخدم بيانات بطاقة بنكية">
+<h2 style="margin-top:20px">3. كم تريد إرساله عند الاستلام؟</h2>
+<div class="choices">
+<label class="choice"><input type="radio" name="amountMode" value="full" checked><span><b>إرسال المبلغ بالكامل</b><small>توجيه كامل المبلغ الوارد بعد تأكيده، وفق حدود مزود الدفع.</small></span></label>
+<label class="choice"><input type="radio" name="amountMode" value="partial"><span><b>إرسال جزء من المبلغ</b><small>تحديد مبلغ ثابت أو نسبة مئوية، والاحتفاظ بالباقي لدى مزود الدفع.</small></span></label>
+</div>
+<div id="partialFields" class="row hidden">
+<div><label class="field" for="partialType">طريقة تحديد الجزء</label><select id="partialType"><option value="fixed">مبلغ ثابت بالجنيه المصري</option><option value="percent">نسبة من المبلغ الوارد (%)</option></select></div>
+<div><label class="field" for="partialValue">القيمة</label><input id="partialValue" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="مثال: 100 أو 25"></div>
+</div>
+<div class="notice">عند اختيار جزء فقط، يُوجَّه الجزء المحدد وتظل بقية الأموال لدى مزود الدفع المرخّص، وفق قواعده والرسوم والحدود المطبقة.</div>
 <label class="field" for="sourceNumber">رقم المحفظة المرسلة (اختياري لتقييد مصدر الاستقبال)</label>
 <input id="sourceNumber" type="tel" inputmode="numeric" autocomplete="off" placeholder="رقم المرسل الذي تسمح باستقبال التحويلات منه">
 <div class="notice">إضافة رقم المرسل هنا لا تثبت وصول الأموال ولا تمنح صلاحية على محفظته. التحقق من ملكية الوجهة ومصدر الأموال يتم عبر مزود الدفع فقط.</div>
@@ -45,16 +55,24 @@ label.field{display:block;margin:12px 0 5px;font-size:12px;font-weight:bold}inpu
 </main>
 <script>
 const routeFields=document.getElementById('routeFields');
+const partialFields=document.getElementById('partialFields');
+document.querySelectorAll('input[name="amountMode"]').forEach(el=>el.addEventListener('change',()=>partialFields.classList.toggle('hidden',document.querySelector('input[name="amountMode"]:checked').value!=='partial')));
+
 document.querySelectorAll('input[name="mode"]').forEach(el=>el.addEventListener('change',()=>routeFields.classList.toggle('hidden',document.querySelector('input[name="mode"]:checked').value!=='route')));
 document.getElementById('saveBtn').addEventListener('click',()=>{
  const mode=document.querySelector('input[name="mode"]:checked').value;
  const consent=document.getElementById('consent').checked;
  const dest=document.getElementById('destNumber').value.trim();
+ const amountMode=document.querySelector('input[name="amountMode"]:checked').value;
+ const partialType=document.getElementById('partialType').value;
+ const partialValue=Number(document.getElementById('partialValue').value);
  const result=document.getElementById('result');
  if(!consent){result.style.display='block';result.textContent='يرجى قراءة الإقرار والموافقة عليه لمراجعة التعليمات.';return;}
  if(mode==='route'&&!dest){result.style.display='block';result.textContent='أدخل الوجهة المطلوبة أولاً. لا تستخدم بيانات حقيقية في هذه النسخة التجريبية.';return;}
+ if(mode==='route'&&amountMode==='partial'&&(!Number.isFinite(partialValue)||partialValue<=0||(partialType==='percent'&&partialValue>100))){result.style.display='block';result.textContent=partialType==='percent'?'أدخل نسبة أكبر من صفر ولا تتجاوز 100%.':'أدخل مبلغاً ثابتاً صحيحاً أكبر من صفر.';return;}
  result.style.display='block';
- result.textContent=mode==='hold'?'اختيارك المبدئي: الاحتفاظ لدى مزود الدفع المرخّص. لم يتم حفظ الاختيار بعد لأن ربط الحساب غير مفعّل.':'اختيارك المبدئي: توجيه تلقائي إلى '+document.getElementById('destType').selectedOptions[0].text+'. لم يتم حفظ الرقم أو تنفيذ تحويل؛ يلزم تفعيل التحقق والربط الآمن أولاً.';
+ const amountText=amountMode==='full'?'إرسال المبلغ بالكامل':('إرسال '+partialValue+(partialType==='percent'?'% من المبلغ الوارد':' جنيه مصري كمبلغ ثابت'));
+ result.textContent=mode==='hold'?'اختيارك المبدئي: الاحتفاظ لدى مزود الدفع المرخّص. لم يتم حفظ الاختيار بعد لأن ربط الحساب غير مفعّل.':'اختيارك المبدئي: '+amountText+' إلى '+document.getElementById('destType').selectedOptions[0].text+'. لم يتم حفظ الرقم أو تنفيذ تحويل؛ يلزم تفعيل التحقق والربط الآمن أولاً.';
 });
 </script>
 </body></html>
