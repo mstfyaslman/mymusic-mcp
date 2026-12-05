@@ -5,8 +5,7 @@
 **الاسم المعتمد للمشروع:** Stream Wallet — محفظة ستريم
 
 ## روابط المشروع
-- الموقع الأساسي: https://mymusic-egypt.pages.dev/
-- الموقع البديل: https://mymusic-3k6.pages.dev/
+- الموقع الأساسي: https://streamwallet-eg.com/
 - مستودع GitHub: https://github.com/mstfyaslman/stream-wallet-eg
 
 ## النشر
@@ -15,6 +14,7 @@
 - Root directory: `/`
 - Build command: اتركه فارغًا للموقع الثابت ما لم توجد إعدادات بناء إضافية مطلوبة.
 - Build output directory: `/`
+- Custom domain: `streamwallet-eg.com`
 
 ## حالة المدفوعات
 هذه الواجهة لا تعني أن استقبال المدفوعات أصبح مفعّلًا. لا تُستقبل أموال ولا تُنشأ معاملات فعلية قبل التعاقد مع مزود دفع مناسب، واستكمال التحقق التجاري والتنظيمي، وإعداد الخادم وواجهات Webhook والتحقق من العمليات.
@@ -29,4 +29,3 @@
 - `index.html`: الصفحة الرئيسية لمحفظة ستريم.
 - `wallet.html`: صفحة واجهة المحفظة.
 - `functions/`: وظائف الخادم وواجهات API.
-
