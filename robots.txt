@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mymusic-egypt.pages.dev/sitemap.xml
+Sitemap: https://streamwallet-eg.com/sitemap.xml
